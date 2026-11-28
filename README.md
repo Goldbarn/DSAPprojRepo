@@ -46,6 +46,70 @@ uv run wm score passage.txt
 uv run wm watermark passage.txt > out.txt
 ```
 
+## Local detector service
+
+The Milestone 2 service wraps the existing detector and is intended to run only on loopback. It has no third-party runtime dependencies.
+
+Create the two demonstration accounts and persistent SQLite state:
+
+```sh
+uv run python scripts/service_server.py --setup --db results/service/state.sqlite3
+```
+
+The setup command prints random bearer tokens once. Only token hashes are stored in SQLite. Keep tokens out of commits and public result files.
+
+Start score mode:
+
+```sh
+uv run python scripts/service_server.py --host 127.0.0.1 --port 8765 --response-mode score --db results/service/state.sqlite3
+```
+
+Start binary mode with the 20-request-per-minute allowance:
+
+```sh
+uv run python scripts/service_server.py --host 127.0.0.1 --port 8765 --response-mode binary --rate-limit --allowance 20 --window-seconds 60 --db results/service/state.sqlite3
+```
+
+The demonstration roles are:
+
+- `submitter-01` may call `POST /v1/detect`.
+- `auditor-01` may call `GET /v1/audit/requests`.
+
+Missing or unknown credentials receive `401`. An authenticated account without the required role receives `403`.
+
+Submit text with the client:
+
+```sh
+uv run python scripts/service_client.py --server http://127.0.0.1:8765 --token "$SUBMITTER_TOKEN" detect passage.txt
+```
+
+Inspect request metadata with the auditor account:
+
+```sh
+uv run python scripts/service_client.py --server http://127.0.0.1:8765 --token "$AUDITOR_TOKEN" audit --limit 100
+```
+
+Score mode returns the green fraction rounded to six decimal places, the green/total/distinct counts, and the decision. The service still uses exact `Fraction` threshold comparison in `src/wmark/detector.py`; the rounded fraction is not used for the decision.
+
+Binary mode returns only `decision`. It also omits green fractions and detector counts from the returned audit metadata. Passage text is not retained in the default request log. Logs retain account ID, timestamp, endpoint, outcome, HTTP status, rate-limit status, and optional normalized word count.
+
+Fixed-window counters and request metadata persist in SQLite across service and client restarts. Separate accounts have separate counters; additional accounts increase aggregate request allowance unless a separate global limit is added.
+
+Reset counters and logs while preserving accounts:
+
+```sh
+uv run python scripts/service_server.py --reset --db results/service/state.sqlite3
+```
+
+The `--reset` command recreates demonstration accounts and state.
+
+Run service checks:
+
+```sh
+uv run python scripts/service_server.py --self-check
+uv run python -m unittest tests/test_service.py
+```
+
 ## Word processing
 
 Implemented in `src/wmark/text.py` and used for both watermarking and detection.
