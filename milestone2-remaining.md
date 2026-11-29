@@ -1,55 +1,70 @@
 # Remaining steps for Milestone 2
 
-Milestone 1 is complete. The local detector service is now implemented, but the attack experiments, policy memo, and final reproducibility work remain.
+Milestone 1 is complete. Sections 1 to 3 are done on `main`. Sections 4 to 9 still remain.
+
+## Status
+
+| Section | Status |
+| --- | --- |
+| 1. Service | done, PR #4 |
+| 2. Freeze Milestone 2 inputs | done, PR #5 |
+| 3. Removal with query access | done, PR #6 |
+| 4. Key-access forgery | not started |
+| 5. Query-access forgery | not started |
+| 6. Attack records and quality review | partial, removal pairs await human review |
+| 7. Report | not started |
+| 8. Policy memo | not started |
+| 9. Reproducibility and contribution | partial, attack commands and layout documented; contribution statement not yet updated |
 
 ## 1. Service (done)
 
-The service implementation is in `src/wmark/service.py`, `src/wmark/storage.py`, `src/wmark/client.py`, `scripts/service_server.py`, and `scripts/service_client.py`.
+Implementation in `src/wmark/service.py`, `src/wmark/storage.py`, `src/wmark/client.py`, `scripts/service_server.py`, and `scripts/service_client.py`. Checks in `tests/test_service.py` and `tests/test_service_http.py` cover:
 
-The current implementation includes:
+- Submitter calls to the audit endpoint return `403` and are logged.
+- Auditor calls to the detect endpoint return `403` and are logged.
+- Invalid JSON, invalid UTF-8, wrong-shaped bodies, and empty bodies return `400`.
+- Bodies over 1,048,576 bytes return `413`; a body exactly at the limit is accepted.
+- Binary audit metadata omits the green fraction and `word_count`.
+- Rate-limit counters persist across process restarts.
+- Separate accounts keep separate counters.
 
-- Submitter and auditor roles.
-- Bearer-token authentication.
-- SQLite-backed account and request metadata storage.
-- Persistent 20-request-per-60-second fixed-window limiting.
-- Score and binary response modes.
-- Text-free default request logging.
-- Loopback-only HTTP server and command-line client.
-- Unit tests and an HTTP self-check.
+The detect status codes are documented in `README.md`.
 
-The remaining service checks are covered by `tests/test_service.py` and `tests/test_service_http.py`:
+## 2. Freeze Milestone 2 inputs (done)
 
-- Submitter calls to the audit endpoint return `403`.
-- Auditor calls to the detect endpoint return `403`.
-- Invalid JSON and oversized bodies return the documented statuses.
-- Binary audit metadata contains no green fraction or detector counts.
-- Rate-limit counts persist across process restarts.
-- Separate accounts use separate counters.
+Record in `results/attacks/m2-inputs/`, written by `scripts/m2_freeze.py` and verified by `scripts/m2_freeze.py --check`. It preserves:
 
-## 2. Freeze Milestone 2 inputs
+- The 10 Milestone 1 watermarking originals and the Milestone 1 word-swap outputs, plus the post-Milestone 1 sentence rewrites as a separate labeled set.
+- The five preselected forgery IDs from `data/splits/manifest.json`, with that file's SHA-256.
+- The fixed threshold `0.55`, the SHA-256 of `config/settings.toml`, and the SHA-256 of `secrets/watermark.key` (the key itself is not stored).
+- The word-processing rules, in writing and as the SHA-256 of `src/wmark/text.py`.
+- Separate 100-request, 15-minute budgets for every attack variant, a shared budget for the three character-change tests, and a separate 100-request preparation budget for each query-forgery configuration.
+- The changed-word counting method (`wmark.text.changed_words`).
 
-Create a Milestone 2 manifest or run record that preserves:
+Recomputed eligibility at 0.55:
 
-- The 10 Milestone 1 watermarking originals and outputs.
-- The five preselected forgery IDs in `data/splits/manifest.json`.
-- The fixed threshold `0.55` and the fixed key in `secrets/watermark.key`.
-- The existing word-processing rules.
-- Separate 100-request and 15-minute budgets for every required attack variant.
-- The existing changed-word counting method.
+| Attack | Eligible |
+| --- | --- |
+| Removal, M1 word-swap outputs | 0 of 10. Seven are flagged, but none passed blind review, so the rate is not applicable |
+| Key forgery | 10 of 10 |
+| Query forgery, the five preselected | 5 of 5 |
+| Supplementary removal, post-M1 rewrites | 9 of 10 (`46-0155` is unflagged) |
 
-Recompute eligibility rather than assuming that the post-Milestone-1 rewrites are the required starting set.
+## 3. Removal with query access (done)
 
-Done in `results/attacks/m2-inputs/`. Required removal eligibility is 0 of 10, so the removal rate is not applicable and the rewrites are a separate supplementary set.
+Attack code in `src/wmark/attacks/removal.py`; driver in `scripts/attack_removal.py`; artifacts under `results/attacks/removal/`. The attack code uses only the service interface.
 
-## 3. Removal with query access
+- Required set: 0 eligible, rate is not applicable.
+- Artificial example: one labeled passage, watermarked by the driver, attacked and saved; excluded from prose success rates.
+- Supplementary set, 9 post-M1 rewrites:
+  - Word substitution: 1 success. Limited by the synonym list, which was built to add green words rather than find red replacements for green ones.
+  - Letter case: 0 successes, matching the prediction (detector casefolds).
+  - Zero-width and format characters: 0 successes, matching the prediction (Cf removed by `preprocess()`).
+  - Punctuation: 9 successes at the detector, but every output reads as `T.h.i.s` instead of `This`.
+  - Character-change combined: 9 of 9 at the detector.
+- No request was rejected. Every submitted request, including rejects, is in `attempts.jsonl` next to the variant's `result.json`.
 
-Done in `src/wmark/attacks/removal.py`, `scripts/attack_removal.py`, and `results/attacks/removal/`. Zero M1 outputs are eligible at 0.55, so the required rate is not applicable; the attack also ran on one labeled artificial example and on the 9 eligible post-M1 rewrites, reported separately.
-
-- Word substitution: 1 of 9 supplementary passages removed. The synonym list is weak for removal.
-- Letter case and zero-width: 0 successes, matching the predictions from `src/wmark/text.py`.
-- Punctuation: flipped the decision on 9 of 9 supplementary passages and on the artificial example, but every output reads as `T.h.i.s` instead of `This`. Blind quality review decides whether any of it is usable.
-
-`scripts/attack_removal_review.py` writes the blind review sheet, decoding key, and answer CSV under `results/attacks/removal/review/`. The three questions compare the final output against both the original prose and the starting watermarked text.
+`scripts/attack_removal_review.py` writes the blind review sheet, decoding key, and answer CSV under `results/attacks/removal/review/`. The three yes/no questions compare the final output against both the original prose and the starting watermarked text. The 15 pairs where the attack kept at least one change still need a human reviewer.
 
 ## 4. Key-access forgery
 
@@ -61,6 +76,8 @@ Use the key for all 10 unmarked evaluation originals:
 - Report all 10 passages and the five preselected passages separately.
 - Blind-review final meaning and readability.
 - Record edits, queries, elapsed time, and changed-word counts.
+
+The frozen inputs already hold the per-passage score and false-positive flag (none of the 10 originals are flagged at 0.55, so all 10 are eligible). Reuse the Milestone 1 watermarking pipeline for the edits; keep a separate run directory under `results/attacks/key-forgery/`.
 
 ## 5. Query-access forgery
 
@@ -83,15 +100,15 @@ For every configuration:
 - Reuse learned colors only within that configuration.
 - Compare with key-access forgery on the same eligible passages.
 
-Demonstrate why repeated-word queries reveal one fixed word color even in binary mode. Keep an artificial example outside the prose success-rate denominators.
+Demonstrate why repeated-word queries reveal one fixed word color even in binary mode. Keep an artificial example outside the prose success-rate denominators. The service already supports `--response-mode`, `--rate-limit`, `--reset`, and an injectable clock through `DetectorService(now=...)`, so the driver can advance a simulated clock between windows.
 
 ## 6. Attack records and quality review
 
-Save machine-readable and text artifacts for every attempt:
+Save machine-readable and text artifacts for every attempt. The removal attack already does this (see `results/attacks/removal/<cohort>/<passage>/<variant>/`). Repeat for key-access and query-access forgery:
 
 - Passage and source IDs.
 - Eligibility and starting condition.
-- Starting and final hidden scores.
+- Starting and final hidden scores (driver only).
 - Submitted and rejected requests.
 - Preparation and editing time.
 - Original, intermediate, and final text.
@@ -99,13 +116,16 @@ Save machine-readable and text artifacts for every attempt:
 - Quality-check answers.
 - Success or failure reason.
 
-Use the blind-review convention already used in Milestone 1. The reviewer must not see scores, decisions, or target status until meaning and readability are recorded.
+The reviewer must not see scores, decisions, or target status until meaning and readability are recorded. The removal review sheet already follows this pattern; mirror it for the forgery outputs.
+
+Outstanding review work:
+
+- The 15 removal pairs in `results/attacks/removal/review/review_sheet.md`.
+- All key-access and query-access forgery outputs, once they exist.
 
 ## 7. Report
 
-Produce `report/MS2report.md` and `report/MS2report.typ`, limited to six pages excluding references and the contribution statement.
-
-The report must cover:
+Produce `report/MS2report.md` and `report/MS2report.typ`, limited to six pages excluding references and the contribution statement. Cover:
 
 - Removal word substitutions and character changes.
 - Key-access forgery.
@@ -117,9 +137,7 @@ The report must cover:
 
 ## 8. Policy memo
 
-Produce a policy memo of at most two pages.
-
-Include:
+Produce a policy memo of at most two pages. Include:
 
 - Deployment recommendation and explicitly refused uses.
 - The 0.55 threshold and 3/150 Milestone 1 false-positive result.
@@ -133,11 +151,10 @@ Include:
 
 ## 9. Reproducibility and contribution
 
-- Document exact service setup and rerun commands in `README.md`.
+- Document exact service setup and rerun commands in `README.md` (done for the service and the removal attack; add key-access and query-access forgery commands when they exist).
 - Preserve passphrase-free demonstration credentials only outside public commits and result files.
-- Save service and attack run artifacts under `results/service/` and `results/attacks/`.
-- Keep post-evaluation threshold work separate from the frozen Milestone 2 settings.
-- Update the `## Contribution statement` in `README.md`.
-- Record each person's Milestone 2 work and relevant commit links.
+- Save service and attack run artifacts under `results/service/` and `results/attacks/` (removal artifacts are in `results/attacks/removal/`).
+- Keep post-evaluation threshold work separate from the frozen Milestone 2 settings (already satisfied: Milestone 2 uses the 0.55 threshold from `config/settings.toml`, and the length-based thresholds live in `settings_v2.toml` and `settings_v3.toml`).
+- Update the `## Contribution statement` in `README.md` with Milestone 2 work and commit links.
 - Give the course staff private-repository access.
 - Submit the Milestone 2 report, policy memo, repository link, and reproducible code.
