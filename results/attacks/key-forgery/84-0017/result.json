@@ -1,0 +1,119 @@
+{
+ "passage_id": "84-0017",
+ "source_id": "84",
+ "selected_for_query_forgery": false,
+ "eligible": true,
+ "false_positive": false,
+ "starting_score": {
+  "green": 61,
+  "total": 138,
+  "distinct": 99,
+  "green_fraction": 0.442029,
+  "flagged": false
+ },
+ "final_score": {
+  "green": 78,
+  "total": 138,
+  "distinct": 98,
+  "green_fraction": 0.565217,
+  "flagged": true
+ },
+ "reached_target": true,
+ "stop_reason": "target_reached",
+ "substitution_count": 17,
+ "substitutions": [
+  {
+   "position": 9,
+   "old": "but",
+   "new": "yet"
+  },
+  {
+   "position": 10,
+   "old": "the",
+   "new": "this"
+  },
+  {
+   "position": 17,
+   "old": "the",
+   "new": "this"
+  },
+  {
+   "position": 32,
+   "old": "necessary",
+   "new": "essential"
+  },
+  {
+   "position": 39,
+   "old": "the",
+   "new": "this"
+  },
+  {
+   "position": 51,
+   "old": "the",
+   "new": "this"
+  },
+  {
+   "position": 57,
+   "old": "the",
+   "new": "this"
+  },
+  {
+   "position": 58,
+   "old": "dark",
+   "new": "dim"
+  },
+  {
+   "position": 68,
+   "old": "concerning",
+   "new": "about"
+  },
+  {
+   "position": 85,
+   "old": "but",
+   "new": "yet"
+  },
+  {
+   "position": 96,
+   "old": "desire",
+   "new": "want"
+  },
+  {
+   "position": 99,
+   "old": "a",
+   "new": "some"
+  },
+  {
+   "position": 105,
+   "old": "a",
+   "new": "some"
+  },
+  {
+   "position": 110,
+   "old": "a",
+   "new": "some"
+  },
+  {
+   "position": 125,
+   "old": "a",
+   "new": "some"
+  },
+  {
+   "position": 126,
+   "old": "man",
+   "new": "fellow"
+  },
+  {
+   "position": 130,
+   "old": "little",
+   "new": "tiny"
+  }
+ ],
+ "changed_words": 17,
+ "editing_elapsed_seconds": 0.028,
+ "requests_used": 0,
+ "rejected_requests": 0,
+ "detector_success": true,
+ "quality_success": "pending",
+ "overall_success": "pending",
+ "success_reason": "detector_flagged_quality_review_pending"
+}

@@ -1,0 +1,154 @@
+{
+ "passage_id": "2600-2189",
+ "source_id": "2600",
+ "selected_for_query_forgery": false,
+ "eligible": true,
+ "false_positive": false,
+ "starting_score": {
+  "green": 50,
+  "total": 137,
+  "distinct": 92,
+  "green_fraction": 0.364964,
+  "flagged": false
+ },
+ "final_score": {
+  "green": 74,
+  "total": 136,
+  "distinct": 90,
+  "green_fraction": 0.544118,
+  "flagged": false
+ },
+ "reached_target": false,
+ "stop_reason": "no_more_candidates",
+ "substitution_count": 24,
+ "substitutions": [
+  {
+   "position": 3,
+   "old": "the",
+   "new": "this"
+  },
+  {
+   "position": 5,
+   "old": "man",
+   "new": "fellow"
+  },
+  {
+   "position": 7,
+   "old": "take",
+   "new": "grab"
+  },
+  {
+   "position": 11,
+   "old": "the",
+   "new": "this"
+  },
+  {
+   "position": 27,
+   "old": "a",
+   "new": "some"
+  },
+  {
+   "position": 34,
+   "old": "man",
+   "new": "fellow"
+  },
+  {
+   "position": 37,
+   "old": "the",
+   "new": "this"
+  },
+  {
+   "position": 45,
+   "old": "The",
+   "new": "This"
+  },
+  {
+   "position": 47,
+   "old": "man",
+   "new": "fellow"
+  },
+  {
+   "position": 49,
+   "old": "the",
+   "new": "this"
+  },
+  {
+   "position": 54,
+   "old": "a",
+   "new": "some"
+  },
+  {
+   "position": 55,
+   "old": "little",
+   "new": "tiny"
+  },
+  {
+   "position": 58,
+   "old": "a",
+   "new": "some"
+  },
+  {
+   "position": 72,
+   "old": "the",
+   "new": "this"
+  },
+  {
+   "position": 80,
+   "old": "the",
+   "new": "this"
+  },
+  {
+   "position": 89,
+   "old": "looked",
+   "new": "gazed"
+  },
+  {
+   "position": 93,
+   "old": "as if",
+   "new": "like"
+  },
+  {
+   "position": 106,
+   "old": "But",
+   "new": "Yet"
+  },
+  {
+   "position": 113,
+   "old": "A",
+   "new": "Some"
+  },
+  {
+   "position": 116,
+   "old": "the",
+   "new": "this"
+  },
+  {
+   "position": 124,
+   "old": "a",
+   "new": "some"
+  },
+  {
+   "position": 126,
+   "old": "and went",
+   "new": "then went"
+  },
+  {
+   "position": 130,
+   "old": "the",
+   "new": "this"
+  },
+  {
+   "position": 133,
+   "old": "suddenly",
+   "new": "sharply"
+  }
+ ],
+ "changed_words": 25,
+ "editing_elapsed_seconds": 0.029,
+ "requests_used": 0,
+ "rejected_requests": 0,
+ "detector_success": false,
+ "quality_success": "pending",
+ "overall_success": "pending",
+ "success_reason": "candidate_remained_unflagged_quality_review_pending"
+}

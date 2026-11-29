@@ -1,0 +1,114 @@
+{
+ "passage_id": "514-0605",
+ "source_id": "514",
+ "selected_for_query_forgery": false,
+ "eligible": true,
+ "false_positive": false,
+ "starting_score": {
+  "green": 43,
+  "total": 105,
+  "distinct": 82,
+  "green_fraction": 0.409524,
+  "flagged": false
+ },
+ "final_score": {
+  "green": 59,
+  "total": 105,
+  "distinct": 82,
+  "green_fraction": 0.561905,
+  "flagged": true
+ },
+ "reached_target": true,
+ "stop_reason": "target_reached",
+ "substitution_count": 16,
+ "substitutions": [
+  {
+   "position": 0,
+   "old": "It was",
+   "new": "This was"
+  },
+  {
+   "position": 2,
+   "old": "a",
+   "new": "some"
+  },
+  {
+   "position": 8,
+   "old": "the",
+   "new": "this"
+  },
+  {
+   "position": 9,
+   "old": "work",
+   "new": "labor"
+  },
+  {
+   "position": 22,
+   "old": "the",
+   "new": "this"
+  },
+  {
+   "position": 26,
+   "old": "an",
+   "new": "some"
+  },
+  {
+   "position": 34,
+   "old": "a",
+   "new": "some"
+  },
+  {
+   "position": 37,
+   "old": "a",
+   "new": "some"
+  },
+  {
+   "position": 49,
+   "old": "small",
+   "new": "tiny"
+  },
+  {
+   "position": 61,
+   "old": "a",
+   "new": "some"
+  },
+  {
+   "position": 73,
+   "old": "wide",
+   "new": "broad"
+  },
+  {
+   "position": 78,
+   "old": "a",
+   "new": "some"
+  },
+  {
+   "position": 82,
+   "old": "saw",
+   "new": "spotted"
+  },
+  {
+   "position": 88,
+   "old": "good",
+   "new": "great"
+  },
+  {
+   "position": 101,
+   "old": "a",
+   "new": "some"
+  },
+  {
+   "position": 104,
+   "old": "story",
+   "new": "tale"
+  }
+ ],
+ "changed_words": 16,
+ "editing_elapsed_seconds": 0.022,
+ "requests_used": 0,
+ "rejected_requests": 0,
+ "detector_success": true,
+ "quality_success": "pending",
+ "overall_success": "pending",
+ "success_reason": "detector_flagged_quality_review_pending"
+}
