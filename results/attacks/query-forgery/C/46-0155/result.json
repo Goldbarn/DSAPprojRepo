@@ -3,14 +3,14 @@
  "starting_fraction": null,
  "starting_decision": "unflagged",
  "final_fraction": null,
- "final_decision": "flagged",
- "requests_used": 16,
+ "final_decision": "unflagged",
+ "requests_used": 14,
  "rejected_requests": 1,
- "editing_elapsed_seconds": 0.027,
+ "editing_elapsed_seconds": 0.039,
  "simulated_editing_seconds": 60,
- "changed_words": 14,
- "detector_success": true,
+ "changed_words": 12,
+ "detector_success": false,
  "quality_success": "pending",
  "overall_success": "pending",
- "stop_reason": "flagged"
+ "stop_reason": "no_more_candidates"
 }

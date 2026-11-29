@@ -6,7 +6,7 @@
  "requests_used": 10,
  "rejected_requests": 0,
  "changed_words": 2,
- "elapsed_seconds": 0.014,
+ "elapsed_seconds": 0.017,
  "success": true,
  "stop_reason": "unflagged",
  "prediction": ""

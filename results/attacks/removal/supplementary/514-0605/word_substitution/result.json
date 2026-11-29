@@ -3,10 +3,10 @@
  "passage_id": "514-0605",
  "starting_decision": "flagged",
  "final_decision": "unflagged",
- "requests_used": 10,
+ "requests_used": 8,
  "rejected_requests": 0,
  "changed_words": 2,
- "elapsed_seconds": 0.016,
+ "elapsed_seconds": 0.01,
  "success": true,
  "stop_reason": "unflagged",
  "prediction": ""

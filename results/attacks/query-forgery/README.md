@@ -10,6 +10,6 @@ Synonyms come from `data/synonyms_keyless.json`, written without the key. Prepar
 
 | Configuration | Flagged | Preparation requests (rejected) | Editing requests (rejected) | Changed words | Simulated seconds |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| A | 5 of 5 | 100 (0) | 180 (0) | 75 | 0 |
-| B | 5 of 5 | 100 (4) | 192 (9) | 75 | 780 |
-| C | 5 of 5 | 100 (4) | 192 (9) | 75 | 780 |
+| A | 2 of 5 | 100 (0) | 172 (0) | 59 | 0 |
+| B | 2 of 5 | 100 (4) | 185 (9) | 59 | 780 |
+| C | 2 of 5 | 100 (4) | 185 (9) | 59 | 780 |

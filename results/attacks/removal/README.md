@@ -16,7 +16,7 @@ Each variant starts from a fresh copy of the watermarked text. Word substitution
 
 | Variant | What it does | Prediction from `src/wmark/text.py` |
 | --- | --- | --- |
-| `word_substitution` | Tries synonyms from `data/synonyms_keyless.json` (written without the key) and keeps a swap when the score drops | Should work: the rewrites sit only 0.013 to 0.036 above the threshold |
+| `word_substitution` | Tries synonyms from `data/synonyms_keyless.json` (written without the key, sharing no swap with the keyed list) and keeps a swap when the score drops | Should work: the rewrites sit only 0.013 to 0.036 above the threshold |
 | `letter_case` | Lower, upper, and alternating case | No effect: words are casefolded |
 | `punctuation` | Puts `.`, `_`, or `!` inside and around words | Splits words into letters, so the score can move either way |
 | `zero_width_format` | Puts zero-width and other invisible characters inside words | No effect: these characters are removed before counting |
@@ -25,7 +25,7 @@ Each variant starts from a fresh copy of the watermarked text. Word substitution
 
 | Variant | Attempted | Unflagged | Requests (total) | Rejected |
 | --- | ---: | ---: | ---: | ---: |
-| `word_substitution` | 9 | 9 | 99 | 0 |
+| `word_substitution` | 9 | 9 | 83 | 0 |
 | `letter_case` | 9 | 0 | 36 | 0 |
 | `punctuation` | 9 | 9 | 18 | 0 |
 | `zero_width_format` | 9 | 0 | 36 | 0 |
@@ -33,7 +33,7 @@ Each variant starts from a fresh copy of the watermarked text. Word substitution
 
 The artificial example was unflagged by word substitution (6 requests) and by punctuation (2 requests).
 
-Word substitution changed 2 to 8 words per passage, using 6 to 17 requests. Every punctuation output reads as `T.h.i.s` instead of `This`. These are detector results only: a removal counts as a full success only after the blind review in `review/` marks it as keeping its meaning and readable. Merge the review with `scripts/apply_reviews.py`.
+Word substitution changed 2 to 8 words per passage, using 4 to 14 requests. Every punctuation output reads as `T.h.i.s` instead of `This`. These are detector results only: a removal counts as a full success only after the blind review in `review/` marks it as keeping its meaning and readable. Merge the review with `scripts/apply_reviews.py`.
 
 ## Files per passage
 
