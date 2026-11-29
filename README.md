@@ -86,6 +86,8 @@ uv run python scripts/service_client.py --server http://127.0.0.1:8765 --token "
 
 State lives in `results/service/state.sqlite3`. `--reset` clears counters and logs and issues new tokens; `--self-check` runs a quick check.
 
+To see every control working, run `uv run python scripts/service_demo.py`. It saves the responses to `results/service/demo.json` (see `results/service/README.md`).
+
 - **Roles.** `submitter-01` may call `POST /v1/detect`. `auditor-01` may call `GET /v1/audit/requests`.
 - **Responses.** Score mode returns the green fraction (rounded to 6 decimal places), word counts, and the decision. Binary mode returns only the decision and also hides fractions and word counts from audit output.
 - **Logging.** Each request logs account, timestamp, endpoint, outcome, HTTP status, rate-limit status, and for scored requests the word count and decision. Passage text is never logged. Parse errors (`400`, `413`) are rejected before authentication and are not logged.
@@ -114,7 +116,9 @@ uv run python scripts/attack_query_forgery_review.py
 uv run python scripts/apply_reviews.py --reviewer "Will Nahra"   # merge filled sheets into the results
 ```
 
-Query-access attack code in `src/wmark/attacks/` never reads the key; it only talks to the service. The driver scripts hold the key for setup and scoring.
+Query-access attack code in `src/wmark/attacks/` never reads the key; it only talks to the service. The driver scripts hold the key for setup and scoring. Query-access attacks use `data/synonyms_keyless.json`, which was written without the key, so they reuse nothing learned while watermarking.
+
+To review: fill in `Meaning` and `Readable` with yes or no in each `review/review_sheet.md`, then run `apply_reviews.py`. Sheets that are still blank are skipped.
 
 Rerunning an attack resets its review results to pending, so rerun `apply_reviews.py` afterwards. Rerunning a `*_review.py` script reshuffles the labels and blanks the sheet. Each attack directory has a README with its results.
 
@@ -126,7 +130,7 @@ Rerunning an attack resets its review results to pending, so rerun `apply_review
 | `scripts/` | Pipelines, service, attack drivers, and review tools |
 | `tests/` | Unit tests |
 | `config/` | `settings.toml` (frozen), `settings_v2.toml` and `settings_v3.toml` (post-evaluation thresholds) |
-| `data/` | Source texts, passage pool, splits, and `synonyms.json` |
+| `data/` | Source texts, passage pool, splits, `synonyms.json` (for watermarking), and `synonyms_keyless.json` (for query attacks) |
 | `results/` | Every saved run, review, and attack output |
 | `report/` | Reports, their Typst layout, and figures |
 | `secrets/` | Demonstration watermark key |
