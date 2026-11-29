@@ -12,28 +12,16 @@ Recommendation
 
 We do not recommend using this detector to decide whether an individual person cheated or where a piece of writing came from. It can be useful for an operator to check text that its own watermarking tool produced, but it should not be the basis for misconduct findings or authorship claims.
 
-We would refuse the following uses:
-
-- automatic penalties or judgments based on a flag;
-- judging short passages under 100 words with the 0.55 threshold;
-- claims about real authorship;
-- public or student access to the detector;
-- account-specific keys used to trace a document back to an account.
+We would refuse these uses: automatic penalties or judgments based on a flag; judging short passages under 100 words with the 0.55 threshold; claims about real authorship; public or student access to the detector; and account-specific keys used to trace a document back to an account.
 
 Evidence and limits
 ------------
 
-The current threshold is 0.55: a passage is flagged only when the green fraction is strictly greater than 55%. In the 150 unmarked public-domain evaluation passages, 3 were incorrectly flagged, for a false-positive rate of 2.0%. A fixed detector and independent, representative samples of this size would put a zero-error upper bound at about 2%; the observed 3-error result gives an approximate 95% interval of 0.4% to 5.7%. Results from passages in the same book may be correlated, so the real uncertainty can be larger.
+The current threshold is 0.55: a passage is flagged only when the green fraction is strictly greater than 55%. In the 150 unmarked public-domain evaluation passages, 3 were incorrectly flagged, for a false-positive rate of 2.0%. The exact 95% interval for 3 in 150 is 0.4% to 5.7%. Results from passages in the same book may be correlated, so the real uncertainty can be larger.
 
 For an assumed 10,000 unmarked submissions per year, 2.0% means about 200 false flags. The range implied by the interval is roughly 41 to 573. The rate also varied by length: shorter passages were more likely to be flagged. The test books are old public-domain prose, not modern student or workplace writing. Modern, multilingual, highly formatted, or unusually short submissions could behave differently.
 
-The experiment data is small: no more than 10 passages were used for key or removal attacks, and only 5 were used for query-forgery comparisons. It cannot establish that these results will hold for broader populations.
-
-The attacks are relevant. Key disclosure allowed the existing watermarking pipeline to flag 7 of 10 unmarked originals at the detector. Quality review of those candidates is pending, so usable key-forgery success is not yet known. A later sentence-rewriting test in the project produced 8 usable and flagged outputs out of 10, but that test used previously examined passages and cannot be treated as an independent estimate.
-
-Query-access forgery was attempted on 5 originals in three configurations. None reached a flagged result in A, B, or C. Repeated 1000-word queries disclosed fixed colors in all three configurations, even in binary mode. The query candidates have not yet received human review, and quality success remains pending.
-
-The removal experiment was also detector-focused. Punctuation changes can split or separate words and flip a decision, but may produce unreadable text. Letter-case and format-character changes had little or no effect. The usable removal rates still depend on the outstanding human reviews.
+The attacks show the detector cannot be relied on in either direction. With query access alone, a few word swaps removed the watermark from 8 of 9 passages while keeping them readable, using at most 14 queries each. Forgery produced no usable output: the key-access pipeline flagged 7 of 10 originals and query access flagged 2 of 5, but every flagged text was judged unreadable. Sentence rewriting with the key did make 9 of 10 originals flag while staying readable, though it was designed after the evaluation. Returning only the decision did not help, because repeating a word reveals its color. These results come from at most 10 passages per attack.
 
 Access
 ------------
@@ -57,13 +45,7 @@ Metadata should be kept for one financial quarter or academic term, plus the app
 Review and appeal
 ------------
 
-A person whose text is flagged should be told:
-
-- that the detector was used;
-- the threshold and final score;
-- the passage word count;
-- the known false-positive rate; and
-- the limits of what the result establishes.
+A person whose text is flagged should be told that the detector was used, the threshold and final score, the passage word count, the known false-positive rate, and the limits of what the result establishes.
 
 The person should be able to ask an independent reviewer to rerun the fixed detector on the same text. The reviewer can make a written or oral finding before any other decision is made.
 
@@ -72,14 +54,7 @@ A flag only shows that the text has a green fraction above 55%. It is not enough
 Key disclosure
 ------------
 
-Anyone outside the operator who obtains the key can remove or forge watermarks. The operator should:
-
-1. stop decisions based on the old key;
-2. revoke the exposed key and account access;
-3. investigate how the key was disclosed;
-4. generate a new random key and rewatermark only operator-controlled text;
-5. keep the old and new key periods in the audit record; and
-6. reopen decisions that relied on flags after the earliest possible exposure.
+Anyone outside the operator who obtains the key can remove or forge watermarks. The operator should, in order: (1) stop decisions based on the old key; (2) revoke the exposed key and account access; (3) investigate how the key was disclosed; (4) generate a new random key and rewatermark only operator-controlled text; (5) keep the old and new key periods in the audit record; and (6) reopen decisions that relied on flags after the earliest possible exposure.
 
 Earlier flags were also not proof on their own. If the key was disclosed, any later text could be forged, which makes such flags less dependable.
 
