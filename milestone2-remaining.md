@@ -9,8 +9,8 @@ What is done, what is left, and where each piece lives. The assignment is sectio
 | Removal with query access | Done, reviewed | `results/attacks/removal/` |
 | Key-access forgery | Done, reviewed | `results/attacks/key-forgery/` |
 | Query-access forgery (A, B, C) | Done, reviewed | `results/attacks/query-forgery/` |
-| Report (max 6 pages) | Drafted, 5 pages | `report/MS2report.md` |
-| Policy memo (max 2 pages) | Drafted, 2 pages | `report/MS2memo.md` |
+| Report (max 6 pages) | Final, 5 pages | `report/MS2report.md` |
+| Policy memo (max 2 pages) | Final, 2 pages | `report/MS2memo.md` |
 | Contribution statement | Drafted | `README.md` |
 
 ## Detector results so far
@@ -28,7 +28,7 @@ The required removal set (the Milestone 1 word swaps) has no eligible passages, 
 ## Left to do
 
 1. ~~**Blind review.**~~ Done (#17, applied in #18).
-2. **Report and memo.** Review results are filled in. Team agrees on both.
-3. **Contribution statement.** Each member checks their Milestone 2 row in `README.md` and adds report and memo credits.
-4. **PDFs.** With Times New Roman installed, build and commit `report/MS2report.pdf` and `report/MS2memo.pdf`, and confirm the page limits.
+2. ~~**Report and memo.**~~ Done, approved by the team.
+3. ~~**Contribution statement.**~~ Done, also in `report/contributions.pdf`.
+4. ~~**PDFs.**~~ Done: report 5 pages, memo 2 pages.
 5. **Submit.** Give course staff repository access, then submit the report, memo, and repository link.
