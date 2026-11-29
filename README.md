@@ -19,8 +19,6 @@ typst compile report/MS2memo.typ
 typst compile --root . report/contributions.typ   # reads the contribution statement from this README
 ```
 
-Milestone 2 progress is tracked in `milestone2-remaining.md`.
-
 ## Setup
 
 Requires Python 3.13+ and [uv](https://docs.astral.sh/uv/). There are no third-party runtime dependencies; `matplotlib` is only needed for figures.
