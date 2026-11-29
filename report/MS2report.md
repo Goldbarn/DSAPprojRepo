@@ -23,7 +23,7 @@ Rate limiting uses a per-account fixed window, set to 20 requests per 60 seconds
 
 Attack code is kept apart from the service. The query-access modules (`removal.py`, `query_forgery.py`) never import the key or the color function, and see only HTTP responses. A separate experiment driver resets service state, advances a simulated clock after `429` responses, and records hidden scores for analysis.
 
-The query attacks also reuse nothing learned with the key. Our watermarking synonym list was chosen while looking at word colors, so the query attacks use a separate list, `data/synonyms_keyless.json`, written from general vocabulary without the key.
+The query attacks also reuse nothing learned with the key. Our watermarking synonym list was chosen while looking at word colors, so the query attacks use a separate list, `data/synonyms_keyless.json`. It was written from general vocabulary without the key, and every pair that also appears in the keyed list or the key-forgery swaps was then removed. A test checks that the two share no swap.
 
 Attack setup
 ------------
@@ -54,7 +54,7 @@ So that removal could still be measured on usable text, we ran it on the sentenc
 
 | Variant | Attempted | Detector successes | Passed review | Full successes | Requests (total) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Word substitution | 9 | 9 | pending | pending | 99 |
+| Word substitution | 9 | 9 | pending | pending | 83 |
 | Letter case | 9 | 0 | none changed | 0 | 36 |
 | Punctuation | 9 | 9 | pending | pending | 18 |
 | Zero-width and format characters | 9 | 0 | none changed | 0 | 36 |
@@ -64,7 +64,7 @@ So that removal could still be measured on usable text, we ran it on the sentenc
 
 Before running the attacks we predicted from `src/wmark/text.py` that letter case and zero-width characters would have no effect, and both predictions held. The detector casefolds every word, and Unicode category Cf characters are removed before tokenizing, so these edits never change a single word. Punctuation inside a word, by contrast, splits it, because our tokenizer treats a word as a run of letters. `This` becomes `T.h.i.s`, four one-letter words with their own colors. That flipped all 9 passages with only 2 requests each, but every output reads as dotted letters. In the earlier review of these same outputs, all 9 were judged unreadable. Changed-word counts for punctuation were 479 to 665, since each split word counts as several changes.
 
-Word substitution was query-guided. It tried each synonym from the keyless list and kept a swap only when the returned green fraction dropped. It flipped all 9 passages, changing 2 to 8 words and using 6 to 17 requests each. Since these passages sat so close to the threshold, a few swaps from green words to red ones were enough. Whether the edited text still reads well is the open question for the review.
+Word substitution was query-guided. It tried each synonym from the keyless list and kept a swap only when the returned green fraction dropped. It flipped all 9 passages, changing 2 to 8 words and using 4 to 14 requests each, 83 in total. Since these passages sat so close to the threshold, a few swaps from green words to red ones were enough. Whether the edited text still reads well is the open question for the review.
 
 Forgery with the key
 ------------
@@ -91,33 +91,33 @@ Forgery with query access
 
 **Attack.** In each configuration, the driver reset service state and the attacker started with no learned colors. Preparation spent its 100 requests probing the words in the five originals that have a synonym in the keyless list, along with those synonyms. Editing then walked through each passage. Whenever a red word had a synonym whose words were all green, it made the swap, probing any unknown color with the passage's own budget. After each swap it submitted the text once, only to see whether it was flagged yet, and it stopped as soon as it was. Because the attacker never needs the score, it behaves the same in all three configurations. Colors learned on one passage were reused on the next.
 
-| Configuration | Response | Rate limit | Editing requests (rejected) | Changed words | Simulated time | Flagged | Full successes |
+| Configuration | Response | Rate limit | Editing requests (rejected) | Changed words | Simulated wait: preparation / editing | Flagged | Full successes |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| A | Score and decision | Off | 180 (0) | 75 | 0 min | 5 of 5 | pending |
-| B | Score and decision | 20 per 60 s | 192 (9) | 75 | 13 min | 5 of 5 | pending |
-| C | Decision only | 20 per 60 s | 192 (9) | 75 | 13 min | 5 of 5 | pending |
+| A | Score and decision | Off | 172 (0) | 59 | 0 / 0 min | 2 of 5 | pending |
+| B | Score and decision | 20 per 60 s | 185 (9) | 59 | 4 / 9 min | 2 of 5 | pending |
+| C | Decision only | 20 per 60 s | 185 (9) | 59 | 4 / 9 min | 2 of 5 | pending |
 
-*Table 4. Query-access forgery on the 5 preselected originals. Preparation used 100 requests in each configuration (4 rejected in B and C). Simulated time covers preparation and editing.*
+*Table 4. Query-access forgery on the 5 preselected originals. Preparation used 100 requests in each configuration (4 rejected in B and C). Wall-clock time was under a second per passage.*
 
-Every configuration flagged all 5 passages with the same final texts, so the 15 outputs under review are 5 texts seen three times. Scores rose from 0.374 to 0.500 at the start to 0.551 to 0.558 at the end, with 6 to 25 changed words and 15 to 74 editing requests per passage. Preparation learned 98 colors in A and 94 in B and C. By the end of editing the attacker knew about 200.
+All three configurations flagged the same 2 passages with the same final texts: `1184-1511` went from 0.500 to 0.558 with 6 changed words, and `345-0233` from 0.497 to 0.551 with 10. The other 3 stopped at 0.465 to 0.536, when no learned red-to-green swap was left, after 13 to 84 editing requests each. They were limited by the synonym list, not the budget. Preparation learned 98 colors in A and 94 in B and C, and the attacker knew about 206 by the end of editing. Because the 15 outputs under review are 5 texts seen three times, they also check the reviewer's consistency.
 
-Hiding the score made no difference: the attacker learned colors from decisions alone and only ever asked whether the text was flagged. The rate limit cost time but not success. In B and C, each `429` used one request from the budget, and the attacker then had to wait for the next window, which added 13 simulated minutes per configuration. With N accounts the attacker could learn colors N times as fast.
+Hiding the score made no difference: the attacker learned colors from decisions alone and only ever asked whether the text was flagged. The rate limit cost time but not success. In B and C, each `429` used one request from the budget, and the attacker then waited for the next window: 4 simulated minutes during preparation and 9 during editing. With N accounts the attacker could learn colors N times as fast.
 
-**Key versus query access** on the same 5 passages: key access flagged 3 with no queries, and query access flagged all 5 with 280 to 292 requests per configuration, counting preparation. The query attacker did better because it was willing to make more swaps, using a different synonym list. Whether either produced a usable forgery depends on readability: the keyed outputs were judged unreadable, and the query outputs are pending review.
+**Key versus query access** on the same 5 passages: key access flagged 3 (`46-0155`, `345-0233`, `S05-0533`) with no queries, and query access flagged 2 (`1184-1511`, `345-0233`) with 272 to 285 requests per configuration, counting preparation. Each method found swaps the other did not, because they used different synonym lists. Whether either produced a usable forgery depends on readability: the keyed outputs were judged unreadable, and the query outputs are pending review.
 
 Limits and untested cases
 ------------
 
-Every comparison here rests on at most 9 eligible passages, and the configuration comparison rests on 5, from five books. With 5 passages, even 5 of 5 is consistent with a true rate as low as about 48% (exact 95% lower bound), so these results describe these passages, not the attacks in general. Removal was measured only on rewrites that sit just above the threshold, and they come from a post-evaluation method. A single teammate does all quality review, and his repeat judgments of the same texts did not fully agree.
+Every comparison here rests on at most 9 eligible passages, and the configuration comparison rests on 5, from five books. With so few passages the uncertainty is wide: 9 of 9 is consistent with a true rate as low as about 66%, and 2 of 5 with anywhere from about 5% to 85% (exact 95% intervals). These results describe these passages, not the attacks in general. Removal was measured only on rewrites that sit just above the threshold, and they come from a post-evaluation method. A single teammate does all quality review, and his repeat judgments of the same texts did not fully agree.
 
-The keyless synonym list was written for this project with an AI assistant, from general vocabulary and without the key. It favors common words (for example `and` to `plus`, `the` to `this`) that are easy to swap but can hurt readability. A different list would give different results.
+The keyless synonym list was written for this project with an AI assistant, from general vocabulary and without the key. Removing its overlap with the keyed list cut query forgery from 5 of 5 flagged to 2 of 5, so these results depend heavily on the list. It also favors easy swaps such as `and` to `plus` that can hurt readability.
 
 We did not test: Cyrillic or other lookalike letters, which NFKC does not fold and which we predict would give a word a new color; probing many words in one query; sentence rewriting with only query access; multiple accounts; or score precision and input-size limits as defenses. Our attacks ran only against our own local service. The color-disclosure weakness applies to any detector that scores fixed per-word colors and reports a decision on arbitrary input. We would describe it to the operator of such a service privately before publishing details or code aimed at it.
 
 Conclusion
 ------------
 
-On these passages, the detector was easy to fool. Query access alone was enough to unflag all 9 watermarked rewrites with 2 to 8 changed words, and to flag all 5 unmarked originals, even when the service showed only the decision. The service controls work as designed, but they did not stop either attack: score hiding does not hide colors, and the rate limit only adds time. What remains to decide each success is readability, which the pending review will settle. **[Update this paragraph once the review is in.]**
+On these passages, the detector was easy to fool. Query access alone was enough to unflag all 9 watermarked rewrites with 2 to 8 changed words, and to flag 2 of 5 unmarked originals, with the same results when the service showed only the decision. The service controls work as designed, but they did not stop either attack: score hiding does not hide colors, and the rate limit only adds time. What remains to decide each success is readability, which the pending review will settle. **[Update this paragraph once the review is in.]**
 
 References
 ------------

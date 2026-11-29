@@ -9,7 +9,7 @@ What is done, what is left, and where each piece lives. The assignment is sectio
 | Removal with query access | Run; **review pending** | `results/attacks/removal/` |
 | Key-access forgery | Done, reviewed | `results/attacks/key-forgery/` |
 | Query-access forgery (A, B, C) | Run; **review pending** | `results/attacks/query-forgery/` |
-| Report (max 6 pages) | Drafted, 4 pages | `report/MS2report.md` |
+| Report (max 6 pages) | Drafted, 5 pages | `report/MS2report.md` |
 | Policy memo (max 2 pages) | Drafted, 2 pages | `report/MS2memo.md` |
 | Contribution statement | Drafted | `README.md` |
 
@@ -21,7 +21,7 @@ What is done, what is left, and where each piece lives. The assignment is sectio
 | Removal, punctuation | 9 | 9 | pending (all 9 were unreadable in the earlier review) |
 | Removal, letter case and invisible characters | 9 | 0 | none changed the text |
 | Key forgery | 10 | 7 | 0 full successes (only one output was readable, and it was not flagged) |
-| Query forgery, each of A, B, C | 5 | 5 | pending |
+| Query forgery, each of A, B, C | 5 | 2 | pending |
 
 The required removal set (the Milestone 1 word swaps) has no eligible passages, so its rate is not applicable. The removal rows above use the post-Milestone 1 rewrites and are reported separately.
 
