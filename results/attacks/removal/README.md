@@ -42,7 +42,7 @@ per passage. Every attempt is saved, including rejected requests.
 | Supplementary | `zero_width_format` | 9 | 0 | 36 | 0 |
 | Supplementary | character-change combined | 9 | 9 | — | 0 |
 
-These are detector-level successes. Will Nahra blind-reviewed the 15 pairs where the attack kept
+These are detector-level successes. Wil Nahra blind-reviewed the 15 pairs where the attack kept
 at least one change (`review/`); `scripts/apply_reviews.py` merged the answers into each
 `result.json` and `report.json`.
 

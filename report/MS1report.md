@@ -2,7 +2,7 @@
 Keyed Text Watermarking: Milestone 1 Report
 ============
 
-Rowan Ess, Austin Sternberg, Will Nahra
+Rowan Ess, Austin Sternberg, Wil Nahra
 
 https://github.com/Goldbarn/DSAPprojRepo
 <!--typst-end-exclude-->
@@ -58,7 +58,7 @@ Six of the 10 attempts reached the target, and the mean score rose from 0.427 be
 
 To quality check, a teammate who did not edit the passages read 20 completely shuffled original and edited text pairs, the 10 word-swap outputs and the 10 sentence rewrites, stripped of all IDs, scores, system decisions, or target statuses. The reviewer then decided if the core meaning of the passage was preserved and if the resulting prose remained readable, and both answers had to be yes for an output to be usable. A teammate's familiarity with how the scheme operates could make awkward wording seem more acceptable, so hiding the scores reduces bias but does not eliminate it.
 
-Will Nahra, who did not edit any of the passages, completed the review. None of the 10 word-swap outputs were usable. Nine of them preserved the core meaning, the exception being a passage from *War and Peace*, but all 10 failed on readability, so the usable watermarking success rate of our frozen procedure is 0 of 10. Failed outputs included phrases such as "This fellows of this party", "stooping some tiny", "boyish great nature", and "some lively tiny woman". All 10 sentence rewrites, discussed below, passed both questions. This is the judgment of one reviewer on one pass, so these counts should not be read as precise rates.
+Wil Nahra, who did not edit any of the passages, completed the review. None of the 10 word-swap outputs were usable. Nine of them preserved the core meaning, the exception being a passage from *War and Peace*, but all 10 failed on readability, so the usable watermarking success rate of our frozen procedure is 0 of 10. Failed outputs included phrases such as "This fellows of this party", "stooping some tiny", "boyish great nature", and "some lively tiny woman". All 10 sentence rewrites, discussed below, passed both questions. This is the judgment of one reviewer on one pass, so these counts should not be read as precise rates.
 
 Our evaluation yielded an unmarked false-positive rate of 2.0%, with exactly 3 out of 150 natural human passages being incorrectly flagged as watermarked. These passages were never edited, so word substitution did not cause these flags. In these cases, natural text simply matched our static key's "green" criteria heavily enough to breach the 0.55 threshold. Because our detector only counts colors, it cannot distinguish between an intentional watermark and a human author who simply happens to write with a high density of green-hashed words. On these passages, a fixed color count at 0.55 wrongly flagged about 2% of human text, so a flag alone is not evidence that text was watermarked.
 
