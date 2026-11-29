@@ -6,7 +6,7 @@
  "requests_used": 4,
  "rejected_requests": 0,
  "changed_words": 0,
- "elapsed_seconds": 0.02,
+ "elapsed_seconds": 0.014,
  "success": false,
  "stop_reason": "no_effect",
  "prediction": "no effect: Unicode category Cf is removed by preprocess() before tokenizing"

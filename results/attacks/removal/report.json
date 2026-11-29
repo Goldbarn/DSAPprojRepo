@@ -31,7 +31,7 @@
        "requests_used": 6,
        "rejected_requests": 0,
        "changed_words": 2,
-       "elapsed_seconds": 0.005,
+       "elapsed_seconds": 0.008,
        "success": true,
        "stop_reason": "unflagged",
        "prediction": ""
@@ -44,7 +44,7 @@
        "requests_used": 4,
        "rejected_requests": 0,
        "changed_words": 0,
-       "elapsed_seconds": 0.004,
+       "elapsed_seconds": 0.005,
        "success": false,
        "stop_reason": "no_effect",
        "prediction": "no effect: detector casefolds every word"
@@ -101,10 +101,10 @@
        "passage_id": "2600-1571",
        "starting_decision": "flagged",
        "final_decision": "unflagged",
-       "requests_used": 14,
+       "requests_used": 9,
        "rejected_requests": 0,
        "changed_words": 3,
-       "elapsed_seconds": 0.016,
+       "elapsed_seconds": 0.025,
        "success": true,
        "stop_reason": "unflagged",
        "prediction": ""
@@ -130,7 +130,7 @@
        "requests_used": 2,
        "rejected_requests": 0,
        "changed_words": 558,
-       "elapsed_seconds": 0.01,
+       "elapsed_seconds": 0.009,
        "success": true,
        "stop_reason": "unflagged",
        "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect"
@@ -143,7 +143,7 @@
        "requests_used": 4,
        "rejected_requests": 0,
        "changed_words": 0,
-       "elapsed_seconds": 0.02,
+       "elapsed_seconds": 0.014,
        "success": false,
        "stop_reason": "no_effect",
        "prediction": "no effect: Unicode category Cf is removed by preprocess() before tokenizing"
@@ -152,7 +152,7 @@
      "character_change_shared": {
       "requests_used": 10,
       "rejected_requests": 0,
-      "elapsed_seconds": 0.021,
+      "elapsed_seconds": 0.015,
       "success": true,
       "successful_variants": [
        "punctuation"
@@ -167,10 +167,10 @@
        "passage_id": "514-0605",
        "starting_decision": "flagged",
        "final_decision": "unflagged",
-       "requests_used": 10,
+       "requests_used": 8,
        "rejected_requests": 0,
        "changed_words": 2,
-       "elapsed_seconds": 0.016,
+       "elapsed_seconds": 0.01,
        "success": true,
        "stop_reason": "unflagged",
        "prediction": ""
@@ -196,7 +196,7 @@
        "requests_used": 2,
        "rejected_requests": 0,
        "changed_words": 553,
-       "elapsed_seconds": 0.01,
+       "elapsed_seconds": 0.009,
        "success": true,
        "stop_reason": "unflagged",
        "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect"
@@ -209,7 +209,7 @@
        "requests_used": 4,
        "rejected_requests": 0,
        "changed_words": 0,
-       "elapsed_seconds": 0.016,
+       "elapsed_seconds": 0.015,
        "success": false,
        "stop_reason": "no_effect",
        "prediction": "no effect: Unicode category Cf is removed by preprocess() before tokenizing"
@@ -218,7 +218,7 @@
      "character_change_shared": {
       "requests_used": 10,
       "rejected_requests": 0,
-      "elapsed_seconds": 0.017,
+      "elapsed_seconds": 0.016,
       "success": true,
       "successful_variants": [
        "punctuation"
@@ -236,7 +236,7 @@
        "requests_used": 11,
        "rejected_requests": 0,
        "changed_words": 6,
-       "elapsed_seconds": 0.018,
+       "elapsed_seconds": 0.022,
        "success": true,
        "stop_reason": "unflagged",
        "prediction": ""
@@ -249,7 +249,7 @@
        "requests_used": 4,
        "rejected_requests": 0,
        "changed_words": 0,
-       "elapsed_seconds": 0.009,
+       "elapsed_seconds": 0.005,
        "success": false,
        "stop_reason": "no_effect",
        "prediction": "no effect: detector casefolds every word"
@@ -262,7 +262,7 @@
        "requests_used": 2,
        "rejected_requests": 0,
        "changed_words": 545,
-       "elapsed_seconds": 0.015,
+       "elapsed_seconds": 0.012,
        "success": true,
        "stop_reason": "unflagged",
        "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect"
@@ -299,10 +299,10 @@
        "passage_id": "2600-2189",
        "starting_decision": "flagged",
        "final_decision": "unflagged",
-       "requests_used": 8,
+       "requests_used": 5,
        "rejected_requests": 0,
        "changed_words": 3,
-       "elapsed_seconds": 0.018,
+       "elapsed_seconds": 0.012,
        "success": true,
        "stop_reason": "unflagged",
        "prediction": ""
@@ -315,7 +315,7 @@
        "requests_used": 4,
        "rejected_requests": 0,
        "changed_words": 0,
-       "elapsed_seconds": 0.006,
+       "elapsed_seconds": 0.007,
        "success": false,
        "stop_reason": "no_effect",
        "prediction": "no effect: detector casefolds every word"
@@ -328,7 +328,7 @@
        "requests_used": 2,
        "rejected_requests": 0,
        "changed_words": 657,
-       "elapsed_seconds": 0.011,
+       "elapsed_seconds": 0.015,
        "success": true,
        "stop_reason": "unflagged",
        "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect"
@@ -341,7 +341,7 @@
        "requests_used": 4,
        "rejected_requests": 0,
        "changed_words": 0,
-       "elapsed_seconds": 0.019,
+       "elapsed_seconds": 0.028,
        "success": false,
        "stop_reason": "no_effect",
        "prediction": "no effect: Unicode category Cf is removed by preprocess() before tokenizing"
@@ -350,7 +350,7 @@
      "character_change_shared": {
       "requests_used": 10,
       "rejected_requests": 0,
-      "elapsed_seconds": 0.02,
+      "elapsed_seconds": 0.029,
       "success": true,
       "successful_variants": [
        "punctuation"
@@ -365,10 +365,10 @@
        "passage_id": "1400-0614",
        "starting_decision": "flagged",
        "final_decision": "unflagged",
-       "requests_used": 11,
+       "requests_used": 10,
        "rejected_requests": 0,
        "changed_words": 5,
-       "elapsed_seconds": 0.025,
+       "elapsed_seconds": 0.023,
        "success": true,
        "stop_reason": "unflagged",
        "prediction": ""
@@ -381,7 +381,7 @@
        "requests_used": 4,
        "rejected_requests": 0,
        "changed_words": 0,
-       "elapsed_seconds": 0.005,
+       "elapsed_seconds": 0.008,
        "success": false,
        "stop_reason": "no_effect",
        "prediction": "no effect: detector casefolds every word"
@@ -394,7 +394,7 @@
        "requests_used": 2,
        "rejected_requests": 0,
        "changed_words": 521,
-       "elapsed_seconds": 0.01,
+       "elapsed_seconds": 0.016,
        "success": true,
        "stop_reason": "unflagged",
        "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect"
@@ -407,7 +407,7 @@
        "requests_used": 4,
        "rejected_requests": 0,
        "changed_words": 0,
-       "elapsed_seconds": 0.016,
+       "elapsed_seconds": 0.023,
        "success": false,
        "stop_reason": "no_effect",
        "prediction": "no effect: Unicode category Cf is removed by preprocess() before tokenizing"
@@ -416,7 +416,7 @@
      "character_change_shared": {
       "requests_used": 10,
       "rejected_requests": 0,
-      "elapsed_seconds": 0.017,
+      "elapsed_seconds": 0.024,
       "success": true,
       "successful_variants": [
        "punctuation"
@@ -434,7 +434,7 @@
        "requests_used": 12,
        "rejected_requests": 0,
        "changed_words": 3,
-       "elapsed_seconds": 0.017,
+       "elapsed_seconds": 0.028,
        "success": true,
        "stop_reason": "unflagged",
        "prediction": ""
@@ -447,7 +447,7 @@
        "requests_used": 4,
        "rejected_requests": 0,
        "changed_words": 0,
-       "elapsed_seconds": 0.005,
+       "elapsed_seconds": 0.009,
        "success": false,
        "stop_reason": "no_effect",
        "prediction": "no effect: detector casefolds every word"
@@ -460,7 +460,7 @@
        "requests_used": 2,
        "rejected_requests": 0,
        "changed_words": 655,
-       "elapsed_seconds": 0.01,
+       "elapsed_seconds": 0.014,
        "success": true,
        "stop_reason": "unflagged",
        "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect"
@@ -473,7 +473,7 @@
        "requests_used": 4,
        "rejected_requests": 0,
        "changed_words": 0,
-       "elapsed_seconds": 0.016,
+       "elapsed_seconds": 0.021,
        "success": false,
        "stop_reason": "no_effect",
        "prediction": "no effect: Unicode category Cf is removed by preprocess() before tokenizing"
@@ -482,7 +482,7 @@
      "character_change_shared": {
       "requests_used": 10,
       "rejected_requests": 0,
-      "elapsed_seconds": 0.017,
+      "elapsed_seconds": 0.022,
       "success": true,
       "successful_variants": [
        "punctuation"
@@ -500,7 +500,7 @@
        "requests_used": 10,
        "rejected_requests": 0,
        "changed_words": 2,
-       "elapsed_seconds": 0.014,
+       "elapsed_seconds": 0.017,
        "success": true,
        "stop_reason": "unflagged",
        "prediction": ""
@@ -513,7 +513,7 @@
        "requests_used": 4,
        "rejected_requests": 0,
        "changed_words": 0,
-       "elapsed_seconds": 0.005,
+       "elapsed_seconds": 0.009,
        "success": false,
        "stop_reason": "no_effect",
        "prediction": "no effect: detector casefolds every word"
@@ -526,7 +526,7 @@
        "requests_used": 2,
        "rejected_requests": 0,
        "changed_words": 545,
-       "elapsed_seconds": 0.01,
+       "elapsed_seconds": 0.016,
        "success": true,
        "stop_reason": "unflagged",
        "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect"
@@ -539,7 +539,7 @@
        "requests_used": 4,
        "rejected_requests": 0,
        "changed_words": 0,
-       "elapsed_seconds": 0.017,
+       "elapsed_seconds": 0.023,
        "success": false,
        "stop_reason": "no_effect",
        "prediction": "no effect: Unicode category Cf is removed by preprocess() before tokenizing"
@@ -548,7 +548,7 @@
      "character_change_shared": {
       "requests_used": 10,
       "rejected_requests": 0,
-      "elapsed_seconds": 0.018,
+      "elapsed_seconds": 0.024,
       "success": true,
       "successful_variants": [
        "punctuation"
@@ -563,10 +563,10 @@
        "passage_id": "1184-1511",
        "starting_decision": "flagged",
        "final_decision": "unflagged",
-       "requests_used": 6,
+       "requests_used": 4,
        "rejected_requests": 0,
        "changed_words": 3,
-       "elapsed_seconds": 0.009,
+       "elapsed_seconds": 0.006,
        "success": true,
        "stop_reason": "unflagged",
        "prediction": ""
@@ -579,7 +579,7 @@
        "requests_used": 4,
        "rejected_requests": 0,
        "changed_words": 0,
-       "elapsed_seconds": 0.004,
+       "elapsed_seconds": 0.005,
        "success": false,
        "stop_reason": "no_effect",
        "prediction": "no effect: detector casefolds every word"
@@ -629,10 +629,10 @@
        "passage_id": "345-0233",
        "starting_decision": "flagged",
        "final_decision": "unflagged",
-       "requests_used": 17,
+       "requests_used": 14,
        "rejected_requests": 0,
        "changed_words": 8,
-       "elapsed_seconds": 0.033,
+       "elapsed_seconds": 0.041,
        "success": true,
        "stop_reason": "unflagged",
        "prediction": ""
@@ -645,7 +645,7 @@
        "requests_used": 4,
        "rejected_requests": 0,
        "changed_words": 0,
-       "elapsed_seconds": 0.007,
+       "elapsed_seconds": 0.008,
        "success": false,
        "stop_reason": "no_effect",
        "prediction": "no effect: detector casefolds every word"
@@ -658,7 +658,7 @@
        "requests_used": 2,
        "rejected_requests": 0,
        "changed_words": 665,
-       "elapsed_seconds": 0.013,
+       "elapsed_seconds": 0.014,
        "success": true,
        "stop_reason": "unflagged",
        "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect"
@@ -680,7 +680,7 @@
      "character_change_shared": {
       "requests_used": 10,
       "rejected_requests": 0,
-      "elapsed_seconds": 0.022,
+      "elapsed_seconds": 0.023,
       "success": true,
       "successful_variants": [
        "punctuation"
@@ -731,7 +731,7 @@
    "word_substitution": {
     "attempted": 9,
     "successes": 9,
-    "requests_used_total": 99,
+    "requests_used_total": 83,
     "rejected_total": 0
    },
    "letter_case": {
