@@ -202,6 +202,7 @@ def main() -> None:
         except FileExistsError as error:
             raise SystemExit(str(error))
         print(json.dumps({"accounts": tokens}, ensure_ascii=False), flush=True)
+        return
 
     handler = make_handler(service)
     server = ThreadingHTTPServer((args.host, args.port), handler)

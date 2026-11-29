@@ -15,7 +15,7 @@ uv run python -m unittest discover -s tests
 uv run python scripts/check_watermark.py   # self-check for the watermarking edits
 ```
 
-Score or watermark a file directly:
+Score or watermark any text file directly:
 
 ```sh
 uv run wm score passage.txt
@@ -64,10 +64,18 @@ Work done after the evaluation is reported separately:
 
 ## Milestone 2: detection service
 
-The service wraps the detector and runs only on loopback. Create the two demonstration accounts once; the tokens are printed once and only their hashes are stored:
+The service wraps the detector and runs only on loopback. To see every control working in one step, run:
+
+```sh
+uv run python scripts/service_demo.py   # saves the responses to results/service/demo.json
+```
+
+To run it yourself, first create the two demonstration accounts. This prints two tokens once and exits; only their hashes are stored. Save them for the client:
 
 ```sh
 uv run python scripts/service_server.py --setup
+export SUBMITTER_TOKEN=<submitter-01 token>   # from the printed JSON
+export AUDITOR_TOKEN=<auditor-01 token>
 ```
 
 Start it in score mode, or in binary mode with a rate limit:
@@ -84,9 +92,7 @@ uv run python scripts/service_client.py --server http://127.0.0.1:8765 --token "
 uv run python scripts/service_client.py --server http://127.0.0.1:8765 --token "$AUDITOR_TOKEN" audit --limit 100
 ```
 
-State lives in `results/service/state.sqlite3`. `--reset` clears counters and logs and issues new tokens; `--self-check` runs a quick check.
-
-To see every control working, run `uv run python scripts/service_demo.py`. It saves the responses to `results/service/demo.json` (see `results/service/README.md`).
+State lives in `results/service/state.sqlite3`. `--setup` refuses to run twice on the same state; use `--reset` instead, which clears counters and logs and prints new tokens. `--self-check` runs a quick check.
 
 - **Roles.** `submitter-01` may call `POST /v1/detect`. `auditor-01` may call `GET /v1/audit/requests`.
 - **Responses.** Score mode returns the green fraction (rounded to 6 decimal places), word counts, and the decision. Binary mode returns only the decision and also hides fractions and word counts from audit output.
@@ -105,22 +111,21 @@ To see every control working, run `uv run python scripts/service_demo.py`. It sa
 
 ## Milestone 2: attacks
 
+Reproduce the saved results. The attacks are deterministic, so only timings change, and the committed review answers are applied again at the end:
+
 ```sh
-uv run python scripts/m2_freeze.py --check          # verify the frozen inputs in results/attacks/m2-inputs/
-uv run python scripts/attack_removal.py             # -> results/attacks/removal/
-uv run python scripts/attack_key_forgery.py         # -> results/attacks/key-forgery/
-uv run python scripts/attack_query_forgery.py       # -> results/attacks/query-forgery/ (configurations A, B, C)
-uv run python scripts/attack_removal_review.py      # blind review sheets, one per attack
-uv run python scripts/attack_key_forgery_review.py
-uv run python scripts/attack_query_forgery_review.py
-uv run python scripts/apply_reviews.py --reviewer "Will Nahra"   # merge filled sheets into the results
+uv run python scripts/m2_freeze.py --check      # verify the frozen inputs in results/attacks/m2-inputs/
+uv run python scripts/attack_removal.py         # -> results/attacks/removal/
+uv run python scripts/attack_key_forgery.py     # -> results/attacks/key-forgery/
+uv run python scripts/attack_query_forgery.py   # -> results/attacks/query-forgery/ (configurations A, B, C)
+uv run python scripts/apply_reviews.py --reviewer "Wil Nahra"
 ```
+
+Each attack directory has a README with its results, and `review/` holds the blind review sheet, its answers, and `key.json`.
 
 Query-access attack code in `src/wmark/attacks/` never reads the key; it only talks to the service. The driver scripts hold the key for setup and scoring. Query-access attacks use `data/synonyms_keyless.json`, which was written without the key and shares no swap with `data/synonyms.json` or the key-forgery records (`tests/test_keyless_synonyms.py` checks this).
 
-To review: fill in `Meaning` and `Readable` with yes or no in each `review/review_sheet.md`, then run `apply_reviews.py`. Sheets that are still blank are skipped.
-
-Rerunning an attack resets its review results to pending, so rerun `apply_reviews.py` afterwards. Rerunning a `*_review.py` script reshuffles the labels and blanks the sheet. Each attack directory has a README with its results.
+**Only for a new review** (after changing an attack so its outputs change): `scripts/attack_removal_review.py`, `scripts/attack_key_forgery_review.py`, and `scripts/attack_query_forgery_review.py` write a fresh blind sheet. This reshuffles the labels and **erases the existing answers**. The reviewer fills in each `Meaning` and `Readable` line with yes or no, then run `apply_reviews.py`. Sheets that are still blank are skipped.
 
 ## Layout
 

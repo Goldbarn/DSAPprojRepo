@@ -208,31 +208,6 @@ def main() -> None:
 
     (OUT / "report.json").write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    (OUT / "README.md").write_text(
-        "# Query-access forgery\n\n"
-        "Configurations A, B, and C reset service state and clear learned colors independently. "
-        "The query attack module receives no key or color function and learns colors only through repeated-word responses.\n\n"
-        "- A: score plus decision, rate limit disabled\n"
-        "- B: score plus decision, 20 requests per 60-second simulated window\n"
-        "- C: decision only, 20 requests per 60-second simulated window\n\n"
-        "Synonyms come from `data/synonyms_keyless.json`, written without the key. "
-        "Preparation has a separate 100-request budget. Each eligible passage has a separate 100-request, 900-second editing budget. "
-        "Simulated seconds count only waiting for the rate-limit window to reset. "
-        "A forgery counts as a full success only after the blind review in `review/` marks it as keeping its "
-        "meaning and readable. Merge the review with `scripts/apply_reviews.py`.\n\n"
-        "| Configuration | Flagged | Preparation requests (rejected) | Editing requests (rejected) | Changed words | Simulated seconds |\n"
-        "| --- | ---: | ---: | ---: | ---: | ---: |\n"
-        + "".join(
-            f"| {name} | {c['summary']['detector_successes']} of {c['summary']['eligible']} "
-            f"| {c['preparation']['requests_used']} ({c['preparation']['rejected_requests']}) "
-            f"| {c['summary']['requests_used_total']} ({c['summary']['rejected_requests_total']}) "
-            f"| {c['summary']['changed_words_total']} "
-            f"| {c['preparation']['simulated_seconds'] + c['summary']['simulated_editing_seconds_total']} |\n"
-            for name, c in report["configurations"].items()
-        ),
-        encoding="utf-8",
-    )
-
     print(json.dumps({config: report["configurations"][config]["summary"] for config in ("A", "B", "C")}, indent=1))
 
 
