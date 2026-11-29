@@ -56,6 +56,20 @@ class DetectorServiceTests(unittest.TestCase):
         finally:
             service.close()
 
+    def test_submitter_cannot_audit_and_auditor_cannot_detect(self) -> None:
+        service = self.make_service()
+        try:
+            tokens = service.setup_accounts()
+            self.assertEqual(service.audit(tokens["submitter-01"]).status, 403)
+            self.assertEqual(service.detect(tokens["auditor-01"], "text").status, 403)
+
+            rows = service.audit(tokens["auditor-01"]).body["requests"]
+            outcomes = {(row["account_id"], row["endpoint"], row["http_status"]) for row in rows}
+            self.assertIn(("submitter-01", "/v1/audit/requests", 403), outcomes)
+            self.assertIn(("auditor-01", "/v1/detect", 403), outcomes)
+        finally:
+            service.close()
+
     def test_binary_response_hides_score_and_counts(self) -> None:
         service = self.make_service(mode="binary")
         try:
@@ -66,10 +80,10 @@ class DetectorServiceTests(unittest.TestCase):
 
             audit = service.audit(tokens["auditor-01"])
             self.assertEqual(audit.status, 200)
+            self.assertTrue(audit.body["requests"])
             for row in audit.body["requests"]:
-                self.assertNotIn("green_fraction", row)
-                self.assertNotIn("green", row)
-                self.assertNotIn("total", row)
+                for field in ("green_fraction", "green", "total", "distinct", "word_count"):
+                    self.assertNotIn(field, row)
         finally:
             service.close()
 
@@ -106,11 +120,11 @@ class DetectorServiceTests(unittest.TestCase):
 
         service = self.make_service(allowance=2)
         try:
-            submitter = service.storage.account_for_token
             count = service.storage._connection.execute(
                 "SELECT request_count FROM rate_windows WHERE account_id = 'submitter-01'"
             ).fetchone()[0]
             self.assertEqual(count, 2)
+            self.assertEqual(service.detect(submitter, "four").status, 429)
         finally:
             service.close()
 
@@ -137,6 +151,11 @@ class DetectorServiceTests(unittest.TestCase):
             service.storage.create_account("submitter-02", "submitter", "separate-account-token")
             separate = service.detect("separate-account-token", "text")
             self.assertEqual(separate.status, 200)
+            self.assertEqual(service.detect("separate-account-token", "text").status, 429)
+
+            counts = dict(service.storage._connection.execute("SELECT account_id, request_count FROM rate_windows"))
+            self.assertEqual(counts["submitter-01"], 1)
+            self.assertEqual(counts["submitter-02"], 1)
         finally:
             service.close()
 
