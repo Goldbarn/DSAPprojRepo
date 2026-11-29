@@ -2,7 +2,7 @@
 Keyed Text Watermarking: Milestone 2 Report
 ============
 
-Rowan Ess, Austin Sternberg, Will Nahra
+Rowan Ess, Austin Sternberg, Wil Nahra
 
 https://github.com/Goldbarn/DSAPprojRepo
 <!--typst-end-exclude-->
@@ -80,7 +80,7 @@ Six candidates reached the 0.56 target and one more ended flagged at 0.551. The 
 
 The reviewer had already judged these exact texts in Milestone 1, under different labels. Two of the 20 judgments changed: `2600-1571` went from meaning not preserved to preserved, and `1184-1511` from unreadable to readable. Neither change affects a success count, but it shows that one reviewer on one pass is not a precise instrument.
 
-This result reflects our substitution method, not the limits of key access. The post-Milestone 1 sentence rewrites were made from these same originals by an AI editor working with the key, so they are keyed forgeries in all but name. At 0.55, 9 of 10 are flagged, and all 10 passed the Milestone 1 review. That would be a keyed forgery rate of 9 of 10, and 4 of 5 on the preselected passages, but the method was designed after seeing the evaluation, so we report it only as supporting evidence.
+This result reflects our substitution method but not the limits of key access. The post-Milestone 1 sentence rewrites were made from these same originals by an AI editor working with the key, so they are keyed forgeries in all but name. At 0.55, 9 of 10 are flagged, and all 10 passed the Milestone 1 review. That would be a keyed forgery rate of 9 of 10, and 4 of 5 on the preselected passages, but the method was designed after seeing the evaluation, so we report it only as supporting evidence.
 
 Forgery with query access
 ------------
@@ -99,14 +99,14 @@ Forgery with query access
 
 No configuration produced a flagged output. In A and B, the attack kept 3 to 7 changed words per passage and raised scores by 0.021 to 0.064. The best, `1184-1511`, went from 0.500 to 0.529, still short of 0.55. In C, no single swap flipped a decision, and without scores the attacker had no other signal for progress, so it kept nothing and every final text equals its original. Eight of the ten changed outputs from A and B were judged readable, but because none were flagged, the quality results do not create any successes. The five unchanged C outputs passing review is trivial.
 
-The rate limit cost the attacker time, not success. In B and C, each 429 response cost one request from the budget, then the driver advanced the simulated clock to the next window. Preparation therefore learned 94 colors instead of 98 and spanned at least five 60-second windows instead of finishing at once. Editing used at most 9 of the 100 requests per passage in every configuration. What limited the attack was the vocabulary it could learn in 100 preparation requests and the synonyms available for those words, not the request allowance. With N accounts, preparation could learn about N times as many colors at the same rate.
+The rate limit cost the attacker time but wasnt not success. In B and C, each 429 response cost one request from the budget, then the driver advanced the simulated clock to the next window. Preparation therefore learned 94 colors instead of 98 and spanned at least five 60-second windows instead of finishing at once. Editing used at most 9 of the 100 requests per passage in every configuration. What limited the attack was the vocabulary it could learn in 100 preparation requests and the synonyms available for those words, not the request allowance. With N accounts, preparation could learn about N times as many colors at the same rate.
 
 **Key versus query access** on the same 5 passages: key access flagged 3 with no queries, and query access flagged none with 127 to 130 queries per configuration. Neither produced a usable forgery. The difference in detector successes comes from coverage. Key access knows every word's color, while our query attacker knew about 95.
 
 Limits and untested cases
 ------------
 
-Every comparison here rests on at most 9 eligible passages, and the configuration comparison rests on 5, from five books. Zero successes in 5 passages is consistent with a true rate anywhere from 0 to about 52% (exact 95% upper bound), so these results describe these passages, not the attacks in general. Removal was measured only on rewrites that sit just above the threshold, and they come from a post-evaluation method. A single teammate did all quality review, and his repeat judgments of the same texts did not fully agree.
+Every comparison here rests on at most 9 eligible passages, and the configuration comparison rests on 5, from five books. Zero successes in 5 passages is consistent with a true rate anywhere from 0 to about 52% (exact 95% upper bound), so these results describe these passages and not the attacks in general. Removal was measured only on rewrites that sit just above the threshold, and they come from a post-evaluation method. A single teammate did all quality review, and his repeat judgments of the same texts did not fully agree.
 
 Both query attacks used our own synonym list. That list was built during keyed watermarking to offer green replacements, so it gives the query-forgery attacker words that we already knew, using the key, tend to be green. This favors the attacker, so it does not explain the failure. A strict reading of the rule against reusing keyed watermarking records would require a list built without the key, which we did not test.
 
