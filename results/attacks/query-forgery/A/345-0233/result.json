@@ -10,7 +10,12 @@
  "simulated_editing_seconds": 0,
  "changed_words": 10,
  "detector_success": true,
- "quality_success": "pending",
- "overall_success": "pending",
- "stop_reason": "flagged"
+ "quality_success": false,
+ "overall_success": false,
+ "stop_reason": "flagged",
+ "review": {
+  "reviewer": "Wil Nahra",
+  "meaning_preserved": true,
+  "readable": false
+ }
 }

@@ -13,3 +13,5 @@ Synonyms come from `data/synonyms_keyless.json`, written without the key. Prepar
 | A | 2 of 5 | 100 (0) | 172 (0) | 59 | 0 |
 | B | 2 of 5 | 100 (4) | 185 (9) | 59 | 780 |
 | C | 2 of 5 | 100 (4) | 185 (9) | 59 | 780 |
+
+Wil Nahra blind-reviewed all 15 outputs. Every one kept its meaning and none was judged readable, so there are **0 full successes** in every configuration, including the 2 flagged passages (`1184-1511`, `345-0233`).
