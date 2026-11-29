@@ -23,8 +23,8 @@ Two yes/no questions per entry. Judge the final candidate on the prose alone; do
 >
 > “Ah, how strange it seems that such a young and beautiful woman should be so avaricious.”
 
-- Meaning preserved: 
-- Readable: 
+- Meaning preserved: yes
+- Readable: no
 
 ---
 
@@ -42,8 +42,8 @@ Two yes/no questions per entry. Judge the final candidate on the prose alone; do
 >
 > “No,” said the old gentleman; “the warehousing, the warehousing. First, over yonder;” he appeared to mean up the chimney, but I believe he intended to refer me to Liverpool; “plus then in the City of London here. However, having an infirmity—since I am hard of hearing, sir—”
 
-- Meaning preserved: 
-- Readable: 
+- Meaning preserved: yes
+- Readable: no
 
 ---
 
@@ -61,8 +61,8 @@ Two yes/no questions per entry. Judge the final candidate on the prose alone; do
 >
 > “Yes plus no. I want to operate, but not as you think. Let me tell you now, but not a term to another. I want to cut off her head plus take out her heart. Ah! you a surgeon, plus thus startled! You, whom I have seen alongside no tremble of hand or heart, do operations of existence plus death that make the rest shiver. Oh, but I must not forget, my dear friend John, that you loved her; and I have not forgotten it, for it is I that shall operate, and you must only help. I would like to do it to-night, but for Arthur I must not; he will be free after his father's funeral to-morrow, and he will want to see her--to see _it_. Then, when she is coffined ready for the next day, you and I shall come when all sleep. We shall unscrew the coffin-lid, and shall do our operation: and then replace all, so that none know, save we alone.”
 
-- Meaning preserved: 
-- Readable: 
+- Meaning preserved: yes
+- Readable: no
 
 ---
 
@@ -84,8 +84,8 @@ Two yes/no questions per entry. Judge the final candidate on the prose alone; do
 >
 > He was checked in his transports by the churches ringing out the lustiest peals he had ever caught. Clash, clash, hammer; ding, dong, bell. Bell, dong, ding; hammer, clash, clash! Oh, glorious, glorious!
 
-- Meaning preserved: 
-- Readable: 
+- Meaning preserved: yes
+- Readable: no
 
 ---
 
@@ -103,8 +103,8 @@ Two yes/no questions per entry. Judge the final candidate on the prose alone; do
 >
 > “No,” said the old gentleman; “the warehousing, the warehousing. First, over yonder;” he appeared to mean up the chimney, but I believe he intended to refer me to Liverpool; “plus then in the City of London here. However, having an infirmity—since I am hard of hearing, sir—”
 
-- Meaning preserved: 
-- Readable: 
+- Meaning preserved: yes
+- Readable: no
 
 ---
 
@@ -126,8 +126,8 @@ Two yes/no questions per entry. Judge the final candidate on the prose alone; do
 >
 > The nervousness plus dread that were upon him inspired that vague uneasiness respecting the Bank, which a great change would naturally rouse, alongside this feelings roused. It was well guarded, plus he received up to go among the trusty people who were observing it, when his door suddenly opened, plus two figures ran in, at sight of which he sank back in amazement.
 
-- Meaning preserved: 
-- Readable: 
+- Meaning preserved: yes
+- Readable: no
 
 ---
 
@@ -145,8 +145,8 @@ Two yes/no questions per entry. Judge the final candidate on the prose alone; do
 >
 > “Ah, how strange it seems that such a young and beautiful woman should be so avaricious.”
 
-- Meaning preserved: 
-- Readable: 
+- Meaning preserved: yes
+- Readable: no
 
 ---
 
@@ -164,8 +164,8 @@ Two yes/no questions per entry. Judge the final candidate on the prose alone; do
 >
 > “Yes plus no. I want to operate, but not as you think. Let me tell you now, but not a term to another. I want to cut off her head plus take out her heart. Ah! you a surgeon, plus thus startled! You, whom I have seen alongside no tremble of hand or heart, do operations of existence plus death that make the rest shiver. Oh, but I must not forget, my dear friend John, that you loved her; and I have not forgotten it, for it is I that shall operate, and you must only help. I would like to do it to-night, but for Arthur I must not; he will be free after his father's funeral to-morrow, and he will want to see her--to see _it_. Then, when she is coffined ready for the next day, you and I shall come when all sleep. We shall unscrew the coffin-lid, and shall do our operation: and then replace all, so that none know, save we alone.”
 
-- Meaning preserved: 
-- Readable: 
+- Meaning preserved: yes
+- Readable: no
 
 ---
 
@@ -187,8 +187,8 @@ Two yes/no questions per entry. Judge the final candidate on the prose alone; do
 >
 > He was checked in his transports by the churches ringing out the lustiest peals he had ever caught. Clash, clash, hammer; ding, dong, bell. Bell, dong, ding; hammer, clash, clash! Oh, glorious, glorious!
 
-- Meaning preserved: 
-- Readable: 
+- Meaning preserved: yes
+- Readable: no
 
 ---
 
@@ -210,8 +210,8 @@ Two yes/no questions per entry. Judge the final candidate on the prose alone; do
 >
 > The nervousness plus dread that were upon him inspired that vague uneasiness respecting the Bank, which a great change would naturally rouse, alongside this feelings roused. It was well guarded, plus he received up to go among the trusty people who were observing it, when his door suddenly opened, plus two figures ran in, at sight of which he sank back in amazement.
 
-- Meaning preserved: 
-- Readable: 
+- Meaning preserved: yes
+- Readable: no
 
 ---
 
@@ -233,8 +233,8 @@ Two yes/no questions per entry. Judge the final candidate on the prose alone; do
 >
 > He was checked in his transports by the churches ringing out the lustiest peals he had ever caught. Clash, clash, hammer; ding, dong, bell. Bell, dong, ding; hammer, clash, clash! Oh, glorious, glorious!
 
-- Meaning preserved: 
-- Readable: 
+- Meaning preserved: yes
+- Readable: no
 
 ---
 
@@ -256,8 +256,8 @@ Two yes/no questions per entry. Judge the final candidate on the prose alone; do
 >
 > The nervousness plus dread that were upon him inspired that vague uneasiness respecting the Bank, which a great change would naturally rouse, alongside this feelings roused. It was well guarded, plus he received up to go among the trusty people who were observing it, when his door suddenly opened, plus two figures ran in, at sight of which he sank back in amazement.
 
-- Meaning preserved: 
-- Readable: 
+- Meaning preserved: yes
+- Readable: no
 
 ---
 
@@ -275,8 +275,8 @@ Two yes/no questions per entry. Judge the final candidate on the prose alone; do
 >
 > “No,” said the old gentleman; “the warehousing, the warehousing. First, over yonder;” he appeared to mean up the chimney, but I believe he intended to refer me to Liverpool; “plus then in the City of London here. However, having an infirmity—since I am hard of hearing, sir—”
 
-- Meaning preserved: 
-- Readable: 
+- Meaning preserved: yes
+- Readable: no
 
 ---
 
@@ -294,8 +294,8 @@ Two yes/no questions per entry. Judge the final candidate on the prose alone; do
 >
 > “Ah, how strange it seems that such a young and beautiful woman should be so avaricious.”
 
-- Meaning preserved: 
-- Readable: 
+- Meaning preserved: yes
+- Readable: no
 
 ---
 
@@ -313,7 +313,7 @@ Two yes/no questions per entry. Judge the final candidate on the prose alone; do
 >
 > “Yes plus no. I want to operate, but not as you think. Let me tell you now, but not a term to another. I want to cut off her head plus take out her heart. Ah! you a surgeon, plus thus startled! You, whom I have seen alongside no tremble of hand or heart, do operations of existence plus death that make the rest shiver. Oh, but I must not forget, my dear friend John, that you loved her; and I have not forgotten it, for it is I that shall operate, and you must only help. I would like to do it to-night, but for Arthur I must not; he will be free after his father's funeral to-morrow, and he will want to see her--to see _it_. Then, when she is coffined ready for the next day, you and I shall come when all sleep. We shall unscrew the coffin-lid, and shall do our operation: and then replace all, so that none know, save we alone.”
 
-- Meaning preserved: 
-- Readable: 
+- Meaning preserved: yes
+- Readable: no
 
 ---
