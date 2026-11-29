@@ -2,8 +2,22 @@
 
 A keyed word watermark, its detector, a local detection service, and attacks against it. The assignment is in `project-description-2026-fall.md`.
 
-- Milestone 1 report: `report/MS1report.pdf`
-- Milestone 2 progress: `milestone2-remaining.md`
+## Reports
+
+| Document | Source | PDF |
+| --- | --- | --- |
+| Milestone 1 report | [`report/MS1report.md`](report/MS1report.md) | [`report/MS1report.pdf`](report/MS1report.pdf) |
+| Milestone 2 report (service and attacks) | [`report/MS2report.md`](report/MS2report.md) | [`report/MS2report.pdf`](report/MS2report.pdf) |
+| Milestone 2 policy memo | [`report/MS2memo.md`](report/MS2memo.md) | [`report/MS2memo.pdf`](report/MS2memo.pdf) |
+| Contribution statement | [Contribution statement](#contribution-statement) below | [`report/contributions.pdf`](report/contributions.pdf) |
+
+The text of each report lives in its `.md` file, and the matching `.typ` file sets the layout. Build a PDF with [Typst](https://typst.app) (it fetches the `cmarker` package on first use):
+
+```sh
+typst compile report/MS2report.typ
+typst compile report/MS2memo.typ
+typst compile --root . report/contributions.typ   # reads the contribution statement from this README
+```
 
 ## Setup
 
@@ -195,8 +209,20 @@ Query-access attack code in `src/wmark/attacks/` never reads the key; it only ta
 
 ## Contribution statement
 
+### Milestone 1
+
 | Member | Work | Commits |
 | --- | --- | --- |
-| Rowen Ess | First source list, key generation, early split and first calibration run, first draft of the final report | [c8b9738](https://github.com/Goldbarn/DSAPprojRepo/commit/c8b9738), [260107d](https://github.com/Goldbarn/DSAPprojRepo/commit/260107d), [f052027](https://github.com/Goldbarn/DSAPprojRepo/commit/f052027) |
-| Will Nahra | Second source list including the nonfiction sources, early passage set and split, report edits including the quality-check and false-positive sections, blind human review of the evaluation and calibration outputs | [37c28d8](https://github.com/Goldbarn/DSAPprojRepo/commit/37c28d8), [ed1fa9b](https://github.com/Goldbarn/DSAPprojRepo/commit/ed1fa9b); review answers recorded in [0e23975](https://github.com/Goldbarn/DSAPprojRepo/commit/0e23975), [7f6e766](https://github.com/Goldbarn/DSAPprojRepo/commit/7f6e766) |
+| Rowan Ess | First source list, key generation, early split and first calibration run, first draft of the final report | [c8b9738](https://github.com/Goldbarn/DSAPprojRepo/commit/c8b9738), [260107d](https://github.com/Goldbarn/DSAPprojRepo/commit/260107d), [f052027](https://github.com/Goldbarn/DSAPprojRepo/commit/f052027) |
+| Wil Nahra | Second source list including the nonfiction sources, early passage set and split, report edits including the quality-check and false-positive sections, blind human review of the evaluation and calibration outputs | [37c28d8](https://github.com/Goldbarn/DSAPprojRepo/commit/37c28d8), [ed1fa9b](https://github.com/Goldbarn/DSAPprojRepo/commit/ed1fa9b); review answers recorded in [0e23975](https://github.com/Goldbarn/DSAPprojRepo/commit/0e23975), [7f6e766](https://github.com/Goldbarn/DSAPprojRepo/commit/7f6e766) |
 | Austin Sternberg | Package setup, detector, watermarker, pipeline scripts, merged data and final split, expanded synonym list, final calibration and evaluation runs, post-evaluation tests, review tools, figures, report editing and PDF | [6512aea](https://github.com/Goldbarn/DSAPprojRepo/commit/6512aea), [bc2165d](https://github.com/Goldbarn/DSAPprojRepo/commit/bc2165d), [8214a75](https://github.com/Goldbarn/DSAPprojRepo/commit/8214a75), [58b4da5](https://github.com/Goldbarn/DSAPprojRepo/commit/58b4da5), [c721687](https://github.com/Goldbarn/DSAPprojRepo/commit/c721687), [7691143](https://github.com/Goldbarn/DSAPprojRepo/commit/7691143), [f72c538](https://github.com/Goldbarn/DSAPprojRepo/commit/f72c538), [cb86b43](https://github.com/Goldbarn/DSAPprojRepo/commit/cb86b43) |
+
+### Milestone 2
+
+| Member | Work | Commits |
+| --- | --- | --- |
+| Rowan Ess | First version of the detection service: accounts and roles, request logging, persistent rate limiting, response modes, client, and tests; key-access forgery attack with tests and review sheet; query-access forgery under configurations A, B, and C with tests and review sheet; removed leftover Milestone 1 notes | [b40de6b](https://github.com/Goldbarn/DSAPprojRepo/commit/b40de6b), [796b8ff](https://github.com/Goldbarn/DSAPprojRepo/commit/796b8ff), [9bd877c](https://github.com/Goldbarn/DSAPprojRepo/commit/9bd877c), [d2ad3f6](https://github.com/Goldbarn/DSAPprojRepo/commit/d2ad3f6) |
+| Wil Nahra | Blind quality review of every attack output: the first 40 (removal, key forgery, query forgery) and the 25 new outputs after the reruns; QA pass on the report draft | [ce51503](https://github.com/Goldbarn/DSAPprojRepo/commit/ce51503), [9cee740](https://github.com/Goldbarn/DSAPprojRepo/commit/9cee740), [8232caf](https://github.com/Goldbarn/DSAPprojRepo/commit/8232caf), [67860b7](https://github.com/Goldbarn/DSAPprojRepo/commit/67860b7), [acfbcdb](https://github.com/Goldbarn/DSAPprojRepo/commit/acfbcdb) |
+| Austin Sternberg | Service fixes and HTTP status tests; frozen Milestone 2 inputs and eligibility check; query-access removal attack, driver, runs, and review sheet; merging review answers into the attack records; service demonstration; keyless synonym list and the color-guided query forgery rerun; repository cleanup and README; first drafts of the Milestone 2 report and policy memo | [4e3af94](https://github.com/Goldbarn/DSAPprojRepo/commit/4e3af94), [2fb7993](https://github.com/Goldbarn/DSAPprojRepo/commit/2fb7993), [d1f1959](https://github.com/Goldbarn/DSAPprojRepo/commit/d1f1959), [ad6344f](https://github.com/Goldbarn/DSAPprojRepo/commit/ad6344f), [aeda16f](https://github.com/Goldbarn/DSAPprojRepo/commit/aeda16f), [b0beca0](https://github.com/Goldbarn/DSAPprojRepo/commit/b0beca0), [6e8e7e0](https://github.com/Goldbarn/DSAPprojRepo/commit/6e8e7e0), [1727695](https://github.com/Goldbarn/DSAPprojRepo/commit/1727695), [26a8b8a](https://github.com/Goldbarn/DSAPprojRepo/commit/26a8b8a), [06ac70e](https://github.com/Goldbarn/DSAPprojRepo/commit/06ac70e), [16dd12b](https://github.com/Goldbarn/DSAPprojRepo/commit/16dd12b), [c65d93c](https://github.com/Goldbarn/DSAPprojRepo/commit/c65d93c), [eafc080](https://github.com/Goldbarn/DSAPprojRepo/commit/eafc080), [f3ae0cc](https://github.com/Goldbarn/DSAPprojRepo/commit/f3ae0cc), [0bcd3c6](https://github.com/Goldbarn/DSAPprojRepo/commit/0bcd3c6), [c818ce4](https://github.com/Goldbarn/DSAPprojRepo/commit/c818ce4); drafts in [#11](https://github.com/Goldbarn/DSAPprojRepo/pull/11) |
+
+The Milestone 2 report and policy memo were drafted in [#11](https://github.com/Goldbarn/DSAPprojRepo/pull/11) and reviewed and approved by all three members.
