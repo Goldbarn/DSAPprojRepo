@@ -6,7 +6,7 @@ Configurations A, B, and C reset service state and clear learned colors independ
 - B: score plus decision, 20 requests per 60-second simulated window
 - C: decision only, 20 requests per 60-second simulated window
 
-Preparation has a separate 100-request budget. Each eligible passage has a separate 100-request, 900-second editing budget. Will Nahra blind-reviewed all 15 final candidates (`review/`), and `scripts/apply_reviews.py` merged the answers into each `result.json` and `report.json`.
+Preparation has a separate 100-request budget. Each eligible passage has a separate 100-request, 900-second editing budget. Wil Nahra blind-reviewed all 15 final candidates (`review/`), and `scripts/apply_reviews.py` merged the answers into each `result.json` and `report.json`.
 
 ## Results
 

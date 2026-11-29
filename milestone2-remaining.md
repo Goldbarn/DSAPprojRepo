@@ -12,7 +12,7 @@ Milestone 1 is complete. Sections 1 to 6 are done on `main`. Sections 7 to 9 rem
 | 4. Key-access forgery | done, PR #9 |
 | 5. Query-access forgery | done, PR #10 |
 | 6. Attack records and quality review | done, all 40 pairs reviewed and merged |
-| 7. Report | drafted, `report/MS2report.md` (4 pages with Liberation Serif) |
+| 7. Report | drafted, `report/MS2report.md` (5 pages) |
 | 8. Policy memo | drafted, `report/MS2memo.md` (2 pages) |
 | 9. Reproducibility and contribution | partial, all attack commands documented; contribution statement half done |
 
@@ -91,7 +91,7 @@ No query-forgery original was already flagged. Service state and learned colors 
 
 ## 6. Attack records and quality review (done)
 
-Every attack writes per-attempt `attempts.jsonl`, per-passage `result.json`, original and final text, and a `report.json` summary. Will Nahra blind-reviewed all 40 pairs (15 removal, 10 key forgery, 15 query forgery) in the `review/review_sheet.md` files. `scripts/apply_reviews.py` copies those answers into `review_answers.csv` and merges `quality_success` and `overall_success` into every `result.json` and `report.json`.
+Every attack writes per-attempt `attempts.jsonl`, per-passage `result.json`, original and final text, and a `report.json` summary. Wil Nahra blind-reviewed all 40 pairs (15 removal, 10 key forgery, 15 query forgery) in the `review/review_sheet.md` files. `scripts/apply_reviews.py` copies those answers into `review_answers.csv` and merges `quality_success` and `overall_success` into every `result.json` and `report.json`.
 
 Removal outcome after review: 1 full success (`1400-0614`, word substitution). All 10 punctuation outputs kept the meaning but were judged unreadable.
 

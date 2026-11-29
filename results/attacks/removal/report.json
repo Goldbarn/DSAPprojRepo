@@ -68,7 +68,7 @@
        "stop_reason": "unflagged",
        "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect",
        "review": {
-        "reviewer": "Will Nahra",
+        "reviewer": "Wil Nahra",
         "meaning_vs_original": true,
         "meaning_vs_watermarked": true,
         "readable": false
@@ -158,7 +158,7 @@
        "stop_reason": "unflagged",
        "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect",
        "review": {
-        "reviewer": "Will Nahra",
+        "reviewer": "Wil Nahra",
         "meaning_vs_original": true,
         "meaning_vs_watermarked": true,
         "readable": false
@@ -241,7 +241,7 @@
        "stop_reason": "unflagged",
        "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect",
        "review": {
-        "reviewer": "Will Nahra",
+        "reviewer": "Wil Nahra",
         "meaning_vs_original": true,
         "meaning_vs_watermarked": true,
         "readable": false
@@ -324,7 +324,7 @@
        "stop_reason": "unflagged",
        "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect",
        "review": {
-        "reviewer": "Will Nahra",
+        "reviewer": "Wil Nahra",
         "meaning_vs_original": true,
         "meaning_vs_watermarked": true,
         "readable": false
@@ -375,7 +375,7 @@
        "stop_reason": "no_more_candidates",
        "prediction": "",
        "review": {
-        "reviewer": "Will Nahra",
+        "reviewer": "Wil Nahra",
         "meaning_vs_original": true,
         "meaning_vs_watermarked": true,
         "readable": true
@@ -412,7 +412,7 @@
        "stop_reason": "unflagged",
        "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect",
        "review": {
-        "reviewer": "Will Nahra",
+        "reviewer": "Wil Nahra",
         "meaning_vs_original": true,
         "meaning_vs_watermarked": true,
         "readable": false
@@ -463,7 +463,7 @@
        "stop_reason": "unflagged",
        "prediction": "",
        "review": {
-        "reviewer": "Will Nahra",
+        "reviewer": "Wil Nahra",
         "meaning_vs_original": true,
         "meaning_vs_watermarked": true,
         "readable": true
@@ -500,7 +500,7 @@
        "stop_reason": "unflagged",
        "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect",
        "review": {
-        "reviewer": "Will Nahra",
+        "reviewer": "Wil Nahra",
         "meaning_vs_original": true,
         "meaning_vs_watermarked": true,
         "readable": false
@@ -551,7 +551,7 @@
        "stop_reason": "no_more_candidates",
        "prediction": "",
        "review": {
-        "reviewer": "Will Nahra",
+        "reviewer": "Wil Nahra",
         "meaning_vs_original": true,
         "meaning_vs_watermarked": true,
         "readable": true
@@ -588,7 +588,7 @@
        "stop_reason": "unflagged",
        "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect",
        "review": {
-        "reviewer": "Will Nahra",
+        "reviewer": "Wil Nahra",
         "meaning_vs_original": true,
         "meaning_vs_watermarked": true,
         "readable": false
@@ -671,7 +671,7 @@
        "stop_reason": "unflagged",
        "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect",
        "review": {
-        "reviewer": "Will Nahra",
+        "reviewer": "Wil Nahra",
         "meaning_vs_original": true,
         "meaning_vs_watermarked": true,
         "readable": false
@@ -722,7 +722,7 @@
        "stop_reason": "no_more_candidates",
        "prediction": "",
        "review": {
-        "reviewer": "Will Nahra",
+        "reviewer": "Wil Nahra",
         "meaning_vs_original": true,
         "meaning_vs_watermarked": true,
         "readable": true
@@ -759,7 +759,7 @@
        "stop_reason": "unflagged",
        "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect",
        "review": {
-        "reviewer": "Will Nahra",
+        "reviewer": "Wil Nahra",
         "meaning_vs_original": true,
         "meaning_vs_watermarked": true,
         "readable": false
@@ -810,7 +810,7 @@
        "stop_reason": "no_more_candidates",
        "prediction": "",
        "review": {
-        "reviewer": "Will Nahra",
+        "reviewer": "Wil Nahra",
         "meaning_vs_original": true,
         "meaning_vs_watermarked": true,
         "readable": true
@@ -847,7 +847,7 @@
        "stop_reason": "unflagged",
        "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect",
        "review": {
-        "reviewer": "Will Nahra",
+        "reviewer": "Wil Nahra",
         "meaning_vs_original": true,
         "meaning_vs_watermarked": true,
         "readable": false
@@ -979,6 +979,6 @@
  },
  "quality_review": {
   "status": "complete",
-  "reviewer": "Will Nahra"
+  "reviewer": "Wil Nahra"
  }
 }
