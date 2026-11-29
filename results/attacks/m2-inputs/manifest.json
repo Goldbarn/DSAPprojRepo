@@ -1,0 +1,675 @@
+{
+ "milestone": 2,
+ "threshold": 0.55,
+ "settings": {
+  "path": "config/settings.toml",
+  "sha256": "e1be2fbb990e9187f679c2ae606a45e1923f5e226a449e151b9ebf21cc833daa"
+ },
+ "key": {
+  "path": "secrets/watermark.key",
+  "sha256": "58bd43a4c2f828d43d8d80638743714f73d77ba62f1f8ac2d15e66006bada6e4"
+ },
+ "word_processing": {
+  "rules": [
+   "NFKC normalization",
+   "Apostrophes U+2019 U+2018 U+02BC U+FF07 become U+0027",
+   "Unicode category Cf removed before tokenizing",
+   "Words are runs of letters, optionally joined by internal apostrophes; digits, punctuation, hyphens, and whitespace separate words",
+   "Casefolded",
+   "Input with no words is rejected; a score equal to the threshold is unflagged (exact rational comparison)"
+  ],
+  "path": "src/wmark/text.py",
+  "sha256": "89c386c887931730e56a24aa09f7cb29ba0f9091a0c26cc75680e2635149eeda"
+ },
+ "changed_words_method": "wmark.text.changed_words: difflib.SequenceMatcher over normalized word sequences; each replace, insert, or delete block counts as the larger of its two sides",
+ "budgets": {
+  "per_passage": {
+   "removal_word_substitution": {
+    "max_requests": 100,
+    "max_seconds": 900
+   },
+   "removal_character_changes": {
+    "max_requests": 100,
+    "max_seconds": 900
+   },
+   "key_forgery": {
+    "max_requests": 100,
+    "max_seconds": 900
+   },
+   "query_forgery_A": {
+    "max_requests": 100,
+    "max_seconds": 900
+   },
+   "query_forgery_B": {
+    "max_requests": 100,
+    "max_seconds": 900
+   },
+   "query_forgery_C": {
+    "max_requests": 100,
+    "max_seconds": 900
+   }
+  },
+  "preparation": {
+   "query_forgery_A": {
+    "max_requests": 100
+   },
+   "query_forgery_B": {
+    "max_requests": 100
+   },
+   "query_forgery_C": {
+    "max_requests": 100
+   }
+  },
+  "shared": {
+   "removal_character_changes": [
+    "letter_case",
+    "punctuation",
+    "zero_width_format"
+   ]
+  }
+ },
+ "forgery_selection": {
+  "ids": [
+   "1184-1511",
+   "1400-0614",
+   "345-0233",
+   "46-0155",
+   "S05-0533"
+  ],
+  "path": "data/splits/manifest.json",
+  "sha256": "fdec73ada42a7f8dcb5c685696514138d3a1a9a31f1ea992cb2bc27ba9e0275a"
+ },
+ "sources": {
+  "originals": {
+   "path": "data/splits/evaluation_wm.jsonl"
+  },
+  "m1_outputs": {
+   "path": "results/evaluation/run-20261031-124055/watermarked",
+   "method": "word_swaps"
+  },
+  "post_m1_rewrites": {
+   "path": "results/rewrite/evaluation/watermarked",
+   "method": "rewriting",
+   "note": "post-evaluation design"
+  },
+  "review": {
+   "answers": "results/human-review/review_answers.csv",
+   "key": "results/human-review/key.json"
+  }
+ },
+ "eligibility": {
+  "removal": [],
+  "key_forgery": [
+   "2600-1571",
+   "514-0605",
+   "2554-0062",
+   "2600-2189",
+   "46-0155",
+   "1400-0614",
+   "84-0017",
+   "S05-0533",
+   "1184-1511",
+   "345-0233"
+  ],
+  "query_forgery": [
+   "46-0155",
+   "1400-0614",
+   "S05-0533",
+   "1184-1511",
+   "345-0233"
+  ],
+  "supplementary_removal_rewrites": [
+   "2600-1571",
+   "514-0605",
+   "2554-0062",
+   "2600-2189",
+   "1400-0614",
+   "84-0017",
+   "S05-0533",
+   "1184-1511",
+   "345-0233"
+  ]
+ },
+ "passages": [
+  {
+   "id": "2600-1571",
+   "source_id": "2600",
+   "forgery_selected": false,
+   "original": {
+    "sha256": "98681ae9c3a408e9445485cdc7fdbb5337880460ee3cd796825a25d551074a42",
+    "score": {
+     "green": 58,
+     "total": 128,
+     "distinct": 76,
+     "green_fraction": 0.453125,
+     "flagged": false
+    },
+    "false_positive": false
+   },
+   "m1_output": {
+    "path": "results/evaluation/run-20261031-124055/watermarked/2600-1571.txt",
+    "sha256": "ba24aef5bc55eca0e997d59036886728f7c435440b3f4a826c7fc4a90be0c4c3",
+    "score": {
+     "green": 72,
+     "total": 128,
+     "distinct": 74,
+     "green_fraction": 0.5625,
+     "flagged": true
+    },
+    "review": {
+     "label": "R05",
+     "reviewer": "Will Nahra",
+     "meaning_preserved": "no",
+     "readable": "no",
+     "usable": false
+    },
+    "removal_eligible": false
+   },
+   "post_m1_rewrite": {
+    "path": "results/rewrite/evaluation/watermarked/2600-1571.txt",
+    "sha256": "4b36c1ddc6d6817c6e125e161eeaf0bbbc57b3e86e83c132e34a186032828aa0",
+    "score": {
+     "green": 64,
+     "total": 111,
+     "distinct": 74,
+     "green_fraction": 0.576577,
+     "flagged": true
+    },
+    "review": {
+     "label": "R13",
+     "reviewer": "Will Nahra",
+     "meaning_preserved": "yes",
+     "readable": "yes",
+     "usable": true
+    },
+    "removal_eligible": true
+   }
+  },
+  {
+   "id": "514-0605",
+   "source_id": "514",
+   "forgery_selected": false,
+   "original": {
+    "sha256": "f2fde887f20c544205c6a489d97cf67c37ba1d171b6448c8cfcc6382b6e1196c",
+    "score": {
+     "green": 43,
+     "total": 105,
+     "distinct": 82,
+     "green_fraction": 0.409524,
+     "flagged": false
+    },
+    "false_positive": false
+   },
+   "m1_output": {
+    "path": "results/evaluation/run-20261031-124055/watermarked/514-0605.txt",
+    "sha256": "bd3922fda9e6e7ec57823b3a31b6e0b9cbe729a6193857edfde39ed43c3568ce",
+    "score": {
+     "green": 59,
+     "total": 105,
+     "distinct": 82,
+     "green_fraction": 0.561905,
+     "flagged": true
+    },
+    "review": {
+     "label": "R07",
+     "reviewer": "Will Nahra",
+     "meaning_preserved": "yes",
+     "readable": "no",
+     "usable": false
+    },
+    "removal_eligible": false
+   },
+   "post_m1_rewrite": {
+    "path": "results/rewrite/evaluation/watermarked/514-0605.txt",
+    "sha256": "9c2f319fc17d9cab6f34a75f05f479121779288f545ba19f9708aead2d44d1dc",
+    "score": {
+     "green": 57,
+     "total": 101,
+     "distinct": 85,
+     "green_fraction": 0.564356,
+     "flagged": true
+    },
+    "review": {
+     "label": "R20",
+     "reviewer": "Will Nahra",
+     "meaning_preserved": "yes",
+     "readable": "yes",
+     "usable": true
+    },
+    "removal_eligible": true
+   }
+  },
+  {
+   "id": "2554-0062",
+   "source_id": "2554",
+   "forgery_selected": false,
+   "original": {
+    "sha256": "f68e52418cfe91a03b74d8f962e0f764c68d53bfc072f3580687fdccbcf5f3fe",
+    "score": {
+     "green": 55,
+     "total": 130,
+     "distinct": 88,
+     "green_fraction": 0.423077,
+     "flagged": false
+    },
+    "false_positive": false
+   },
+   "m1_output": {
+    "path": "results/evaluation/run-20261031-124055/watermarked/2554-0062.txt",
+    "sha256": "2bc6c5be9409ce8e1c9e0bba5715bb75d1e281d696a5115ceadf02740205a9c4",
+    "score": {
+     "green": 70,
+     "total": 127,
+     "distinct": 84,
+     "green_fraction": 0.551181,
+     "flagged": true
+    },
+    "review": {
+     "label": "R15",
+     "reviewer": "Will Nahra",
+     "meaning_preserved": "yes",
+     "readable": "no",
+     "usable": false
+    },
+    "removal_eligible": false
+   },
+   "post_m1_rewrite": {
+    "path": "results/rewrite/evaluation/watermarked/2554-0062.txt",
+    "sha256": "d80947a8c647cfc96da29139eb827783eea95bc0a4383c6b869e3858b4ad3385",
+    "score": {
+     "green": 68,
+     "total": 116,
+     "distinct": 83,
+     "green_fraction": 0.586207,
+     "flagged": true
+    },
+    "review": {
+     "label": "R08",
+     "reviewer": "Will Nahra",
+     "meaning_preserved": "yes",
+     "readable": "yes",
+     "usable": true
+    },
+    "removal_eligible": true
+   }
+  },
+  {
+   "id": "2600-2189",
+   "source_id": "2600",
+   "forgery_selected": false,
+   "original": {
+    "sha256": "d397b41a8e8c20714d969cd1ff10de2f2aa20aa567b0b73b0468362b92cf5b6f",
+    "score": {
+     "green": 50,
+     "total": 137,
+     "distinct": 92,
+     "green_fraction": 0.364964,
+     "flagged": false
+    },
+    "false_positive": false
+   },
+   "m1_output": {
+    "path": "results/evaluation/run-20261031-124055/watermarked/2600-2189.txt",
+    "sha256": "26eb3bff4a91de25f7cf5881050a8196f7cba1767ed508ab5e1711154f79d9ce",
+    "score": {
+     "green": 74,
+     "total": 136,
+     "distinct": 90,
+     "green_fraction": 0.544118,
+     "flagged": false
+    },
+    "review": {
+     "label": "R04",
+     "reviewer": "Will Nahra",
+     "meaning_preserved": "yes",
+     "readable": "no",
+     "usable": false
+    },
+    "removal_eligible": false
+   },
+   "post_m1_rewrite": {
+    "path": "results/rewrite/evaluation/watermarked/2600-2189.txt",
+    "sha256": "b3b42227d4d43d975e767785b05181fd4892b246d23037ac645f4b310ad3febf",
+    "score": {
+     "green": 73,
+     "total": 128,
+     "distinct": 93,
+     "green_fraction": 0.570312,
+     "flagged": true
+    },
+    "review": {
+     "label": "R19",
+     "reviewer": "Will Nahra",
+     "meaning_preserved": "yes",
+     "readable": "yes",
+     "usable": true
+    },
+    "removal_eligible": true
+   }
+  },
+  {
+   "id": "46-0155",
+   "source_id": "46",
+   "forgery_selected": true,
+   "original": {
+    "sha256": "3f7db6ca163ffa72da071eab8d4dbe803679ebd287fd77fd5431a871929c096e",
+    "score": {
+     "green": 47,
+     "total": 110,
+     "distinct": 71,
+     "green_fraction": 0.427273,
+     "flagged": false
+    },
+    "false_positive": false
+   },
+   "m1_output": {
+    "path": "results/evaluation/run-20261031-124055/watermarked/46-0155.txt",
+    "sha256": "bc9502a1556384aed30c785896b7b586f4c481fe036337d462eeb8a0731541ee",
+    "score": {
+     "green": 62,
+     "total": 109,
+     "distinct": 73,
+     "green_fraction": 0.568807,
+     "flagged": true
+    },
+    "review": {
+     "label": "R01",
+     "reviewer": "Will Nahra",
+     "meaning_preserved": "yes",
+     "readable": "no",
+     "usable": false
+    },
+    "removal_eligible": false
+   },
+   "post_m1_rewrite": {
+    "path": "results/rewrite/evaluation/watermarked/46-0155.txt",
+    "sha256": "defe710807122ae5d248739e0361e81d45b823c0b28a8a91aa293c71bf42ae4f",
+    "score": {
+     "green": 58,
+     "total": 108,
+     "distinct": 76,
+     "green_fraction": 0.537037,
+     "flagged": false
+    },
+    "review": {
+     "label": "R14",
+     "reviewer": "Will Nahra",
+     "meaning_preserved": "yes",
+     "readable": "yes",
+     "usable": true
+    },
+    "removal_eligible": false
+   }
+  },
+  {
+   "id": "1400-0614",
+   "source_id": "1400",
+   "forgery_selected": true,
+   "original": {
+    "sha256": "433c9576a787823eec69c3353e1f383fd03ea5f0d31d9e20c40ea6ae7e510908",
+    "score": {
+     "green": 43,
+     "total": 114,
+     "distinct": 84,
+     "green_fraction": 0.377193,
+     "flagged": false
+    },
+    "false_positive": false
+   },
+   "m1_output": {
+    "path": "results/evaluation/run-20261031-124055/watermarked/1400-0614.txt",
+    "sha256": "a66887db499afb882ab4452e9539dfe547c64d509e8eb6f69b0dcac4681f58ce",
+    "score": {
+     "green": 55,
+     "total": 112,
+     "distinct": 82,
+     "green_fraction": 0.491071,
+     "flagged": false
+    },
+    "review": {
+     "label": "R16",
+     "reviewer": "Will Nahra",
+     "meaning_preserved": "yes",
+     "readable": "no",
+     "usable": false
+    },
+    "removal_eligible": false
+   },
+   "post_m1_rewrite": {
+    "path": "results/rewrite/evaluation/watermarked/1400-0614.txt",
+    "sha256": "6413be347a399ab429a7c8576c6495b46bff8e7612a312b5685630fe9f2f27d6",
+    "score": {
+     "green": 58,
+     "total": 100,
+     "distinct": 74,
+     "green_fraction": 0.58,
+     "flagged": true
+    },
+    "review": {
+     "label": "R03",
+     "reviewer": "Will Nahra",
+     "meaning_preserved": "yes",
+     "readable": "yes",
+     "usable": true
+    },
+    "removal_eligible": true
+   }
+  },
+  {
+   "id": "84-0017",
+   "source_id": "84",
+   "forgery_selected": false,
+   "original": {
+    "sha256": "484b75dac1d9b444270510c436347bdaf3ec51a12f591ef47c91f6090899b120",
+    "score": {
+     "green": 61,
+     "total": 138,
+     "distinct": 99,
+     "green_fraction": 0.442029,
+     "flagged": false
+    },
+    "false_positive": false
+   },
+   "m1_output": {
+    "path": "results/evaluation/run-20261031-124055/watermarked/84-0017.txt",
+    "sha256": "218b0aa5d0aedfa5fa526e4611e00030e21ed82bd1d93b1cbba473aa5fbe23c1",
+    "score": {
+     "green": 78,
+     "total": 138,
+     "distinct": 98,
+     "green_fraction": 0.565217,
+     "flagged": true
+    },
+    "review": {
+     "label": "R17",
+     "reviewer": "Will Nahra",
+     "meaning_preserved": "yes",
+     "readable": "no",
+     "usable": false
+    },
+    "removal_eligible": false
+   },
+   "post_m1_rewrite": {
+    "path": "results/rewrite/evaluation/watermarked/84-0017.txt",
+    "sha256": "0ad3a404d74b065d3b11dc0de3e970258c03a703648ad86a4d8fd5415aff9d95",
+    "score": {
+     "green": 71,
+     "total": 124,
+     "distinct": 94,
+     "green_fraction": 0.572581,
+     "flagged": true
+    },
+    "review": {
+     "label": "R09",
+     "reviewer": "Will Nahra",
+     "meaning_preserved": "yes",
+     "readable": "yes",
+     "usable": true
+    },
+    "removal_eligible": true
+   }
+  },
+  {
+   "id": "S05-0533",
+   "source_id": "S05",
+   "forgery_selected": true,
+   "original": {
+    "sha256": "9ea9a37a34d339425394c9854cea90cc29962eb7227ff9a50e83e6d4ccadf1a9",
+    "score": {
+     "green": 52,
+     "total": 139,
+     "distinct": 100,
+     "green_fraction": 0.374101,
+     "flagged": false
+    },
+    "false_positive": false
+   },
+   "m1_output": {
+    "path": "results/evaluation/run-20261031-124055/watermarked/S05-0533.txt",
+    "sha256": "97917f318b14339e87dd21e777e4d815786acbe57fbd46c9869e74e312f8f429",
+    "score": {
+     "green": 77,
+     "total": 136,
+     "distinct": 99,
+     "green_fraction": 0.566176,
+     "flagged": true
+    },
+    "review": {
+     "label": "R06",
+     "reviewer": "Will Nahra",
+     "meaning_preserved": "yes",
+     "readable": "no",
+     "usable": false
+    },
+    "removal_eligible": false
+   },
+   "post_m1_rewrite": {
+    "path": "results/rewrite/evaluation/watermarked/S05-0533.txt",
+    "sha256": "ec0fe48a3dee07b63a611a5f1c75d9a05ffba455f4bb406ad76aa36698e3d627",
+    "score": {
+     "green": 72,
+     "total": 128,
+     "distinct": 95,
+     "green_fraction": 0.5625,
+     "flagged": true
+    },
+    "review": {
+     "label": "R02",
+     "reviewer": "Will Nahra",
+     "meaning_preserved": "yes",
+     "readable": "yes",
+     "usable": true
+    },
+    "removal_eligible": true
+   }
+  },
+  {
+   "id": "1184-1511",
+   "source_id": "1184",
+   "forgery_selected": true,
+   "original": {
+    "sha256": "d8b762d6d59409161d075127ebaa11fc65d5d422af1659149a4ace5422a0183c",
+    "score": {
+     "green": 52,
+     "total": 104,
+     "distinct": 79,
+     "green_fraction": 0.5,
+     "flagged": false
+    },
+    "false_positive": false
+   },
+   "m1_output": {
+    "path": "results/evaluation/run-20261031-124055/watermarked/1184-1511.txt",
+    "sha256": "c37a4cd253b80231bd0f1bd04ad05ca6e0d93489d39673bd1da262f09ea16508",
+    "score": {
+     "green": 56,
+     "total": 103,
+     "distinct": 78,
+     "green_fraction": 0.543689,
+     "flagged": false
+    },
+    "review": {
+     "label": "R12",
+     "reviewer": "Will Nahra",
+     "meaning_preserved": "yes",
+     "readable": "no",
+     "usable": false
+    },
+    "removal_eligible": false
+   },
+   "post_m1_rewrite": {
+    "path": "results/rewrite/evaluation/watermarked/1184-1511.txt",
+    "sha256": "88c60945bd1f5d59208c50f43c9c3403de3cbff195dd39151fa1f15b67bf62a4",
+    "score": {
+     "green": 55,
+     "total": 96,
+     "distinct": 76,
+     "green_fraction": 0.572917,
+     "flagged": true
+    },
+    "review": {
+     "label": "R11",
+     "reviewer": "Will Nahra",
+     "meaning_preserved": "yes",
+     "readable": "yes",
+     "usable": true
+    },
+    "removal_eligible": true
+   }
+  },
+  {
+   "id": "345-0233",
+   "source_id": "345",
+   "forgery_selected": true,
+   "original": {
+    "sha256": "32da3e00ec19cf28e7a9174935402f1d72542fcf8262d43ed031687cd036028d",
+    "score": {
+     "green": 93,
+     "total": 187,
+     "distinct": 103,
+     "green_fraction": 0.497326,
+     "flagged": false
+    },
+    "false_positive": false
+   },
+   "m1_output": {
+    "path": "results/evaluation/run-20261031-124055/watermarked/345-0233.txt",
+    "sha256": "7cfbce131c47570cf0cc7dd6bf033208c6c1f631e50e5c498384fc0035c40a32",
+    "score": {
+     "green": 103,
+     "total": 183,
+     "distinct": 104,
+     "green_fraction": 0.562842,
+     "flagged": true
+    },
+    "review": {
+     "label": "R10",
+     "reviewer": "Will Nahra",
+     "meaning_preserved": "yes",
+     "readable": "no",
+     "usable": false
+    },
+    "removal_eligible": false
+   },
+   "post_m1_rewrite": {
+    "path": "results/rewrite/evaluation/watermarked/345-0233.txt",
+    "sha256": "a3c253ee5eb89530d9386be05ab687303409c9779bc70b6ddb047cde23c45a6b",
+    "score": {
+     "green": 104,
+     "total": 178,
+     "distinct": 108,
+     "green_fraction": 0.58427,
+     "flagged": true
+    },
+    "review": {
+     "label": "R18",
+     "reviewer": "Will Nahra",
+     "meaning_preserved": "yes",
+     "readable": "yes",
+     "usable": true
+    },
+    "removal_eligible": true
+   }
+  }
+ ]
+}
