@@ -116,7 +116,7 @@ uv run python scripts/attack_query_forgery_review.py
 uv run python scripts/apply_reviews.py --reviewer "Will Nahra"   # merge filled sheets into the results
 ```
 
-Query-access attack code in `src/wmark/attacks/` never reads the key; it only talks to the service. The driver scripts hold the key for setup and scoring. Query-access attacks use `data/synonyms_keyless.json`, which was written without the key, so they reuse nothing learned while watermarking.
+Query-access attack code in `src/wmark/attacks/` never reads the key; it only talks to the service. The driver scripts hold the key for setup and scoring. Query-access attacks use `data/synonyms_keyless.json`, which was written without the key and shares no swap with `data/synonyms.json` or the key-forgery records (`tests/test_keyless_synonyms.py` checks this).
 
 To review: fill in `Meaning` and `Readable` with yes or no in each `review/review_sheet.md`, then run `apply_reviews.py`. Sheets that are still blank are skipped.
 
