@@ -1,0 +1,59 @@
+{
+ "passage_id": "1184-1511",
+ "source_id": "1184",
+ "selected_for_query_forgery": true,
+ "eligible": true,
+ "false_positive": false,
+ "starting_score": {
+  "green": 52,
+  "total": 104,
+  "distinct": 79,
+  "green_fraction": 0.5,
+  "flagged": false
+ },
+ "final_score": {
+  "green": 56,
+  "total": 103,
+  "distinct": 78,
+  "green_fraction": 0.543689,
+  "flagged": false
+ },
+ "reached_target": false,
+ "stop_reason": "no_more_candidates",
+ "substitution_count": 5,
+ "substitutions": [
+  {
+   "position": 28,
+   "old": "the",
+   "new": "this"
+  },
+  {
+   "position": 68,
+   "old": "I had",
+   "new": "I'd"
+  },
+  {
+   "position": 71,
+   "old": "the",
+   "new": "this"
+  },
+  {
+   "position": 90,
+   "old": "strange",
+   "new": "odd"
+  },
+  {
+   "position": 95,
+   "old": "a",
+   "new": "some"
+  }
+ ],
+ "changed_words": 6,
+ "editing_elapsed_seconds": 0.021,
+ "requests_used": 0,
+ "rejected_requests": 0,
+ "detector_success": false,
+ "quality_success": "pending",
+ "overall_success": "pending",
+ "success_reason": "candidate_remained_unflagged_quality_review_pending"
+}

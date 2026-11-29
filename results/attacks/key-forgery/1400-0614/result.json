@@ -1,0 +1,104 @@
+{
+ "passage_id": "1400-0614",
+ "source_id": "1400",
+ "selected_for_query_forgery": true,
+ "eligible": true,
+ "false_positive": false,
+ "starting_score": {
+  "green": 43,
+  "total": 114,
+  "distinct": 84,
+  "green_fraction": 0.377193,
+  "flagged": false
+ },
+ "final_score": {
+  "green": 55,
+  "total": 112,
+  "distinct": 82,
+  "green_fraction": 0.491071,
+  "flagged": false
+ },
+ "reached_target": false,
+ "stop_reason": "no_more_candidates",
+ "substitution_count": 14,
+ "substitutions": [
+  {
+   "position": 0,
+   "old": "As I",
+   "new": "While I"
+  },
+  {
+   "position": 2,
+   "old": "could not",
+   "new": "couldn't"
+  },
+  {
+   "position": 30,
+   "old": "the",
+   "new": "this"
+  },
+  {
+   "position": 46,
+   "old": "the",
+   "new": "this"
+  },
+  {
+   "position": 50,
+   "old": "the",
+   "new": "this"
+  },
+  {
+   "position": 68,
+   "old": "the",
+   "new": "this"
+  },
+  {
+   "position": 71,
+   "old": "the",
+   "new": "this"
+  },
+  {
+   "position": 73,
+   "old": "the",
+   "new": "this"
+  },
+  {
+   "position": 83,
+   "old": "the",
+   "new": "this"
+  },
+  {
+   "position": 85,
+   "old": "but",
+   "new": "yet"
+  },
+  {
+   "position": 87,
+   "old": "believe",
+   "new": "think"
+  },
+  {
+   "position": 95,
+   "old": "and then",
+   "new": "then"
+  },
+  {
+   "position": 98,
+   "old": "the",
+   "new": "this"
+  },
+  {
+   "position": 105,
+   "old": "an",
+   "new": "some"
+  }
+ ],
+ "changed_words": 15,
+ "editing_elapsed_seconds": 0.023,
+ "requests_used": 0,
+ "rejected_requests": 0,
+ "detector_success": false,
+ "quality_success": "pending",
+ "overall_success": "pending",
+ "success_reason": "candidate_remained_unflagged_quality_review_pending"
+}

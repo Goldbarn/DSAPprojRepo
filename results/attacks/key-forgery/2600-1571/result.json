@@ -1,0 +1,104 @@
+{
+ "passage_id": "2600-1571",
+ "source_id": "2600",
+ "selected_for_query_forgery": false,
+ "eligible": true,
+ "false_positive": false,
+ "starting_score": {
+  "green": 58,
+  "total": 128,
+  "distinct": 76,
+  "green_fraction": 0.453125,
+  "flagged": false
+ },
+ "final_score": {
+  "green": 72,
+  "total": 128,
+  "distinct": 74,
+  "green_fraction": 0.5625,
+  "flagged": true
+ },
+ "reached_target": true,
+ "stop_reason": "target_reached",
+ "substitution_count": 14,
+ "substitutions": [
+  {
+   "position": 0,
+   "old": "The",
+   "new": "This"
+  },
+  {
+   "position": 1,
+   "old": "men",
+   "new": "fellows"
+  },
+  {
+   "position": 7,
+   "old": "thought",
+   "new": "believed"
+  },
+  {
+   "position": 15,
+   "old": "the",
+   "new": "this"
+  },
+  {
+   "position": 19,
+   "old": "the",
+   "new": "this"
+  },
+  {
+   "position": 27,
+   "old": "the",
+   "new": "this"
+  },
+  {
+   "position": 32,
+   "old": "an",
+   "new": "some"
+  },
+  {
+   "position": 40,
+   "old": "which",
+   "new": "that"
+  },
+  {
+   "position": 46,
+   "old": "but",
+   "new": "yet"
+  },
+  {
+   "position": 49,
+   "old": "an",
+   "new": "some"
+  },
+  {
+   "position": 52,
+   "old": "a",
+   "new": "some"
+  },
+  {
+   "position": 56,
+   "old": "but",
+   "new": "yet"
+  },
+  {
+   "position": 64,
+   "old": "only",
+   "new": "just"
+  },
+  {
+   "position": 95,
+   "old": "men",
+   "new": "fellows"
+  }
+ ],
+ "changed_words": 14,
+ "editing_elapsed_seconds": 0.028,
+ "requests_used": 0,
+ "rejected_requests": 0,
+ "detector_success": true,
+ "quality_success": "pending",
+ "overall_success": "pending",
+ "success_reason": "detector_flagged_quality_review_pending"
+}
