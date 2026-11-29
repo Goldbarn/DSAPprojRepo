@@ -82,7 +82,7 @@ Six candidates reached the 0.56 target and one more ended flagged at 0.551. The 
 
 The reviewer had already judged these exact texts in Milestone 1, under different labels. Two of the 20 judgments changed: `2600-1571` went from meaning not preserved to preserved, and `1184-1511` from unreadable to readable. Neither change affects a success count, but it shows that one reviewer on one pass is not a precise instrument.
 
-This result reflects our substitution method, not the limits of key access. The post-Milestone 1 sentence rewrites were made from these same originals by an AI editor working with the key, so they are keyed forgeries in all but name. At 0.55, 9 of 10 are flagged, and all 10 passed the Milestone 1 review. That would be a keyed forgery rate of 9 of 10, and 4 of 5 on the preselected passages, but the method was designed after seeing the evaluation, so we report it only as supporting evidence.
+This result reflects our substitution method but not the limits of key access. The post-Milestone 1 sentence rewrites were made from these same originals by an AI editor working with the key, so they are keyed forgeries in all but name. At 0.55, 9 of 10 are flagged, and all 10 passed the Milestone 1 review. That would be a keyed forgery rate of 9 of 10, and 4 of 5 on the preselected passages, but the method was designed after seeing the evaluation, so we report it only as supporting evidence.
 
 Forgery with query access
 ------------
@@ -108,7 +108,7 @@ Hiding the score made no difference: the attacker learned colors from decisions 
 Limits and untested cases
 ------------
 
-Every comparison here rests on at most 9 eligible passages, and the configuration comparison rests on 5, from five books. With so few passages the uncertainty is wide: 9 of 9 is consistent with a true rate as low as about 66%, and 2 of 5 with anywhere from about 5% to 85% (exact 95% intervals). These results describe these passages, not the attacks in general. Removal was measured only on rewrites that sit just above the threshold, and they come from a post-evaluation method. A single teammate does all quality review, and his repeat judgments of the same texts did not fully agree.
+Every comparison here rests on at most 9 eligible passages, and the configuration comparison rests on 5, from five books. With so few passages the uncertainty is wide: 9 of 9 is consistent with a true rate as low as about 66%, and 2 of 5 with anywhere from about 5% to 85% (exact 95% intervals). These results describe these passages and not the attacks in general. Removal was measured only on rewrites that sit just above the threshold, and they come from a post-evaluation method. A single teammate does all quality review, and his repeat judgments of the same texts did not fully agree.
 
 The keyless synonym list was written for this project with an AI assistant, from general vocabulary and without the key. Removing its overlap with the keyed list cut query forgery from 5 of 5 flagged to 2 of 5, so these results depend heavily on the list. It also favors easy swaps such as `and` to `plus` that can hurt readability.
 
