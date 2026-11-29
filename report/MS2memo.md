@@ -2,7 +2,7 @@
 Policy Memo: Deploying the Keyed Watermark Detector
 ============
 
-Rowan Ess, Austin Sternberg, Will Nahra
+Rowan Ess, Austin Sternberg, Wil Nahra
 <!--typst-end-exclude-->
 
 **To:** a hypothetical operator considering the detection service for submitted writing.

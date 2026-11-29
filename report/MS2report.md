@@ -2,7 +2,7 @@
 Keyed Text Watermarking: Milestone 2 Report
 ============
 
-Rowan Ess, Austin Sternberg, Will Nahra
+Rowan Ess, Austin Sternberg, Wil Nahra
 
 https://github.com/Goldbarn/DSAPprojRepo
 <!--typst-end-exclude-->
@@ -28,7 +28,7 @@ Attack setup
 
 Every attack used 100 requests and 15 minutes per passage for each variant or configuration. The three character-change tests shared one budget. Each query-forgery configuration had a separate 100-request preparation budget. All attacks were automated, so no manual editing time was spent, and every run took well under a second of wall-clock time per passage. Each attempt is saved under `results/attacks/` as an `attempts.jsonl` of every request (including rejections), a `result.json`, and the original and final text.
 
-A passage counts as a full success only if the detector gives the target decision and the final text passes a blind quality check. Will Nahra, who did not write the attack code, reviewed all 40 attack outputs: the 15 removal outputs that kept at least one change and all 25 forgery candidates. He saw only the prose, under shuffled labels, without scores, decisions, passage IDs, or configurations. He answered whether the main meaning was preserved and whether the text was readable. Removal outputs were checked against both the original prose and the watermarked starting text. `scripts/apply_reviews.py` merged his answers into the result files.
+A passage counts as a full success only if the detector gives the target decision and the final text passes a blind quality check. Wil Nahra, who did not write the attack code, reviewed all 40 attack outputs: the 15 removal outputs that kept at least one change and all 25 forgery candidates. He saw only the prose, under shuffled labels, without scores, decisions, passage IDs, or configurations. He answered whether the main meaning was preserved and whether the text was readable. Removal outputs were checked against both the original prose and the watermarked starting text. `scripts/apply_reviews.py` merged his answers into the result files.
 
 Eligibility was recomputed at 0.55 from the frozen inputs:
 

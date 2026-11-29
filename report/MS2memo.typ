@@ -1,7 +1,7 @@
 // Build: typst compile report/MS2memo.typ. The text lives in MS2memo.md; this file only sets the layout.
 #import "@preview/cmarker:0.1.6"
 
-#set document(title: "Policy Memo: Deploying the Keyed Watermark Detector", author: ("Rowan Ess", "Austin Sternberg", "Will Nahra"))
+#set document(title: "Policy Memo: Deploying the Keyed Watermark Detector", author: ("Rowan Ess", "Austin Sternberg", "Wil Nahra"))
 #set page(paper: "us-letter", margin: 1in, numbering: "1")
 #set text(font: "Times New Roman", size: 11pt)
 #set par(justify: true, leading: 0.6em, spacing: 0.9em)
@@ -15,7 +15,7 @@
 
 #align(center)[
   #block(below: 0.8em, text(size: 16pt, weight: "bold")[Policy Memo: Deploying the Keyed Watermark Detector])
-  Rowan Ess, Austin Sternberg, Will Nahra
+  Rowan Ess, Austin Sternberg, Wil Nahra
 ]
 
 #cmarker.render(read("MS2memo.md"))
