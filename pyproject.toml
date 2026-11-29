@@ -5,9 +5,6 @@ description = "Keyed word-based text watermarking: detector, evaluation, and att
 requires-python = ">=3.13"
 dependencies = []
 
-[project.scripts]
-wm = "wmark.cli:main"
-
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
