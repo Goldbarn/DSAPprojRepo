@@ -130,6 +130,15 @@ uv run python scripts/m2_freeze.py --check   # verify results/attacks/m2-inputs/
 
 `results/attacks/m2-inputs/README.md` lists the frozen settings, budgets, and recomputed eligibility.
 
+## Milestone 2 attacks
+
+```sh
+uv run python scripts/attack_removal.py          # query-access removal, writes results/attacks/removal/
+uv run python scripts/attack_removal_review.py   # blind review sheet for removal outputs
+```
+
+`results/attacks/removal/README.md` lists cohorts, variants, predictions, and the measured counts. The attack code is in `src/wmark/attacks/` and only uses the service interface.
+
 ## Word processing
 
 Implemented in `src/wmark/text.py` and used for both watermarking and detection.
