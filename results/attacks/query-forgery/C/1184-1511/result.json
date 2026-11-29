@@ -1,0 +1,15 @@
+{
+ "passage_id": "1184-1511",
+ "starting_fraction": null,
+ "starting_decision": "unflagged",
+ "final_fraction": null,
+ "final_decision": "unflagged",
+ "requests_used": 4,
+ "rejected_requests": 0,
+ "editing_elapsed_seconds": 0.006,
+ "changed_words": 0,
+ "detector_success": false,
+ "quality_success": "pending",
+ "overall_success": "pending",
+ "stop_reason": "no_more_candidates"
+}

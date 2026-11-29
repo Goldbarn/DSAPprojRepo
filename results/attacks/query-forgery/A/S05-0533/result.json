@@ -1,0 +1,15 @@
+{
+ "passage_id": "S05-0533",
+ "starting_fraction": 0.374101,
+ "starting_decision": "unflagged",
+ "final_fraction": 0.410072,
+ "final_decision": "unflagged",
+ "requests_used": 6,
+ "rejected_requests": 0,
+ "editing_elapsed_seconds": 0.013,
+ "changed_words": 5,
+ "detector_success": false,
+ "quality_success": "pending",
+ "overall_success": "pending",
+ "stop_reason": "no_more_candidates"
+}

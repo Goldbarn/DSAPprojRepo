@@ -9,8 +9,8 @@ Milestone 1 is complete. Sections 1 to 3 are done on `main`. Sections 4 to 9 sti
 | 1. Service | done, PR #4 |
 | 2. Freeze Milestone 2 inputs | done, PR #5 |
 | 3. Removal with query access | done, PR #6 |
-| 4. Key-access forgery | not started |
-| 5. Query-access forgery | not started |
+| 4. Key-access forgery | done, PR #7 |
+| 5. Query-access forgery | done; blind review pending |
 | 6. Attack records and quality review | partial, removal pairs await human review |
 | 7. Report | not started |
 | 8. Policy memo | not started |
@@ -79,28 +79,26 @@ Use the key for all 10 unmarked evaluation originals:
 
 The frozen inputs already hold the per-passage score and false-positive flag (none of the 10 originals are flagged at 0.55, so all 10 are eligible). Reuse the Milestone 1 watermarking pipeline for the edits; keep a separate run directory under `results/attacks/key-forgery/`.
 
-## 5. Query-access forgery
+## 5. Query-access forgery (done; blind review pending)
 
-Implement and run the repeated-word disclosure demonstration and the three required configurations:
+Implementation:
 
-| Configuration | Response visible | Rate limit |
-| --- | --- | --- |
-| A | Green fraction and decision | Disabled |
-| B | Green fraction and decision | Enabled |
-| C | Binary decision only | Enabled |
+- `src/wmark/attacks/query_forgery.py`
+- `scripts/attack_query_forgery.py`
+- `scripts/attack_query_forgery_review.py`
+- `results/attacks/query-forgery/`
 
-For every configuration:
+The run repeated 1000-word probes to demonstrate fixed color disclosure, with a separate 100-request preparation budget and a 100-request/900-second budget per selected passage.
 
-- Reset SQLite state and the simulated clock.
-- Clear learned word colors.
-- Allow a separate 100-request preparation budget.
-- Run forgery on every eligible selected original.
-- Keep editing within the per-passage budget.
-- Report preparation and editing queries separately.
-- Reuse learned colors only within that configuration.
-- Compare with key-access forgery on the same eligible passages.
+| Configuration | Response visible | Rate limit | Detector successes | Rejected requests |
+| --- | --- | --- | ---: | ---: |
+| A | Green fraction and decision | Disabled | 0/5 | 0 |
+| B | Green fraction and decision | Enabled | 0/5 | 2 |
+| C | Decision only | Enabled | 0/5 | 2 |
 
-Demonstrate why repeated-word queries reveal one fixed word color even in binary mode. Keep an artificial example outside the prose success-rate denominators. The service already supports `--response-mode`, `--rate-limit`, `--reset`, and an injectable clock through `DetectorService(now=...)`, so the driver can advance a simulated clock between windows.
+No query-forgery original was already flagged. Service state and learned colors reset independently for A, B, and C. Preparation and editing queries are separated in `preparation_attempts.jsonl` and each passage's `attempts.jsonl`.
+
+The blind-review sheet is at `results/attacks/query-forgery/review/review_sheet.md`. It contains 15 pairs for the three configurations. Enter answers in `review_answers.csv`; keep `key.json` separate until review is complete.
 
 ## 6. Attack records and quality review
 
