@@ -12,7 +12,7 @@ Milestone 1 is complete. Sections 1 to 6 are done on `main`. Sections 7 to 9 rem
 | 4. Key-access forgery | done, PR #9 |
 | 5. Query-access forgery | done, PR #10 |
 | 6. Attack records and quality review | done, all 40 pairs reviewed and merged |
-| 7. Report | drafted, `report/MS2report.md` (4 pages with Liberation Serif) |
+| 7. Report | drafted, `report/MS2report.md` (5 pages) |
 | 8. Policy memo | drafted, `report/MS2memo.md` (2 pages) |
 | 9. Reproducibility and contribution | partial, all attack commands documented; contribution statement half done |
 
