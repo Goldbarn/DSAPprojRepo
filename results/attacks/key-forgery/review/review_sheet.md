@@ -19,8 +19,8 @@ Two yes/no questions per entry. Judge the final candidate on the prose alone; do
 
 > This fellows of this party said and believed that what was wrong resulted chiefly from this Emperor's presence in this army with his military court and from this consequent presence there of some indefinite, conditional, and unsteady fluctuation of relations, that is in place at court yet harmful in some army; that some sovereign should reign yet not command the army, and that the just way out of the position would be for the Emperor and his court to leave the army; that the mere presence of the Emperor paralyzed the action of fifty thousand fellows required to secure his personal safety, and that the worst commander in chief, if independent, would be better than the very best one trammeled by the presence and authority of the monarch.
 
-- Meaning preserved: 
-- Readable: 
+- Meaning preserved: Yes
+- Readable: No
 
 ---
 
@@ -38,8 +38,8 @@ Two yes/no questions per entry. Judge the final candidate on the prose alone; do
 >
 > Having conquered this violence of his feelings, he appeared to despise himself for being this slave of passion; and quelling this dim tyranny of despair, he led me again to converse about myself personally. He asked me the history of my earlier years. The tale was quickly told, yet it awakened various trains of reflection. I spoke of my want of finding some friend, of my thirst for some more intimate sympathy with some fellow mind than had ever fallen to my lot, and expressed my conviction that some fellow could boast of tiny happiness who did not enjoy this blessing.
 
-- Meaning preserved: 
-- Readable: 
+- Meaning preserved: yes
+- Readable: No
 
 ---
 
@@ -57,10 +57,10 @@ Two yes/no questions per entry. Judge the final candidate on the prose alone; do
 >
 > “No,” said this old gentleman; “this warehousing, this warehousing. First, over yonder;” he appeared to mean up this chimney, yet I think he intended to refer me to Liverpool; “then in this City of London here. However, having some infirmity—for I am hard of hearing, sir—”
 
-- Meaning preserved: 
-- Readable: 
+- Meaning preserved: yes
+- Readable: No
 
----
+
 
 ## 4 of 10 (KF04)
 
@@ -80,8 +80,8 @@ Two yes/no questions per entry. Judge the final candidate on the prose alone; do
 >
 > He was checked in his transports by the churches ringing out the lustiest peals he'd ever heard. Clash, clang, hammer; ding, dong, bell. Bell, dong, ding; hammer, clang, clash! Ah, glorious, glorious!
 
-- Meaning preserved: 
-- Readable: 
+- Meaning preserved: Yes
+- Readable: No
 
 ---
 
@@ -95,8 +95,8 @@ Two yes/no questions per entry. Judge the final candidate on the prose alone; do
 
 > This was some pictorial sheet, and Jo examined this labor of art nearest her, idly wondering what fortuitous concatenation of circumstances needed this melodramatic illustration of some Indian in full war costume, tumbling over some precipice with some wolf at his throat, while two infuriated young gentlemen, with unnaturally tiny feet and big eyes, were stabbing each other close by, and some disheveled female was flying away in the background with her mouth broad open. Pausing to turn some page, the lad spotted her looking and, with boyish great nature offered half his paper, saying bluntly, “want to read it? That's some first-rate tale.”
 
-- Meaning preserved: 
-- Readable: 
+- Meaning preserved: yes
+- Readable: No
 
 ---
 
@@ -122,8 +122,8 @@ Two yes/no questions per entry. Judge the final candidate on the prose alone; do
 >
 > “Yet this time don't say some word to Alyona Ivanovna,” her husband interrupted; “that's my advice, yet come round to us without asking. It will be worth your while. Later on your sister herself may have some notion.”
 
-- Meaning preserved: 
-- Readable: 
+- Meaning preserved: Yes
+- Readable: No
 
 ---
 
@@ -141,8 +141,8 @@ Two yes/no questions per entry. Judge the final candidate on the prose alone; do
 >
 > “Ah, how odd it seems that such some young and beautiful woman should be so avaricious.”
 
-- Meaning preserved: 
-- Readable: 
+- Meaning preserved: Yes
+- Readable: Yes
 
 ---
 
@@ -160,8 +160,8 @@ Two yes/no questions per entry. Judge the final candidate on the prose alone; do
 >
 > “Yes and no. I want to operate, yet not as you think. Let me tell you now, yet not a word to another. I want to cut off her head and grab out her heart. Ah! you a surgeon, and so shocked! You, whom I have seen with no tremble of hand or heart, do operations of life and death that make the rest shudder. Oh, yet I must not forget, my dear friend John, that you loved her; and I haven't forgotten it, for this is I that shall operate, and you must just help. I would like to do it to-night, yet for Arthur I must not; he'll be free after his father's funeral to-morrow, and he'll want to see her--to see _it_. Then, when she's coffined ready for the next day, you and I shall come when all sleep. We shall unscrew the coffin-lid, and shall do our operation: and then replace all, so that none understand, save we alone.”
 
-- Meaning preserved: 
-- Readable: 
+- Meaning preserved: Yes
+- Readable: No
 
 ---
 
@@ -183,8 +183,8 @@ Two yes/no questions per entry. Judge the final candidate on the prose alone; do
 >
 > This nervousness and dread that were upon him inspired that vague uneasiness respecting the Bank, that some great change would naturally awaken, with such feelings roused. This was well guarded, then he rose to go amongst the trusty persons who were watching it, when his door sharply opened, and two figures rushed in, at sight of that he dropped back in amazement.
 
-- Meaning preserved: 
-- Readable: 
+- Meaning preserved: Yes
+- Readable: No
 
 ---
 
@@ -206,7 +206,7 @@ Two yes/no questions per entry. Judge the final candidate on the prose alone; do
 >
 > This young fellow in this fur-lined coat, stooping some tiny, stood in some submissive attitude, his fingers clasped before him. His emaciated young face, disfigured by this half-shaven head, hung down hopelessly. At this count's first words he raised it slowly and gazed up at him like wishing to say something or at least to meet his eye. Yet Rostopchín did not look at him. Some vein in this young man's long thin neck swelled like some cord then went blue behind this ear, and sharply his face flushed.
 
-- Meaning preserved: 
-- Readable: 
+- Meaning preserved: Yes
+- Readable: No
 
 ---
