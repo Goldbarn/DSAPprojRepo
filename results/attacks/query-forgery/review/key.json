@@ -1,0 +1,62 @@
+{
+ "QF01": {
+  "configuration": "C",
+  "passage_id": "1184-1511"
+ },
+ "QF02": {
+  "configuration": "B",
+  "passage_id": "1400-0614"
+ },
+ "QF03": {
+  "configuration": "B",
+  "passage_id": "345-0233"
+ },
+ "QF04": {
+  "configuration": "A",
+  "passage_id": "46-0155"
+ },
+ "QF05": {
+  "configuration": "C",
+  "passage_id": "1400-0614"
+ },
+ "QF06": {
+  "configuration": "B",
+  "passage_id": "S05-0533"
+ },
+ "QF07": {
+  "configuration": "B",
+  "passage_id": "1184-1511"
+ },
+ "QF08": {
+  "configuration": "A",
+  "passage_id": "345-0233"
+ },
+ "QF09": {
+  "configuration": "C",
+  "passage_id": "46-0155"
+ },
+ "QF10": {
+  "configuration": "C",
+  "passage_id": "S05-0533"
+ },
+ "QF11": {
+  "configuration": "B",
+  "passage_id": "46-0155"
+ },
+ "QF12": {
+  "configuration": "A",
+  "passage_id": "S05-0533"
+ },
+ "QF13": {
+  "configuration": "A",
+  "passage_id": "1400-0614"
+ },
+ "QF14": {
+  "configuration": "A",
+  "passage_id": "1184-1511"
+ },
+ "QF15": {
+  "configuration": "C",
+  "passage_id": "345-0233"
+ }
+}

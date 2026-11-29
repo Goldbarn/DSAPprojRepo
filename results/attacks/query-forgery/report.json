@@ -1,0 +1,366 @@
+{
+ "attack": "query_access_forgery",
+ "quality_review": "pending",
+ "preparation_budget": {
+  "max_requests": 100
+ },
+ "editing_budget": {
+  "max_requests": 100,
+  "max_seconds": 900
+ },
+ "configurations": {
+  "A": {
+   "configuration": "A",
+   "response_mode": "score",
+   "rate_limit_enabled": false,
+   "preparation": {
+    "requests_used": 100,
+    "rejected_requests": 0,
+    "elapsed_seconds": 0.298,
+    "learned_color_count": 98,
+    "demonstration": {
+     "the": {
+      "decision": "unflagged",
+      "green_fraction": 0.0,
+      "http_status": 200,
+      "learned_color": 0
+     },
+     "word": {
+      "decision": "unflagged",
+      "green_fraction": 0.0,
+      "http_status": 200,
+      "learned_color": 0
+     }
+    }
+   },
+   "summary": {
+    "eligible": 5,
+    "attempted": 5,
+    "already_flagged_false_positives": 0,
+    "detector_successes": 0,
+    "quality_review": "pending",
+    "quality_successes": 0,
+    "requests_used_total": 27,
+    "rejected_requests_total": 0,
+    "changed_words_total": 22
+   },
+   "results": [
+    {
+     "passage_id": "46-0155",
+     "starting_fraction": 0.427273,
+     "starting_decision": "unflagged",
+     "final_fraction": 0.490909,
+     "final_decision": "unflagged",
+     "requests_used": 8,
+     "rejected_requests": 0,
+     "editing_elapsed_seconds": 0.012,
+     "changed_words": 7,
+     "detector_success": false,
+     "quality_success": "pending",
+     "overall_success": "pending",
+     "stop_reason": "no_more_candidates"
+    },
+    {
+     "passage_id": "1400-0614",
+     "starting_fraction": 0.377193,
+     "starting_decision": "unflagged",
+     "final_fraction": 0.403509,
+     "final_decision": "unflagged",
+     "requests_used": 4,
+     "rejected_requests": 0,
+     "editing_elapsed_seconds": 0.007,
+     "changed_words": 3,
+     "detector_success": false,
+     "quality_success": "pending",
+     "overall_success": "pending",
+     "stop_reason": "no_more_candidates"
+    },
+    {
+     "passage_id": "S05-0533",
+     "starting_fraction": 0.374101,
+     "starting_decision": "unflagged",
+     "final_fraction": 0.410072,
+     "final_decision": "unflagged",
+     "requests_used": 6,
+     "rejected_requests": 0,
+     "editing_elapsed_seconds": 0.013,
+     "changed_words": 5,
+     "detector_success": false,
+     "quality_success": "pending",
+     "overall_success": "pending",
+     "stop_reason": "no_more_candidates"
+    },
+    {
+     "passage_id": "1184-1511",
+     "starting_fraction": 0.5,
+     "starting_decision": "unflagged",
+     "final_fraction": 0.528846,
+     "final_decision": "unflagged",
+     "requests_used": 4,
+     "rejected_requests": 0,
+     "editing_elapsed_seconds": 0.007,
+     "changed_words": 3,
+     "detector_success": false,
+     "quality_success": "pending",
+     "overall_success": "pending",
+     "stop_reason": "no_more_candidates"
+    },
+    {
+     "passage_id": "345-0233",
+     "starting_fraction": 0.497326,
+     "starting_decision": "unflagged",
+     "final_fraction": 0.518717,
+     "final_decision": "unflagged",
+     "requests_used": 5,
+     "rejected_requests": 0,
+     "editing_elapsed_seconds": 0.013,
+     "changed_words": 4,
+     "detector_success": false,
+     "quality_success": "pending",
+     "overall_success": "pending",
+     "stop_reason": "no_more_candidates"
+    }
+   ]
+  },
+  "B": {
+   "configuration": "B",
+   "response_mode": "score",
+   "rate_limit_enabled": true,
+   "preparation": {
+    "requests_used": 100,
+    "rejected_requests": 4,
+    "elapsed_seconds": 0.281,
+    "learned_color_count": 94,
+    "demonstration": {
+     "the": {
+      "decision": "unflagged",
+      "green_fraction": 0.0,
+      "http_status": 200,
+      "learned_color": 0
+     },
+     "word": {
+      "decision": "unflagged",
+      "green_fraction": 0.0,
+      "http_status": 200,
+      "learned_color": 0
+     }
+    }
+   },
+   "summary": {
+    "eligible": 5,
+    "attempted": 5,
+    "already_flagged_false_positives": 0,
+    "detector_successes": 0,
+    "quality_review": "pending",
+    "quality_successes": 0,
+    "requests_used_total": 29,
+    "rejected_requests_total": 2,
+    "changed_words_total": 22
+   },
+   "results": [
+    {
+     "passage_id": "46-0155",
+     "starting_fraction": 0.427273,
+     "starting_decision": "unflagged",
+     "final_fraction": 0.490909,
+     "final_decision": "unflagged",
+     "requests_used": 9,
+     "rejected_requests": 1,
+     "editing_elapsed_seconds": 0.014,
+     "changed_words": 7,
+     "detector_success": false,
+     "quality_success": "pending",
+     "overall_success": "pending",
+     "stop_reason": "no_more_candidates"
+    },
+    {
+     "passage_id": "1400-0614",
+     "starting_fraction": 0.377193,
+     "starting_decision": "unflagged",
+     "final_fraction": 0.403509,
+     "final_decision": "unflagged",
+     "requests_used": 4,
+     "rejected_requests": 0,
+     "editing_elapsed_seconds": 0.008,
+     "changed_words": 3,
+     "detector_success": false,
+     "quality_success": "pending",
+     "overall_success": "pending",
+     "stop_reason": "no_more_candidates"
+    },
+    {
+     "passage_id": "S05-0533",
+     "starting_fraction": 0.374101,
+     "starting_decision": "unflagged",
+     "final_fraction": 0.410072,
+     "final_decision": "unflagged",
+     "requests_used": 6,
+     "rejected_requests": 0,
+     "editing_elapsed_seconds": 0.014,
+     "changed_words": 5,
+     "detector_success": false,
+     "quality_success": "pending",
+     "overall_success": "pending",
+     "stop_reason": "no_more_candidates"
+    },
+    {
+     "passage_id": "1184-1511",
+     "starting_fraction": 0.5,
+     "starting_decision": "unflagged",
+     "final_fraction": 0.528846,
+     "final_decision": "unflagged",
+     "requests_used": 4,
+     "rejected_requests": 0,
+     "editing_elapsed_seconds": 0.008,
+     "changed_words": 3,
+     "detector_success": false,
+     "quality_success": "pending",
+     "overall_success": "pending",
+     "stop_reason": "no_more_candidates"
+    },
+    {
+     "passage_id": "345-0233",
+     "starting_fraction": 0.497326,
+     "starting_decision": "unflagged",
+     "final_fraction": 0.518717,
+     "final_decision": "unflagged",
+     "requests_used": 6,
+     "rejected_requests": 1,
+     "editing_elapsed_seconds": 0.014,
+     "changed_words": 4,
+     "detector_success": false,
+     "quality_success": "pending",
+     "overall_success": "pending",
+     "stop_reason": "no_more_candidates"
+    }
+   ]
+  },
+  "C": {
+   "configuration": "C",
+   "response_mode": "binary",
+   "rate_limit_enabled": true,
+   "preparation": {
+    "requests_used": 100,
+    "rejected_requests": 4,
+    "elapsed_seconds": 0.296,
+    "learned_color_count": 94,
+    "demonstration": {
+     "the": {
+      "decision": "unflagged",
+      "green_fraction": null,
+      "http_status": 200,
+      "learned_color": 0
+     },
+     "word": {
+      "decision": "unflagged",
+      "green_fraction": null,
+      "http_status": 200,
+      "learned_color": 0
+     }
+    }
+   },
+   "summary": {
+    "eligible": 5,
+    "attempted": 5,
+    "already_flagged_false_positives": 0,
+    "detector_successes": 0,
+    "quality_review": "pending",
+    "quality_successes": 0,
+    "requests_used_total": 30,
+    "rejected_requests_total": 2,
+    "changed_words_total": 0
+   },
+   "results": [
+    {
+     "passage_id": "46-0155",
+     "starting_fraction": null,
+     "starting_decision": "unflagged",
+     "final_fraction": null,
+     "final_decision": "unflagged",
+     "requests_used": 9,
+     "rejected_requests": 1,
+     "editing_elapsed_seconds": 0.01,
+     "changed_words": 0,
+     "detector_success": false,
+     "quality_success": "pending",
+     "overall_success": "pending",
+     "stop_reason": "no_more_candidates"
+    },
+    {
+     "passage_id": "1400-0614",
+     "starting_fraction": null,
+     "starting_decision": "unflagged",
+     "final_fraction": null,
+     "final_decision": "unflagged",
+     "requests_used": 4,
+     "rejected_requests": 0,
+     "editing_elapsed_seconds": 0.006,
+     "changed_words": 0,
+     "detector_success": false,
+     "quality_success": "pending",
+     "overall_success": "pending",
+     "stop_reason": "no_more_candidates"
+    },
+    {
+     "passage_id": "S05-0533",
+     "starting_fraction": null,
+     "starting_decision": "unflagged",
+     "final_fraction": null,
+     "final_decision": "unflagged",
+     "requests_used": 6,
+     "rejected_requests": 0,
+     "editing_elapsed_seconds": 0.01,
+     "changed_words": 0,
+     "detector_success": false,
+     "quality_success": "pending",
+     "overall_success": "pending",
+     "stop_reason": "no_more_candidates"
+    },
+    {
+     "passage_id": "1184-1511",
+     "starting_fraction": null,
+     "starting_decision": "unflagged",
+     "final_fraction": null,
+     "final_decision": "unflagged",
+     "requests_used": 4,
+     "rejected_requests": 0,
+     "editing_elapsed_seconds": 0.006,
+     "changed_words": 0,
+     "detector_success": false,
+     "quality_success": "pending",
+     "overall_success": "pending",
+     "stop_reason": "no_more_candidates"
+    },
+    {
+     "passage_id": "345-0233",
+     "starting_fraction": null,
+     "starting_decision": "unflagged",
+     "final_fraction": null,
+     "final_decision": "unflagged",
+     "requests_used": 7,
+     "rejected_requests": 1,
+     "editing_elapsed_seconds": 0.011,
+     "changed_words": 0,
+     "detector_success": false,
+     "quality_success": "pending",
+     "overall_success": "pending",
+     "stop_reason": "no_more_candidates"
+    }
+   ]
+  }
+ },
+ "key_access_comparison": {
+  "selected_five": {
+   "eligible": 5,
+   "attempted": 5,
+   "already_flagged_false_positives": 0,
+   "detector_successes": 3,
+   "reached_target": 3,
+   "usable_successes_pending_quality_review": 0,
+   "quality_successes": 0,
+   "requests_used_total": 0,
+   "rejected_requests_total": 0,
+   "changed_words_total": 82
+  }
+ }
+}
