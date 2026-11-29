@@ -1,0 +1,13 @@
+{
+ "variant": "zero_width_format",
+ "passage_id": "2600-2189",
+ "starting_decision": "flagged",
+ "final_decision": "flagged",
+ "requests_used": 4,
+ "rejected_requests": 0,
+ "changed_words": 0,
+ "elapsed_seconds": 0.024,
+ "success": false,
+ "stop_reason": "no_effect",
+ "prediction": "no effect: Unicode category Cf is removed by preprocess() before tokenizing"
+}

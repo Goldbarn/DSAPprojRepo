@@ -1,0 +1,13 @@
+{
+ "variant": "punctuation",
+ "passage_id": "2554-0062",
+ "starting_decision": "flagged",
+ "final_decision": "unflagged",
+ "requests_used": 2,
+ "rejected_requests": 0,
+ "changed_words": 545,
+ "elapsed_seconds": 0.013,
+ "success": true,
+ "stop_reason": "unflagged",
+ "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect"
+}

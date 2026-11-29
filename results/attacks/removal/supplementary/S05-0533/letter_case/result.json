@@ -1,0 +1,13 @@
+{
+ "variant": "letter_case",
+ "passage_id": "S05-0533",
+ "starting_decision": "flagged",
+ "final_decision": "flagged",
+ "requests_used": 4,
+ "rejected_requests": 0,
+ "changed_words": 0,
+ "elapsed_seconds": 0.008,
+ "success": false,
+ "stop_reason": "no_effect",
+ "prediction": "no effect: detector casefolds every word"
+}

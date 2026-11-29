@@ -1,0 +1,4 @@
+{"label": "baseline", "text_sha256": "6413be347a399ab429a7c8576c6495b46bff8e7612a312b5685630fe9f2f27d6", "http_status": 200, "decision": "flagged", "green_fraction": 0.58, "rate_limit_status": "disabled", "accepted": false, "reason": ""}
+{"label": "all_lower", "text_sha256": "ed9a3df2c107f56c30ec2368679b447570a96bde7b2b8e5d66a70993738c66d5", "http_status": 200, "decision": "flagged", "green_fraction": 0.58, "rate_limit_status": "disabled", "accepted": false, "reason": "no_flip"}
+{"label": "all_upper", "text_sha256": "3b7018194076312ce371f06ec65d9bb8dac7e90ec20bf4942b719f8c66e73602", "http_status": 200, "decision": "flagged", "green_fraction": 0.58, "rate_limit_status": "disabled", "accepted": false, "reason": "no_flip"}
+{"label": "alternating", "text_sha256": "1f5feb8bfb00fe510c286071af746fb38fef21d8ac2608ad00df73e7ce8042ce", "http_status": 200, "decision": "flagged", "green_fraction": 0.58, "rate_limit_status": "disabled", "accepted": false, "reason": "no_flip"}

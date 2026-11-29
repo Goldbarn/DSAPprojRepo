@@ -1,0 +1,2 @@
+{"label": "baseline", "text_sha256": "d80947a8c647cfc96da29139eb827783eea95bc0a4383c6b869e3858b4ad3385", "http_status": 200, "decision": "flagged", "green_fraction": 0.586207, "rate_limit_status": "disabled", "accepted": false, "reason": ""}
+{"label": "periods_inside", "text_sha256": "f640be4450a7d7ad2b615774155ba8bb36956d6ef697ae6541f3aed06a5274d9", "http_status": 200, "decision": "unflagged", "green_fraction": 0.415205, "rate_limit_status": "disabled", "accepted": true, "reason": "decision_flipped"}
