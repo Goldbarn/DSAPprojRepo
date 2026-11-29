@@ -7,7 +7,6 @@ not submit passage text to the detector service, so request use is zero.
 
 import argparse
 import json
-from pathlib import Path
 
 from wmark.attacks.key_forgery import Budget, result_dict, run_key_forgery
 from wmark.color import load_key

@@ -8,7 +8,6 @@ decision, or cohort. The decoding key is written to `key.json` for the driver on
 import argparse
 import json
 import random
-from pathlib import Path
 
 from wmark.settings import RESULTS_DIR
 

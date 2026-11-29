@@ -140,11 +140,7 @@ def run_configuration(config: str, response_mode: str, rate_limit_enabled: bool)
             summary = {
                 "eligible": len(results),
                 "attempted": len(results),
-                "already_flagged_false_positives": sum(
-                    not manifest["passages"][i]["original"]["score"]["flagged"]
-                    is False
-                    for i in range(len(manifest["passages"]))
-                ) if False else 0,
+                "already_flagged_false_positives": len(manifest["forgery_selection"]["ids"]) - len(eligible_ids),
                 "detector_successes": sum(result.detector_success for result in results),
                 "quality_review": "pending",
                 "quality_successes": 0,
