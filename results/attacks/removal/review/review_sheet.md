@@ -24,9 +24,9 @@ Three yes/no questions per entry. Judge on the prose alone; do not look up score
 
 > T.h.i.s t.r.a.v.e.l.e.r s.t.r.o.l.l.e.d a.l.o.n.g t.h.i.s c.a.l.m s.t.r.e.e.t a.n.d w.a.t.c.h.e.d t.h.i.s h.i.l.l.s i.n t.h.i.s d.i.s.t.a.n.c.e. O.v.e.r t.i.m.e t.h.e w.i.n.d p.i.c.k.e.d u.p a.n.d t.h.e t.r.e.e.s a.l.o.n.g t.h.e p.a.t.h m.o.v.e.d w.i.t.h s.o.m.e s.t.e.a.d.y r.h.y.t.h.m. H.e s.t.o.p.p.e.d a.t t.h.e t.o.p o.f t.h.e t.i.n.y r.i.s.e t.h.e.n t.o.o.k i.n t.h.e v.i.e.w b.e.f.o.r.e s.e.t.t.i.n.g o.f.f a.g.a.i.n.
 
-- Meaning vs original: 
-- Meaning vs watermarked: 
-- Readable: 
+- Meaning vs original: Yes
+- Meaning vs watermarked: Yes
+- Readable: No
 
 ---
 
@@ -50,9 +50,9 @@ Three yes/no questions per entry. Judge on the prose alone; do not look up score
 >
 > “N.o,” s.a.i.d t.h.a.t o.l.d g.e.n.t.l.e.m.a.n; “t.h.e w.a.r.e.h.o.u.s.i.n.g, t.h.e w.a.r.e.h.o.u.s.i.n.g. F.i.r.s.t, o.v.e.r y.o.n.d.e.r;” h.e a.p.p.e.a.r.e.d t.o m.e.a.n u.p t.h.e c.h.i.m.n.e.y, t.h.o.u.g.h I t.h.i.n.k h.e i.n.t.e.n.d.e.d L.i.v.e.r.p.o.o.l; “t.h.e.n i.n t.h.i.s C.i.t.y o.f L.o.n.d.o.n. H.o.w.e.v.e.r, h.a.v.i.n.g s.o.m.e i.n.f.i.r.m.i.t.y—f.o.r I a.m h.a.r.d o.f h.e.a.r.i.n.g, s.i.r—”
 
-- Meaning vs original: 
-- Meaning vs watermarked: 
-- Readable: 
+- Meaning vs original: Yes
+- Meaning vs watermarked: Yes
+- Readable: No
 
 ---
 
@@ -76,9 +76,9 @@ Three yes/no questions per entry. Judge on the prose alone; do not look up score
 >
 > “Yes and no. I want to operate, though not as you believe. Let me tell you now, yet tell this to none other. I want to cut off her head, then take out her heart. Ah! you a surgeon, yet so shocked! You, whom I have seen without tremble of hand or heart, do operations of life and death that make others shudder. Oh, but I must not forget, my dear friend John, that you loved her; nor have I forgotten, for it is I that shall operate, while you must only assist. I would like to do this to-night, but for Arthur I must not; he will be free after his father's funeral to-morrow, when he will want to see her--to see _it_. Then, once she is coffined ready for the next day, you and I shall come while all sleep. We shall unscrew her coffin-lid, do our operation, then replace all, so that none know, save we alone.”
 
-- Meaning vs original: 
-- Meaning vs watermarked: 
-- Readable: 
+- Meaning vs original: Yes
+- Meaning vs watermarked: Yes
+- Readable: Yes
 
 ---
 
@@ -108,9 +108,9 @@ Three yes/no questions per entry. Judge on the prose alone; do not look up score
 >
 > T.h.a.t y.o.u.n.g f.e.l.l.o.w i.n h.i.s f.u.r-l.i.n.e.d c.o.a.t, s.t.o.o.p.i.n.g a l.i.t.t.l.e, s.t.o.o.d s.u.b.m.i.s.s.i.v.e, f.i.n.g.e.r.s c.l.a.s.p.e.d b.e.f.o.r.e h.i.m. H.i.s e.m.a.c.i.a.t.e.d y.o.u.n.g f.a.c.e, d.i.s.f.i.g.u.r.e.d b.y h.i.s h.a.l.f-s.h.a.v.e.n h.e.a.d, h.u.n.g w.i.t.h.o.u.t h.o.p.e. A.t t.h.e c.o.u.n.t's f.i.r.s.t w.o.r.d.s h.e s.l.o.w.l.y l.i.f.t.e.d t.h.a.t f.a.c.e, t.h.e.n l.o.o.k.e.d a.t h.i.m a.s t.h.o.u.g.h h.e w.a.n.t.e.d t.o s.a.y s.o.m.e.t.h.i.n.g o.r a.t l.e.a.s.t m.e.e.t h.i.s e.y.e. Y.e.t R.o.s.t.o.p.c.hín d.i.d n.o.t l.o.o.k a.t h.i.m. U.p.o.n t.h.a.t f.e.l.l.o.w's t.h.i.n n.e.c.k o.n.e v.e.i.n s.w.e.l.l.e.d l.i.k.e a c.o.r.d, s.h.o.w.i.n.g b.l.u.e b.e.h.i.n.d h.i.s e.a.r, t.h.e.n a.l.l a.t o.n.c.e h.i.s f.a.c.e f.l.u.s.h.e.d.
 
-- Meaning vs original: 
-- Meaning vs watermarked: 
-- Readable: 
+- Meaning vs original: Yes
+- Meaning vs watermarked: Yes
+- Readable: No
 
 ---
 
@@ -146,9 +146,9 @@ Three yes/no questions per entry. Judge on the prose alone; do not look up score
 >
 > “Y.e.t t.h.i.s t.i.m.e d.o.n't t.e.l.l A.l.y.o.n.a I.v.a.n.o.v.n.a,” h.e.r h.u.s.b.a.n.d s.a.i.d, i.n.t.e.r.r.u.p.t.i.n.g; “t.h.a.t's m.y a.d.v.i.c.e, j.u.s.t c.o.m.e o.v.e.r w.i.t.h.o.u.t a.s.k.i.n.g. T.h.a.t w.o.u.l.d b.e w.o.r.t.h y.o.u.r w.h.i.l.e. A.f.t.e.r t.h.a.t y.o.u.r s.i.s.t.e.r h.e.r.s.e.l.f m.i.g.h.t h.a.v.e s.o.m.e n.o.t.i.o.n.”
 
-- Meaning vs original: 
-- Meaning vs watermarked: 
-- Readable: 
+- Meaning vs original: Yes
+- Meaning vs watermarked: Yes
+- Readable: No
 
 ---
 
@@ -166,9 +166,9 @@ Three yes/no questions per entry. Judge on the prose alone; do not look up score
 
 > T.h.a.t w.a.s a p.i.c.t.o.r.i.a.l s.h.e.e.t. J.o e.x.a.m.i.n.e.d i.t.s n.e.a.r.e.s.t w.o.r.k o.f a.r.t, i.d.l.y w.o.n.d.e.r.i.n.g w.h.a.t f.o.r.t.u.i.t.o.u.s c.o.n.c.a.t.e.n.a.t.i.o.n o.f c.i.r.c.u.m.s.t.a.n.c.e.s n.e.e.d.e.d t.h.i.s m.e.l.o.d.r.a.m.a.t.i.c i.l.l.u.s.t.r.a.t.i.o.n o.f s.o.m.e I.n.d.i.a.n i.n h.i.s w.a.r c.o.s.t.u.m.e, t.u.m.b.l.i.n.g o.v.e.r a p.r.e.c.i.p.i.c.e, h.i.s t.h.r.o.a.t h.e.l.d b.y a w.o.l.f, w.h.i.l.e t.w.o i.n.f.u.r.i.a.t.e.d y.o.u.n.g g.e.n.t.l.e.m.e.n, o.f t.i.n.y f.e.e.t a.n.d b.i.g e.y.e.s, w.e.r.e s.t.a.b.b.i.n.g e.a.c.h o.t.h.e.r c.l.o.s.e a.t h.a.n.d, a.s s.o.m.e d.i.s.h.e.v.e.l.e.d f.e.m.a.l.e f.l.e.d b.e.h.i.n.d t.h.e.m, h.e.r m.o.u.t.h o.p.e.n. P.a.u.s.i.n.g t.o t.u.r.n o.v.e.r h.i.s p.a.g.e, t.h.a.t l.a.d s.a.w h.e.r l.o.o.k.i.n.g; w.i.t.h b.o.y.i.s.h g.o.o.d n.a.t.u.r.e h.e o.f.f.e.r.e.d h.e.r h.a.l.f o.f h.i.s p.a.p.e.r, s.a.y.i.n.g b.l.u.n.t.l.y, “w.a.n.t t.o r.e.a.d i.t? T.h.a.t's a f.i.r.s.t-r.a.t.e s.t.o.r.y.”
 
-- Meaning vs original: 
-- Meaning vs watermarked: 
-- Readable: 
+- Meaning vs original: Yes
+- Meaning vs watermarked: Yes
+- Readable: No
 
 ---
 
@@ -198,9 +198,9 @@ Three yes/no questions per entry. Judge on the prose alone; do not look up score
 >
 > H.i.s n.e.r.v.o.u.s.n.e.s.s a.n.d d.r.e.a.d m.a.d.e h.i.m f.e.e.l s.o.m.e v.a.g.u.e u.n.e.a.s.i.n.e.s.s a.b.o.u.t t.h.e B.a.n.k, t.h.a.t g.r.e.a.t c.h.a.n.g.e w.o.u.l.d n.a.t.u.r.a.l.l.y a.w.a.k.e.n, g.i.v.e.n s.u.c.h f.e.e.l.i.n.g.s. T.h.a.t h.o.u.s.e w.a.s g.u.a.r.d.e.d, a.n.d h.e c.a.m.e t.o h.i.s f.e.e.t t.o j.o.i.n t.h.o.s.e p.e.r.s.o.n.s w.a.t.c.h.i.n.g o.v.e.r i.t, w.h.e.n h.i.s d.o.o.r f.l.e.w o.p.e.n; t.w.o f.i.g.u.r.e.s r.a.n i.n. A.t t.h.a.t s.i.g.h.t h.e f.e.l.l b.a.c.k, a.m.a.z.e.d.
 
-- Meaning vs original: 
-- Meaning vs watermarked: 
-- Readable: 
+- Meaning vs original: Yes
+- Meaning vs watermarked: Yes
+- Readable: No
 
 ---
 
@@ -224,9 +224,9 @@ Three yes/no questions per entry. Judge on the prose alone; do not look up score
 >
 > “Ah, how strange that such a young, lovely girl should be so avaricious.”
 
-- Meaning vs original: 
-- Meaning vs watermarked: 
-- Readable: 
+- Meaning vs original: Yes
+- Meaning vs watermarked: Yes
+- Readable: Yes
 
 ---
 
@@ -250,9 +250,9 @@ Three yes/no questions per entry. Judge on the prose alone; do not look up score
 >
 > “No,” said that old gentleman; “the warehousing, the warehousing. First, over yonder;” he seemed to mean up the chimney, though I believe he intended Liverpool; “then in this City of London. Nevertheless, having some infirmity—for I am hard of hearing, sir—”
 
-- Meaning vs original: 
-- Meaning vs watermarked: 
-- Readable: 
+- Meaning vs original: Yes
+- Meaning vs watermarked: Yes
+- Readable: Yes
 
 ---
 
@@ -276,9 +276,9 @@ Three yes/no questions per entry. Judge on the prose alone; do not look up score
 >
 > “A.h, h.o.w s.t.r.a.n.g.e t.h.a.t s.u.c.h a y.o.u.n.g, b.e.a.u.t.i.f.u.l g.i.r.l s.h.o.u.l.d b.e s.o a.v.a.r.i.c.i.o.u.s.”
 
-- Meaning vs original: 
-- Meaning vs watermarked: 
-- Readable: 
+- Meaning vs original: Yes
+- Meaning vs watermarked: Yes
+- Readable: No
 
 ---
 
@@ -302,9 +302,9 @@ Three yes/no questions per entry. Judge on the prose alone; do not look up score
 >
 > After he had conquered his violent feelings, he seemed to despise himself as some slave of passion; quelling that dark tyranny of despair, he led me again to speak of myself. He asked about my early years. That story was soon told, yet it awakened various trains of reflection. I spoke of my desire of finding a friend, of my thirst for some more intimate sympathy with a fellow mind than had ever fallen to me, then expressed my conviction that no man could boast of much happiness without this blessing.
 
-- Meaning vs original: 
-- Meaning vs watermarked: 
-- Readable: 
+- Meaning vs original: Yes
+- Meaning vs watermarked: Yes
+- Readable: Yes
 
 ---
 
@@ -328,9 +328,9 @@ Three yes/no questions per entry. Judge on the prose alone; do not look up score
 >
 > A.f.t.e.r h.e h.a.d c.o.n.q.u.e.r.e.d h.i.s v.i.o.l.e.n.t f.e.e.l.i.n.g.s, h.e a.p.p.e.a.r.e.d t.o d.e.s.p.i.s.e h.i.m.s.e.l.f a.s s.o.m.e s.l.a.v.e o.f p.a.s.s.i.o.n; q.u.e.l.l.i.n.g t.h.a.t d.a.r.k t.y.r.a.n.n.y o.f d.e.s.p.a.i.r, h.e l.e.d m.e a.g.a.i.n t.o s.p.e.a.k o.f m.y.s.e.l.f. H.e a.s.k.e.d a.b.o.u.t m.y e.a.r.l.y y.e.a.r.s. T.h.a.t t.a.l.e w.a.s s.o.o.n t.o.l.d, y.e.t i.t a.w.a.k.e.n.e.d v.a.r.i.o.u.s t.r.a.i.n.s o.f r.e.f.l.e.c.t.i.o.n. I s.p.o.k.e o.f m.y d.e.s.i.r.e o.f f.i.n.d.i.n.g a f.r.i.e.n.d, o.f m.y t.h.i.r.s.t f.o.r s.o.m.e m.o.r.e i.n.t.i.m.a.t.e s.y.m.p.a.t.h.y w.i.t.h a f.e.l.l.o.w m.i.n.d t.h.a.n h.a.d e.v.e.r f.a.l.l.e.n t.o m.e, t.h.e.n e.x.p.r.e.s.s.e.d m.y c.o.n.v.i.c.t.i.o.n t.h.a.t n.o m.a.n c.o.u.l.d b.o.a.s.t o.f m.u.c.h h.a.p.p.i.n.e.s.s w.i.t.h.o.u.t t.h.i.s b.l.e.s.s.i.n.g.
 
-- Meaning vs original: 
-- Meaning vs watermarked: 
-- Readable: 
+- Meaning vs original: Yes
+- Meaning vs watermarked: Yes
+- Readable: No
 
 ---
 
@@ -360,9 +360,9 @@ Three yes/no questions per entry. Judge on the prose alone; do not look up score
 >
 > That young fellow in his fur-lined coat, stooping a little, stood submissive, fingers clasped before him. His emaciated young face, disfigured by his half-shaven head, hung without hope. At the count's first words he slowly lifted that face, then looked at him as though he desired to say something or at least meet his eye. Yet Rostopchín did not look at him. Upon that fellow's thin neck one vein swelled like a cord, showing blue behind his ear, then all at once his face flushed.
 
-- Meaning vs original: 
-- Meaning vs watermarked: 
-- Readable: 
+- Meaning vs original: Yes
+- Meaning vs watermarked: Yes
+- Readable: Yes
 
 ---
 
@@ -386,9 +386,9 @@ Three yes/no questions per entry. Judge on the prose alone; do not look up score
 >
 > “Y.e.s a.n.d n.o. I w.a.n.t t.o o.p.e.r.a.t.e, t.h.o.u.g.h n.o.t a.s y.o.u t.h.i.n.k. L.e.t m.e t.e.l.l y.o.u n.o.w, y.e.t t.e.l.l t.h.i.s t.o n.o.n.e o.t.h.e.r. I w.a.n.t t.o c.u.t o.f.f h.e.r h.e.a.d, t.h.e.n t.a.k.e o.u.t h.e.r h.e.a.r.t. A.h! y.o.u a s.u.r.g.e.o.n, y.e.t s.o s.h.o.c.k.e.d! Y.o.u, w.h.o.m I h.a.v.e s.e.e.n w.i.t.h.o.u.t t.r.e.m.b.l.e o.f h.a.n.d o.r h.e.a.r.t, d.o o.p.e.r.a.t.i.o.n.s o.f l.i.f.e a.n.d d.e.a.t.h t.h.a.t m.a.k.e o.t.h.e.r.s s.h.u.d.d.e.r. O.h, b.u.t I m.u.s.t n.o.t f.o.r.g.e.t, m.y d.e.a.r f.r.i.e.n.d J.o.h.n, t.h.a.t y.o.u l.o.v.e.d h.e.r; n.o.r h.a.v.e I f.o.r.g.o.t.t.e.n, f.o.r i.t i.s I t.h.a.t s.h.a.l.l o.p.e.r.a.t.e, w.h.i.l.e y.o.u m.u.s.t o.n.l.y h.e.l.p. I w.o.u.l.d l.i.k.e t.o d.o t.h.i.s t.o-n.i.g.h.t, b.u.t f.o.r A.r.t.h.u.r I m.u.s.t n.o.t; h.e w.i.l.l b.e f.r.e.e a.f.t.e.r h.i.s f.a.t.h.e.r's f.u.n.e.r.a.l t.o-m.o.r.r.o.w, w.h.e.n h.e w.i.l.l w.a.n.t t.o s.e.e h.e.r--t.o s.e.e _i.t_. T.h.e.n, o.n.c.e s.h.e i.s c.o.f.f.i.n.e.d r.e.a.d.y f.o.r t.h.e n.e.x.t d.a.y, y.o.u a.n.d I s.h.a.l.l c.o.m.e w.h.i.l.e a.l.l s.l.e.e.p. W.e s.h.a.l.l u.n.s.c.r.e.w h.e.r c.o.f.f.i.n-l.i.d, d.o o.u.r o.p.e.r.a.t.i.o.n, t.h.e.n r.e.p.l.a.c.e a.l.l, s.o t.h.a.t n.o.n.e k.n.o.w, s.a.v.e w.e a.l.o.n.e.”
 
-- Meaning vs original: 
-- Meaning vs watermarked: 
-- Readable: 
+- Meaning vs original: Yes
+- Meaning vs watermarked: Yes
+- Readable: No
 
 ---
 
@@ -406,8 +406,8 @@ Three yes/no questions per entry. Judge on the prose alone; do not look up score
 
 > T.h.e m.e.n o.f t.h.i.s p.a.r.t.y s.a.i.d a.n.d t.h.o.u.g.h.t t.h.a.t o.u.r t.r.o.u.b.l.e.s c.a.m.e c.h.i.e.f.l.y f.r.o.m h.i.s M.a.j.e.s.t.y's p.r.e.s.e.n.c.e w.i.t.h h.i.s m.i.l.i.t.a.r.y c.o.u.r.t a.t t.h.e f.r.o.n.t, a.n.d f.r.o.m t.h.a.t c.o.n.s.e.q.u.e.n.t p.r.e.s.e.n.c.e o.f a.n i.n.d.e.f.i.n.i.t.e, c.o.n.d.i.t.i.o.n.a.l, u.n.s.t.e.a.d.y f.l.u.c.t.u.a.t.i.o.n o.f r.e.l.a.t.i.o.n.s, w.h.i.c.h i.s i.n p.l.a.c.e a.t c.o.u.r.t y.e.t h.a.r.m.f.u.l t.o t.r.o.o.p.s; t.h.a.t a s.o.v.e.r.e.i.g.n s.h.o.u.l.d r.e.i.g.n, n.o.t c.o.m.m.a.n.d, a.n.d t.h.a.t o.u.r o.n.l.y w.a.y o.u.t o.f t.h.i.s p.o.s.i.t.i.o.n w.o.u.l.d b.e f.o.r h.i.m a.n.d h.i.s c.o.u.r.t t.o q.u.i.t h.i.s a.r.m.y; t.h.a.t h.i.s m.e.r.e p.r.e.s.e.n.c.e p.a.r.a.l.y.z.e.d f.i.f.t.y t.h.o.u.s.a.n.d m.e.n r.e.q.u.i.r.e.d t.o s.e.c.u.r.e h.i.s p.e.r.s.o.n.a.l s.a.f.e.t.y, a.n.d t.h.a.t t.h.e w.o.r.s.t c.o.m.m.a.n.d.e.r i.n c.h.i.e.f, i.f i.n.d.e.p.e.n.d.e.n.t, w.o.u.l.d b.e b.e.t.t.e.r t.h.a.n t.h.e v.e.r.y b.e.s.t o.n.e t.r.a.m.m.e.l.e.d b.y h.i.s p.r.e.s.e.n.c.e a.n.d a.u.t.h.o.r.i.t.y.
 
-- Meaning vs original: 
-- Meaning vs watermarked: 
-- Readable: 
+- Meaning vs original: Yes
+- Meaning vs watermarked: Yes
+- Readable: No
 
 ---
