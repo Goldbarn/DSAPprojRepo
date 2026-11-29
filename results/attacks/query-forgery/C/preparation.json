@@ -1,7 +1,8 @@
 {
  "requests_used": 100,
  "rejected_requests": 4,
- "elapsed_seconds": 0.296,
+ "elapsed_seconds": 0.294,
+ "simulated_seconds": 240,
  "learned_color_count": 94,
  "demonstration": {
   "the": {

@@ -27,17 +27,14 @@
        "variant": "word_substitution",
        "passage_id": "artificial-example-0",
        "starting_decision": "flagged",
-       "final_decision": "flagged",
-       "requests_used": 5,
+       "final_decision": "unflagged",
+       "requests_used": 6,
        "rejected_requests": 0,
-       "changed_words": 0,
-       "elapsed_seconds": 0.006,
-       "success": false,
-       "stop_reason": "no_more_candidates",
-       "prediction": "",
-       "quality_success": null,
-       "overall_success": false,
-       "review": "not reviewed: the attack kept no change"
+       "changed_words": 2,
+       "elapsed_seconds": 0.005,
+       "success": true,
+       "stop_reason": "unflagged",
+       "prediction": ""
       },
       "letter_case": {
        "variant": "letter_case",
@@ -47,13 +44,10 @@
        "requests_used": 4,
        "rejected_requests": 0,
        "changed_words": 0,
-       "elapsed_seconds": 0.005,
+       "elapsed_seconds": 0.004,
        "success": false,
        "stop_reason": "no_effect",
-       "prediction": "no effect: detector casefolds every word",
-       "quality_success": null,
-       "overall_success": false,
-       "review": "not reviewed: the attack kept no change"
+       "prediction": "no effect: detector casefolds every word"
       },
       "punctuation": {
        "variant": "punctuation",
@@ -66,15 +60,7 @@
        "elapsed_seconds": 0.009,
        "success": true,
        "stop_reason": "unflagged",
-       "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect",
-       "review": {
-        "reviewer": "Will Nahra",
-        "meaning_vs_original": true,
-        "meaning_vs_watermarked": true,
-        "readable": false
-       },
-       "quality_success": false,
-       "overall_success": false
+       "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect"
       },
       "zero_width_format": {
        "variant": "zero_width_format",
@@ -84,19 +70,16 @@
        "requests_used": 4,
        "rejected_requests": 0,
        "changed_words": 0,
-       "elapsed_seconds": 0.015,
+       "elapsed_seconds": 0.016,
        "success": false,
        "stop_reason": "no_effect",
-       "prediction": "no effect: Unicode category Cf is removed by preprocess() before tokenizing",
-       "quality_success": null,
-       "overall_success": false,
-       "review": "not reviewed: the attack kept no change"
+       "prediction": "no effect: Unicode category Cf is removed by preprocess() before tokenizing"
       }
      },
      "character_change_shared": {
       "requests_used": 10,
       "rejected_requests": 0,
-      "elapsed_seconds": 0.016,
+      "elapsed_seconds": 0.017,
       "success": true,
       "successful_variants": [
        "punctuation"
@@ -117,17 +100,14 @@
        "variant": "word_substitution",
        "passage_id": "2600-1571",
        "starting_decision": "flagged",
-       "final_decision": "flagged",
+       "final_decision": "unflagged",
        "requests_used": 14,
        "rejected_requests": 0,
-       "changed_words": 0,
-       "elapsed_seconds": 0.028,
-       "success": false,
-       "stop_reason": "no_more_candidates",
-       "prediction": "",
-       "quality_success": null,
-       "overall_success": false,
-       "review": "not reviewed: the attack kept no change"
+       "changed_words": 3,
+       "elapsed_seconds": 0.016,
+       "success": true,
+       "stop_reason": "unflagged",
+       "prediction": ""
       },
       "letter_case": {
        "variant": "letter_case",
@@ -137,13 +117,10 @@
        "requests_used": 4,
        "rejected_requests": 0,
        "changed_words": 0,
-       "elapsed_seconds": 0.007,
+       "elapsed_seconds": 0.005,
        "success": false,
        "stop_reason": "no_effect",
-       "prediction": "no effect: detector casefolds every word",
-       "quality_success": null,
-       "overall_success": false,
-       "review": "not reviewed: the attack kept no change"
+       "prediction": "no effect: detector casefolds every word"
       },
       "punctuation": {
        "variant": "punctuation",
@@ -153,18 +130,10 @@
        "requests_used": 2,
        "rejected_requests": 0,
        "changed_words": 558,
-       "elapsed_seconds": 0.014,
+       "elapsed_seconds": 0.01,
        "success": true,
        "stop_reason": "unflagged",
-       "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect",
-       "review": {
-        "reviewer": "Will Nahra",
-        "meaning_vs_original": true,
-        "meaning_vs_watermarked": true,
-        "readable": false
-       },
-       "quality_success": false,
-       "overall_success": false
+       "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect"
       },
       "zero_width_format": {
        "variant": "zero_width_format",
@@ -174,19 +143,16 @@
        "requests_used": 4,
        "rejected_requests": 0,
        "changed_words": 0,
-       "elapsed_seconds": 0.024,
+       "elapsed_seconds": 0.02,
        "success": false,
        "stop_reason": "no_effect",
-       "prediction": "no effect: Unicode category Cf is removed by preprocess() before tokenizing",
-       "quality_success": null,
-       "overall_success": false,
-       "review": "not reviewed: the attack kept no change"
+       "prediction": "no effect: Unicode category Cf is removed by preprocess() before tokenizing"
       }
      },
      "character_change_shared": {
       "requests_used": 10,
       "rejected_requests": 0,
-      "elapsed_seconds": 0.024,
+      "elapsed_seconds": 0.021,
       "success": true,
       "successful_variants": [
        "punctuation"
@@ -200,17 +166,14 @@
        "variant": "word_substitution",
        "passage_id": "514-0605",
        "starting_decision": "flagged",
-       "final_decision": "flagged",
-       "requests_used": 12,
+       "final_decision": "unflagged",
+       "requests_used": 10,
        "rejected_requests": 0,
-       "changed_words": 0,
-       "elapsed_seconds": 0.018,
-       "success": false,
-       "stop_reason": "no_more_candidates",
-       "prediction": "",
-       "quality_success": null,
-       "overall_success": false,
-       "review": "not reviewed: the attack kept no change"
+       "changed_words": 2,
+       "elapsed_seconds": 0.016,
+       "success": true,
+       "stop_reason": "unflagged",
+       "prediction": ""
       },
       "letter_case": {
        "variant": "letter_case",
@@ -220,13 +183,10 @@
        "requests_used": 4,
        "rejected_requests": 0,
        "changed_words": 0,
-       "elapsed_seconds": 0.007,
+       "elapsed_seconds": 0.005,
        "success": false,
        "stop_reason": "no_effect",
-       "prediction": "no effect: detector casefolds every word",
-       "quality_success": null,
-       "overall_success": false,
-       "review": "not reviewed: the attack kept no change"
+       "prediction": "no effect: detector casefolds every word"
       },
       "punctuation": {
        "variant": "punctuation",
@@ -236,18 +196,10 @@
        "requests_used": 2,
        "rejected_requests": 0,
        "changed_words": 553,
-       "elapsed_seconds": 0.013,
+       "elapsed_seconds": 0.01,
        "success": true,
        "stop_reason": "unflagged",
-       "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect",
-       "review": {
-        "reviewer": "Will Nahra",
-        "meaning_vs_original": true,
-        "meaning_vs_watermarked": true,
-        "readable": false
-       },
-       "quality_success": false,
-       "overall_success": false
+       "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect"
       },
       "zero_width_format": {
        "variant": "zero_width_format",
@@ -257,19 +209,16 @@
        "requests_used": 4,
        "rejected_requests": 0,
        "changed_words": 0,
-       "elapsed_seconds": 0.021,
+       "elapsed_seconds": 0.016,
        "success": false,
        "stop_reason": "no_effect",
-       "prediction": "no effect: Unicode category Cf is removed by preprocess() before tokenizing",
-       "quality_success": null,
-       "overall_success": false,
-       "review": "not reviewed: the attack kept no change"
+       "prediction": "no effect: Unicode category Cf is removed by preprocess() before tokenizing"
       }
      },
      "character_change_shared": {
       "requests_used": 10,
       "rejected_requests": 0,
-      "elapsed_seconds": 0.022,
+      "elapsed_seconds": 0.017,
       "success": true,
       "successful_variants": [
        "punctuation"
@@ -283,17 +232,14 @@
        "variant": "word_substitution",
        "passage_id": "2554-0062",
        "starting_decision": "flagged",
-       "final_decision": "flagged",
-       "requests_used": 9,
+       "final_decision": "unflagged",
+       "requests_used": 11,
        "rejected_requests": 0,
-       "changed_words": 0,
-       "elapsed_seconds": 0.015,
-       "success": false,
-       "stop_reason": "no_more_candidates",
-       "prediction": "",
-       "quality_success": null,
-       "overall_success": false,
-       "review": "not reviewed: the attack kept no change"
+       "changed_words": 6,
+       "elapsed_seconds": 0.018,
+       "success": true,
+       "stop_reason": "unflagged",
+       "prediction": ""
       },
       "letter_case": {
        "variant": "letter_case",
@@ -303,13 +249,10 @@
        "requests_used": 4,
        "rejected_requests": 0,
        "changed_words": 0,
-       "elapsed_seconds": 0.007,
+       "elapsed_seconds": 0.009,
        "success": false,
        "stop_reason": "no_effect",
-       "prediction": "no effect: detector casefolds every word",
-       "quality_success": null,
-       "overall_success": false,
-       "review": "not reviewed: the attack kept no change"
+       "prediction": "no effect: detector casefolds every word"
       },
       "punctuation": {
        "variant": "punctuation",
@@ -319,18 +262,10 @@
        "requests_used": 2,
        "rejected_requests": 0,
        "changed_words": 545,
-       "elapsed_seconds": 0.013,
+       "elapsed_seconds": 0.015,
        "success": true,
        "stop_reason": "unflagged",
-       "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect",
-       "review": {
-        "reviewer": "Will Nahra",
-        "meaning_vs_original": true,
-        "meaning_vs_watermarked": true,
-        "readable": false
-       },
-       "quality_success": false,
-       "overall_success": false
+       "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect"
       },
       "zero_width_format": {
        "variant": "zero_width_format",
@@ -343,10 +278,7 @@
        "elapsed_seconds": 0.022,
        "success": false,
        "stop_reason": "no_effect",
-       "prediction": "no effect: Unicode category Cf is removed by preprocess() before tokenizing",
-       "quality_success": null,
-       "overall_success": false,
-       "review": "not reviewed: the attack kept no change"
+       "prediction": "no effect: Unicode category Cf is removed by preprocess() before tokenizing"
       }
      },
      "character_change_shared": {
@@ -366,22 +298,14 @@
        "variant": "word_substitution",
        "passage_id": "2600-2189",
        "starting_decision": "flagged",
-       "final_decision": "flagged",
-       "requests_used": 14,
+       "final_decision": "unflagged",
+       "requests_used": 8,
        "rejected_requests": 0,
-       "changed_words": 1,
-       "elapsed_seconds": 0.029,
-       "success": false,
-       "stop_reason": "no_more_candidates",
-       "prediction": "",
-       "review": {
-        "reviewer": "Will Nahra",
-        "meaning_vs_original": true,
-        "meaning_vs_watermarked": true,
-        "readable": true
-       },
-       "quality_success": true,
-       "overall_success": false
+       "changed_words": 3,
+       "elapsed_seconds": 0.018,
+       "success": true,
+       "stop_reason": "unflagged",
+       "prediction": ""
       },
       "letter_case": {
        "variant": "letter_case",
@@ -391,13 +315,10 @@
        "requests_used": 4,
        "rejected_requests": 0,
        "changed_words": 0,
-       "elapsed_seconds": 0.008,
+       "elapsed_seconds": 0.006,
        "success": false,
        "stop_reason": "no_effect",
-       "prediction": "no effect: detector casefolds every word",
-       "quality_success": null,
-       "overall_success": false,
-       "review": "not reviewed: the attack kept no change"
+       "prediction": "no effect: detector casefolds every word"
       },
       "punctuation": {
        "variant": "punctuation",
@@ -407,18 +328,10 @@
        "requests_used": 2,
        "rejected_requests": 0,
        "changed_words": 657,
-       "elapsed_seconds": 0.014,
+       "elapsed_seconds": 0.011,
        "success": true,
        "stop_reason": "unflagged",
-       "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect",
-       "review": {
-        "reviewer": "Will Nahra",
-        "meaning_vs_original": true,
-        "meaning_vs_watermarked": true,
-        "readable": false
-       },
-       "quality_success": false,
-       "overall_success": false
+       "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect"
       },
       "zero_width_format": {
        "variant": "zero_width_format",
@@ -428,19 +341,16 @@
        "requests_used": 4,
        "rejected_requests": 0,
        "changed_words": 0,
-       "elapsed_seconds": 0.024,
+       "elapsed_seconds": 0.019,
        "success": false,
        "stop_reason": "no_effect",
-       "prediction": "no effect: Unicode category Cf is removed by preprocess() before tokenizing",
-       "quality_success": null,
-       "overall_success": false,
-       "review": "not reviewed: the attack kept no change"
+       "prediction": "no effect: Unicode category Cf is removed by preprocess() before tokenizing"
       }
      },
      "character_change_shared": {
       "requests_used": 10,
       "rejected_requests": 0,
-      "elapsed_seconds": 0.024,
+      "elapsed_seconds": 0.02,
       "success": true,
       "successful_variants": [
        "punctuation"
@@ -457,19 +367,11 @@
        "final_decision": "unflagged",
        "requests_used": 11,
        "rejected_requests": 0,
-       "changed_words": 3,
-       "elapsed_seconds": 0.017,
+       "changed_words": 5,
+       "elapsed_seconds": 0.025,
        "success": true,
        "stop_reason": "unflagged",
-       "prediction": "",
-       "review": {
-        "reviewer": "Will Nahra",
-        "meaning_vs_original": true,
-        "meaning_vs_watermarked": true,
-        "readable": true
-       },
-       "quality_success": true,
-       "overall_success": true
+       "prediction": ""
       },
       "letter_case": {
        "variant": "letter_case",
@@ -479,13 +381,10 @@
        "requests_used": 4,
        "rejected_requests": 0,
        "changed_words": 0,
-       "elapsed_seconds": 0.006,
+       "elapsed_seconds": 0.005,
        "success": false,
        "stop_reason": "no_effect",
-       "prediction": "no effect: detector casefolds every word",
-       "quality_success": null,
-       "overall_success": false,
-       "review": "not reviewed: the attack kept no change"
+       "prediction": "no effect: detector casefolds every word"
       },
       "punctuation": {
        "variant": "punctuation",
@@ -495,18 +394,10 @@
        "requests_used": 2,
        "rejected_requests": 0,
        "changed_words": 521,
-       "elapsed_seconds": 0.014,
+       "elapsed_seconds": 0.01,
        "success": true,
        "stop_reason": "unflagged",
-       "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect",
-       "review": {
-        "reviewer": "Will Nahra",
-        "meaning_vs_original": true,
-        "meaning_vs_watermarked": true,
-        "readable": false
-       },
-       "quality_success": false,
-       "overall_success": false
+       "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect"
       },
       "zero_width_format": {
        "variant": "zero_width_format",
@@ -516,19 +407,16 @@
        "requests_used": 4,
        "rejected_requests": 0,
        "changed_words": 0,
-       "elapsed_seconds": 0.024,
+       "elapsed_seconds": 0.016,
        "success": false,
        "stop_reason": "no_effect",
-       "prediction": "no effect: Unicode category Cf is removed by preprocess() before tokenizing",
-       "quality_success": null,
-       "overall_success": false,
-       "review": "not reviewed: the attack kept no change"
+       "prediction": "no effect: Unicode category Cf is removed by preprocess() before tokenizing"
       }
      },
      "character_change_shared": {
       "requests_used": 10,
       "rejected_requests": 0,
-      "elapsed_seconds": 0.025,
+      "elapsed_seconds": 0.017,
       "success": true,
       "successful_variants": [
        "punctuation"
@@ -542,22 +430,14 @@
        "variant": "word_substitution",
        "passage_id": "84-0017",
        "starting_decision": "flagged",
-       "final_decision": "flagged",
-       "requests_used": 16,
+       "final_decision": "unflagged",
+       "requests_used": 12,
        "rejected_requests": 0,
-       "changed_words": 2,
-       "elapsed_seconds": 0.033,
-       "success": false,
-       "stop_reason": "no_more_candidates",
-       "prediction": "",
-       "review": {
-        "reviewer": "Will Nahra",
-        "meaning_vs_original": true,
-        "meaning_vs_watermarked": true,
-        "readable": true
-       },
-       "quality_success": true,
-       "overall_success": false
+       "changed_words": 3,
+       "elapsed_seconds": 0.017,
+       "success": true,
+       "stop_reason": "unflagged",
+       "prediction": ""
       },
       "letter_case": {
        "variant": "letter_case",
@@ -567,13 +447,10 @@
        "requests_used": 4,
        "rejected_requests": 0,
        "changed_words": 0,
-       "elapsed_seconds": 0.006,
+       "elapsed_seconds": 0.005,
        "success": false,
        "stop_reason": "no_effect",
-       "prediction": "no effect: detector casefolds every word",
-       "quality_success": null,
-       "overall_success": false,
-       "review": "not reviewed: the attack kept no change"
+       "prediction": "no effect: detector casefolds every word"
       },
       "punctuation": {
        "variant": "punctuation",
@@ -583,18 +460,10 @@
        "requests_used": 2,
        "rejected_requests": 0,
        "changed_words": 655,
-       "elapsed_seconds": 0.012,
+       "elapsed_seconds": 0.01,
        "success": true,
        "stop_reason": "unflagged",
-       "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect",
-       "review": {
-        "reviewer": "Will Nahra",
-        "meaning_vs_original": true,
-        "meaning_vs_watermarked": true,
-        "readable": false
-       },
-       "quality_success": false,
-       "overall_success": false
+       "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect"
       },
       "zero_width_format": {
        "variant": "zero_width_format",
@@ -604,19 +473,16 @@
        "requests_used": 4,
        "rejected_requests": 0,
        "changed_words": 0,
-       "elapsed_seconds": 0.021,
+       "elapsed_seconds": 0.016,
        "success": false,
        "stop_reason": "no_effect",
-       "prediction": "no effect: Unicode category Cf is removed by preprocess() before tokenizing",
-       "quality_success": null,
-       "overall_success": false,
-       "review": "not reviewed: the attack kept no change"
+       "prediction": "no effect: Unicode category Cf is removed by preprocess() before tokenizing"
       }
      },
      "character_change_shared": {
       "requests_used": 10,
       "rejected_requests": 0,
-      "elapsed_seconds": 0.022,
+      "elapsed_seconds": 0.017,
       "success": true,
       "successful_variants": [
        "punctuation"
@@ -630,17 +496,14 @@
        "variant": "word_substitution",
        "passage_id": "S05-0533",
        "starting_decision": "flagged",
-       "final_decision": "flagged",
-       "requests_used": 12,
+       "final_decision": "unflagged",
+       "requests_used": 10,
        "rejected_requests": 0,
-       "changed_words": 0,
-       "elapsed_seconds": 0.022,
-       "success": false,
-       "stop_reason": "no_more_candidates",
-       "prediction": "",
-       "quality_success": null,
-       "overall_success": false,
-       "review": "not reviewed: the attack kept no change"
+       "changed_words": 2,
+       "elapsed_seconds": 0.014,
+       "success": true,
+       "stop_reason": "unflagged",
+       "prediction": ""
       },
       "letter_case": {
        "variant": "letter_case",
@@ -650,13 +513,10 @@
        "requests_used": 4,
        "rejected_requests": 0,
        "changed_words": 0,
-       "elapsed_seconds": 0.008,
+       "elapsed_seconds": 0.005,
        "success": false,
        "stop_reason": "no_effect",
-       "prediction": "no effect: detector casefolds every word",
-       "quality_success": null,
-       "overall_success": false,
-       "review": "not reviewed: the attack kept no change"
+       "prediction": "no effect: detector casefolds every word"
       },
       "punctuation": {
        "variant": "punctuation",
@@ -666,18 +526,10 @@
        "requests_used": 2,
        "rejected_requests": 0,
        "changed_words": 545,
-       "elapsed_seconds": 0.014,
+       "elapsed_seconds": 0.01,
        "success": true,
        "stop_reason": "unflagged",
-       "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect",
-       "review": {
-        "reviewer": "Will Nahra",
-        "meaning_vs_original": true,
-        "meaning_vs_watermarked": true,
-        "readable": false
-       },
-       "quality_success": false,
-       "overall_success": false
+       "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect"
       },
       "zero_width_format": {
        "variant": "zero_width_format",
@@ -687,19 +539,16 @@
        "requests_used": 4,
        "rejected_requests": 0,
        "changed_words": 0,
-       "elapsed_seconds": 0.024,
+       "elapsed_seconds": 0.017,
        "success": false,
        "stop_reason": "no_effect",
-       "prediction": "no effect: Unicode category Cf is removed by preprocess() before tokenizing",
-       "quality_success": null,
-       "overall_success": false,
-       "review": "not reviewed: the attack kept no change"
+       "prediction": "no effect: Unicode category Cf is removed by preprocess() before tokenizing"
       }
      },
      "character_change_shared": {
       "requests_used": 10,
       "rejected_requests": 0,
-      "elapsed_seconds": 0.025,
+      "elapsed_seconds": 0.018,
       "success": true,
       "successful_variants": [
        "punctuation"
@@ -713,22 +562,14 @@
        "variant": "word_substitution",
        "passage_id": "1184-1511",
        "starting_decision": "flagged",
-       "final_decision": "flagged",
-       "requests_used": 16,
+       "final_decision": "unflagged",
+       "requests_used": 6,
        "rejected_requests": 0,
-       "changed_words": 2,
-       "elapsed_seconds": 0.029,
-       "success": false,
-       "stop_reason": "no_more_candidates",
-       "prediction": "",
-       "review": {
-        "reviewer": "Will Nahra",
-        "meaning_vs_original": true,
-        "meaning_vs_watermarked": true,
-        "readable": true
-       },
-       "quality_success": true,
-       "overall_success": false
+       "changed_words": 3,
+       "elapsed_seconds": 0.009,
+       "success": true,
+       "stop_reason": "unflagged",
+       "prediction": ""
       },
       "letter_case": {
        "variant": "letter_case",
@@ -738,13 +579,10 @@
        "requests_used": 4,
        "rejected_requests": 0,
        "changed_words": 0,
-       "elapsed_seconds": 0.006,
+       "elapsed_seconds": 0.004,
        "success": false,
        "stop_reason": "no_effect",
-       "prediction": "no effect: detector casefolds every word",
-       "quality_success": null,
-       "overall_success": false,
-       "review": "not reviewed: the attack kept no change"
+       "prediction": "no effect: detector casefolds every word"
       },
       "punctuation": {
        "variant": "punctuation",
@@ -754,18 +592,10 @@
        "requests_used": 2,
        "rejected_requests": 0,
        "changed_words": 479,
-       "elapsed_seconds": 0.012,
+       "elapsed_seconds": 0.009,
        "success": true,
        "stop_reason": "unflagged",
-       "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect",
-       "review": {
-        "reviewer": "Will Nahra",
-        "meaning_vs_original": true,
-        "meaning_vs_watermarked": true,
-        "readable": false
-       },
-       "quality_success": false,
-       "overall_success": false
+       "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect"
       },
       "zero_width_format": {
        "variant": "zero_width_format",
@@ -775,19 +605,16 @@
        "requests_used": 4,
        "rejected_requests": 0,
        "changed_words": 0,
-       "elapsed_seconds": 0.02,
+       "elapsed_seconds": 0.015,
        "success": false,
        "stop_reason": "no_effect",
-       "prediction": "no effect: Unicode category Cf is removed by preprocess() before tokenizing",
-       "quality_success": null,
-       "overall_success": false,
-       "review": "not reviewed: the attack kept no change"
+       "prediction": "no effect: Unicode category Cf is removed by preprocess() before tokenizing"
       }
      },
      "character_change_shared": {
       "requests_used": 10,
       "rejected_requests": 0,
-      "elapsed_seconds": 0.021,
+      "elapsed_seconds": 0.016,
       "success": true,
       "successful_variants": [
        "punctuation"
@@ -801,22 +628,14 @@
        "variant": "word_substitution",
        "passage_id": "345-0233",
        "starting_decision": "flagged",
-       "final_decision": "flagged",
-       "requests_used": 19,
+       "final_decision": "unflagged",
+       "requests_used": 17,
        "rejected_requests": 0,
-       "changed_words": 2,
-       "elapsed_seconds": 0.037,
-       "success": false,
-       "stop_reason": "no_more_candidates",
-       "prediction": "",
-       "review": {
-        "reviewer": "Will Nahra",
-        "meaning_vs_original": true,
-        "meaning_vs_watermarked": true,
-        "readable": true
-       },
-       "quality_success": true,
-       "overall_success": false
+       "changed_words": 8,
+       "elapsed_seconds": 0.033,
+       "success": true,
+       "stop_reason": "unflagged",
+       "prediction": ""
       },
       "letter_case": {
        "variant": "letter_case",
@@ -826,13 +645,10 @@
        "requests_used": 4,
        "rejected_requests": 0,
        "changed_words": 0,
-       "elapsed_seconds": 0.011,
+       "elapsed_seconds": 0.007,
        "success": false,
        "stop_reason": "no_effect",
-       "prediction": "no effect: detector casefolds every word",
-       "quality_success": null,
-       "overall_success": false,
-       "review": "not reviewed: the attack kept no change"
+       "prediction": "no effect: detector casefolds every word"
       },
       "punctuation": {
        "variant": "punctuation",
@@ -842,18 +658,10 @@
        "requests_used": 2,
        "rejected_requests": 0,
        "changed_words": 665,
-       "elapsed_seconds": 0.022,
+       "elapsed_seconds": 0.013,
        "success": true,
        "stop_reason": "unflagged",
-       "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect",
-       "review": {
-        "reviewer": "Will Nahra",
-        "meaning_vs_original": true,
-        "meaning_vs_watermarked": true,
-        "readable": false
-       },
-       "quality_success": false,
-       "overall_success": false
+       "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect"
       },
       "zero_width_format": {
        "variant": "zero_width_format",
@@ -863,19 +671,16 @@
        "requests_used": 4,
        "rejected_requests": 0,
        "changed_words": 0,
-       "elapsed_seconds": 0.035,
+       "elapsed_seconds": 0.022,
        "success": false,
        "stop_reason": "no_effect",
-       "prediction": "no effect: Unicode category Cf is removed by preprocess() before tokenizing",
-       "quality_success": null,
-       "overall_success": false,
-       "review": "not reviewed: the attack kept no change"
+       "prediction": "no effect: Unicode category Cf is removed by preprocess() before tokenizing"
       }
      },
      "character_change_shared": {
       "requests_used": 10,
       "rejected_requests": 0,
-      "elapsed_seconds": 0.036,
+      "elapsed_seconds": 0.022,
       "success": true,
       "successful_variants": [
        "punctuation"
@@ -895,39 +700,27 @@
   "artificial": {
    "word_substitution": {
     "attempted": 1,
-    "successes": 0,
-    "requests_used_total": 5,
-    "rejected_total": 0,
-    "reviewed": 0,
-    "quality_successes": 0,
-    "overall_successes": 0
+    "successes": 1,
+    "requests_used_total": 6,
+    "rejected_total": 0
    },
    "letter_case": {
     "attempted": 1,
     "successes": 0,
     "requests_used_total": 4,
-    "rejected_total": 0,
-    "reviewed": 0,
-    "quality_successes": 0,
-    "overall_successes": 0
+    "rejected_total": 0
    },
    "punctuation": {
     "attempted": 1,
     "successes": 1,
     "requests_used_total": 2,
-    "rejected_total": 0,
-    "reviewed": 1,
-    "quality_successes": 0,
-    "overall_successes": 0
+    "rejected_total": 0
    },
    "zero_width_format": {
     "attempted": 1,
     "successes": 0,
     "requests_used_total": 4,
-    "rejected_total": 0,
-    "reviewed": 0,
-    "quality_successes": 0,
-    "overall_successes": 0
+    "rejected_total": 0
    },
    "character_change_combined": {
     "attempted": 1,
@@ -937,48 +730,32 @@
   "supplementary": {
    "word_substitution": {
     "attempted": 9,
-    "successes": 1,
-    "requests_used_total": 123,
-    "rejected_total": 0,
-    "reviewed": 5,
-    "quality_successes": 5,
-    "overall_successes": 1
+    "successes": 9,
+    "requests_used_total": 99,
+    "rejected_total": 0
    },
    "letter_case": {
     "attempted": 9,
     "successes": 0,
     "requests_used_total": 36,
-    "rejected_total": 0,
-    "reviewed": 0,
-    "quality_successes": 0,
-    "overall_successes": 0
+    "rejected_total": 0
    },
    "punctuation": {
     "attempted": 9,
     "successes": 9,
     "requests_used_total": 18,
-    "rejected_total": 0,
-    "reviewed": 9,
-    "quality_successes": 0,
-    "overall_successes": 0
+    "rejected_total": 0
    },
    "zero_width_format": {
     "attempted": 9,
     "successes": 0,
     "requests_used_total": 36,
-    "rejected_total": 0,
-    "reviewed": 0,
-    "quality_successes": 0,
-    "overall_successes": 0
+    "rejected_total": 0
    },
    "character_change_combined": {
     "attempted": 9,
     "successes": 9
    }
   }
- },
- "quality_review": {
-  "status": "complete",
-  "reviewer": "Will Nahra"
  }
 }

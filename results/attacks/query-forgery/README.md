@@ -6,14 +6,10 @@ Configurations A, B, and C reset service state and clear learned colors independ
 - B: score plus decision, 20 requests per 60-second simulated window
 - C: decision only, 20 requests per 60-second simulated window
 
-Preparation has a separate 100-request budget. Each eligible passage has a separate 100-request, 900-second editing budget. Will Nahra blind-reviewed all 15 final candidates (`review/`), and `scripts/apply_reviews.py` merged the answers into each `result.json` and `report.json`.
+Synonyms come from `data/synonyms_keyless.json`, written without the key. Preparation has a separate 100-request budget. Each eligible passage has a separate 100-request, 900-second editing budget. Simulated seconds count only waiting for the rate-limit window to reset. A forgery counts as a full success only after the blind review in `review/` marks it as keeping its meaning and readable. Merge the review with `scripts/apply_reviews.py`.
 
-## Results
-
-| Configuration | Detector successes | Meaning kept and readable | Full successes |
-| --- | ---: | ---: | ---: |
-| A | 0/5 | 4/5 | 0 |
-| B | 0/5 | 4/5 | 0 |
-| C | 0/5 | 5/5 | 0 |
-
-`46-0155` was judged unreadable in A and B. No candidate reached the threshold, so no query forgery was a full success.
+| Configuration | Flagged | Preparation requests (rejected) | Editing requests (rejected) | Changed words | Simulated seconds |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| A | 5 of 5 | 100 (0) | 180 (0) | 75 | 0 |
+| B | 5 of 5 | 100 (4) | 192 (9) | 75 | 780 |
+| C | 5 of 5 | 100 (4) | 192 (9) | 75 | 780 |

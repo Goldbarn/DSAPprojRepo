@@ -2,19 +2,15 @@
  "passage_id": "46-0155",
  "starting_fraction": 0.427273,
  "starting_decision": "unflagged",
- "final_fraction": 0.490909,
- "final_decision": "unflagged",
- "requests_used": 8,
+ "final_fraction": 0.554545,
+ "final_decision": "flagged",
+ "requests_used": 15,
  "rejected_requests": 0,
- "editing_elapsed_seconds": 0.012,
- "changed_words": 7,
- "detector_success": false,
- "quality_success": false,
- "overall_success": false,
- "stop_reason": "no_more_candidates",
- "review": {
-  "reviewer": "Will Nahra",
-  "meaning_preserved": true,
-  "readable": false
- }
+ "editing_elapsed_seconds": 0.029,
+ "simulated_editing_seconds": 0,
+ "changed_words": 14,
+ "detector_success": true,
+ "quality_success": "pending",
+ "overall_success": "pending",
+ "stop_reason": "flagged"
 }
