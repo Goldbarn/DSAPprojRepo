@@ -7,14 +7,16 @@ A keyed word watermark, its detector, a local detection service, and attacks aga
 | Document | Source | PDF |
 | --- | --- | --- |
 | Milestone 1 report | [`report/MS1report.md`](report/MS1report.md) | [`report/MS1report.pdf`](report/MS1report.pdf) |
-| Milestone 2 report (service and attacks) | [`report/MS2report.md`](report/MS2report.md) | `report/MS2report.pdf` |
-| Milestone 2 policy memo | [`report/MS2memo.md`](report/MS2memo.md) | `report/MS2memo.pdf` |
+| Milestone 2 report (service and attacks) | [`report/MS2report.md`](report/MS2report.md) | [`report/MS2report.pdf`](report/MS2report.pdf) |
+| Milestone 2 policy memo | [`report/MS2memo.md`](report/MS2memo.md) | [`report/MS2memo.pdf`](report/MS2memo.pdf) |
+| Contribution statement | [Contribution statement](#contribution-statement) below | [`report/contributions.pdf`](report/contributions.pdf) |
 
 The text of each report lives in its `.md` file, and the matching `.typ` file sets the layout. Build a PDF with [Typst](https://typst.app) (it fetches the `cmarker` package on first use):
 
 ```sh
 typst compile report/MS2report.typ
 typst compile report/MS2memo.typ
+typst compile --root . report/contributions.typ   # reads the contribution statement from this README
 ```
 
 Milestone 2 progress is tracked in `milestone2-remaining.md`.
@@ -220,4 +222,4 @@ Rerunning an attack resets its review results to pending, so rerun `apply_review
 | Wil Nahra | Blind quality review of every attack output: the first 40 (removal, key forgery, query forgery) and the 25 new outputs after the reruns; QA pass on the report draft | [ce51503](https://github.com/Goldbarn/DSAPprojRepo/commit/ce51503), [9cee740](https://github.com/Goldbarn/DSAPprojRepo/commit/9cee740), [8232caf](https://github.com/Goldbarn/DSAPprojRepo/commit/8232caf), [67860b7](https://github.com/Goldbarn/DSAPprojRepo/commit/67860b7), [acfbcdb](https://github.com/Goldbarn/DSAPprojRepo/commit/acfbcdb) |
 | Austin Sternberg | Service fixes and HTTP status tests; frozen Milestone 2 inputs and eligibility check; query-access removal attack, driver, runs, and review sheet; merging review answers into the attack records; service demonstration; keyless synonym list and the color-guided query forgery rerun; repository cleanup and README; first drafts of the Milestone 2 report and policy memo | [4e3af94](https://github.com/Goldbarn/DSAPprojRepo/commit/4e3af94), [2fb7993](https://github.com/Goldbarn/DSAPprojRepo/commit/2fb7993), [d1f1959](https://github.com/Goldbarn/DSAPprojRepo/commit/d1f1959), [ad6344f](https://github.com/Goldbarn/DSAPprojRepo/commit/ad6344f), [aeda16f](https://github.com/Goldbarn/DSAPprojRepo/commit/aeda16f), [b0beca0](https://github.com/Goldbarn/DSAPprojRepo/commit/b0beca0), [6e8e7e0](https://github.com/Goldbarn/DSAPprojRepo/commit/6e8e7e0), [1727695](https://github.com/Goldbarn/DSAPprojRepo/commit/1727695), [26a8b8a](https://github.com/Goldbarn/DSAPprojRepo/commit/26a8b8a), [06ac70e](https://github.com/Goldbarn/DSAPprojRepo/commit/06ac70e), [16dd12b](https://github.com/Goldbarn/DSAPprojRepo/commit/16dd12b), [c65d93c](https://github.com/Goldbarn/DSAPprojRepo/commit/c65d93c), [eafc080](https://github.com/Goldbarn/DSAPprojRepo/commit/eafc080), [f3ae0cc](https://github.com/Goldbarn/DSAPprojRepo/commit/f3ae0cc), [0bcd3c6](https://github.com/Goldbarn/DSAPprojRepo/commit/0bcd3c6), [c818ce4](https://github.com/Goldbarn/DSAPprojRepo/commit/c818ce4); drafts in [#11](https://github.com/Goldbarn/DSAPprojRepo/pull/11) |
 
-TODO before merging [#11](https://github.com/Goldbarn/DSAPprojRepo/pull/11): add each member's report and memo review and edits, then the merged PR link.
+The Milestone 2 report and policy memo were drafted in [#11](https://github.com/Goldbarn/DSAPprojRepo/pull/11) and reviewed and approved by all three members.
