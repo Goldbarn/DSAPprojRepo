@@ -82,7 +82,7 @@ Six candidates reached the 0.56 target and one more ended flagged at 0.551. The 
 
 The reviewer had already judged these exact texts in Milestone 1, under different labels. Two of the 20 judgments changed: `2600-1571` went from meaning not preserved to preserved, and `1184-1511` from unreadable to readable. Neither change affects a success count, but it shows that one reviewer on one pass is not a precise instrument.
 
-This result reflects our substitution method but not the limits of key access. The post-Milestone 1 sentence rewrites were made from these same originals by an AI editor working with the key, so they are keyed forgeries in all but name. At 0.55, 9 of 10 are flagged, and all 10 passed the Milestone 1 review. That would be a keyed forgery rate of 9 of 10, and 4 of 5 on the preselected passages, but the method was designed after seeing the evaluation, so we report it only as supporting evidence.
+This result says more about our substitution method than about what key access allows. The post-Milestone 1 sentence rewrites were made from these same originals by an AI editor working with the key, so they are keyed forgeries in all but name. At 0.55, 9 of 10 are flagged, and all 10 passed the Milestone 1 review. That would be a keyed forgery rate of 9 of 10, and 4 of 5 on the preselected passages, but the method was designed after seeing the evaluation, so we report it only as supporting evidence.
 
 Forgery with query access
 ------------
