@@ -1,8 +1,6 @@
 """Tests for the removal attack: fixed-response stubs, so no key or service is involved."""
 
-import tempfile
 import unittest
-from pathlib import Path
 
 from wmark.attacks.removal import (
     Budget,

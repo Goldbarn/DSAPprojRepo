@@ -83,8 +83,9 @@ class ServiceHttpTests(unittest.TestCase):
         self.assertEqual(status, 400)
 
     def test_oversized_body_returns_413(self) -> None:
-        passage = "word " * (MAX_BODY // 5 + 1)
-        status, body = self.post(json.dumps({"passage": passage}).encode(), self.tokens["submitter-01"])
+        # Declare the size without streaming it: the server rejects on Content-Length before reading,
+        # so sending 1 MB races the server closing the socket.
+        status, body = self.post(b"", self.tokens["submitter-01"], length=MAX_BODY + 1)
         self.assertEqual((status, body), (413, {"error": "request body is too large"}))
 
     def test_body_at_limit_is_accepted(self) -> None:

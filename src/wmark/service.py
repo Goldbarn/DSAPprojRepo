@@ -4,11 +4,11 @@ import secrets
 import time
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Callable, Type
+from typing import Callable
 
 from wmark.color import load_key
 from wmark.detector import EmptyInputError, detect
-from wmark.storage import Account, Storage
+from wmark.storage import Storage
 
 
 # Binary mode returns only a decision, so its audit output also drops the score and the detector's word count.

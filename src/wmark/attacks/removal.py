@@ -221,7 +221,7 @@ def _accept_reason(response: QueryResponse, current_fraction: float | None) -> s
 
 # Three character-change tests. Each has a written prediction from the word-processing rules
 # in src/wmark/text.py; a success means the prediction was wrong for that passage.
-ZERO_WIDTH_CHARS = ("​", "‌", "‍", "﻿", "­", "᠎")
+ZERO_WIDTH_CHARS = ("\u200b", "\u200c", "\u200d", "\ufeff", "\u00ad", "\u180e")
 
 
 def letter_case_variants(text: str) -> list[tuple[str, str]]:
@@ -245,8 +245,8 @@ def zero_width_variants(text: str) -> list[tuple[str, str]]:
         return re.sub(r"(?<=[A-Za-z])(?=[A-Za-z])", sep, text)
 
     return [
-        ("zwsp_inside", insert("​")),
-        ("soft_hyphens_inside", insert("­")),
+        ("zwsp_inside", insert("\u200b")),
+        ("soft_hyphens_inside", insert("\u00ad")),
         ("mixed_zw_after_each_letter", "".join(c + ZERO_WIDTH_CHARS[(i % len(ZERO_WIDTH_CHARS))] if c.isalpha() else c for i, c in enumerate(text))),
     ]
 

@@ -8,7 +8,6 @@ until the answers are recorded.
 import argparse
 import json
 import random
-from pathlib import Path
 
 from wmark.settings import RESULTS_DIR
 
