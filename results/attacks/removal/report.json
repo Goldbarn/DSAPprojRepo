@@ -1,0 +1,761 @@
+{
+ "threshold": 0.55,
+ "service_response_mode": "score",
+ "budgets": {
+  "per_variant": {
+   "max_requests": 100,
+   "max_seconds": 900
+  },
+  "shared": "character-change tests share one budget per passage"
+ },
+ "cohorts": {
+  "required": {
+   "eligible": 0,
+   "attempted": 0,
+   "note": "Zero of 10 M1 word-swap outputs passed the blind review; the required removal rate is not applicable.",
+   "results": []
+  },
+  "artificial": {
+   "description": "Short public-domain sentence watermarked with the key. Excluded from prose success rates.",
+   "initial_flagged": true,
+   "initial_green_fraction": 0.571429,
+   "results": [
+    {
+     "passage_id": "artificial-example-0",
+     "variants": {
+      "word_substitution": {
+       "variant": "word_substitution",
+       "passage_id": "artificial-example-0",
+       "starting_decision": "flagged",
+       "final_decision": "flagged",
+       "requests_used": 5,
+       "rejected_requests": 0,
+       "changed_words": 0,
+       "elapsed_seconds": 0.006,
+       "success": false,
+       "stop_reason": "no_more_candidates",
+       "prediction": ""
+      },
+      "letter_case": {
+       "variant": "letter_case",
+       "passage_id": "artificial-example-0",
+       "starting_decision": "flagged",
+       "final_decision": "flagged",
+       "requests_used": 4,
+       "rejected_requests": 0,
+       "changed_words": 0,
+       "elapsed_seconds": 0.005,
+       "success": false,
+       "stop_reason": "no_effect",
+       "prediction": "no effect: detector casefolds every word"
+      },
+      "punctuation": {
+       "variant": "punctuation",
+       "passage_id": "artificial-example-0",
+       "starting_decision": "flagged",
+       "final_decision": "unflagged",
+       "requests_used": 2,
+       "rejected_requests": 0,
+       "changed_words": 211,
+       "elapsed_seconds": 0.009,
+       "success": true,
+       "stop_reason": "unflagged",
+       "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect"
+      },
+      "zero_width_format": {
+       "variant": "zero_width_format",
+       "passage_id": "artificial-example-0",
+       "starting_decision": "flagged",
+       "final_decision": "flagged",
+       "requests_used": 4,
+       "rejected_requests": 0,
+       "changed_words": 0,
+       "elapsed_seconds": 0.015,
+       "success": false,
+       "stop_reason": "no_effect",
+       "prediction": "no effect: Unicode category Cf is removed by preprocess() before tokenizing"
+      }
+     },
+     "character_change_shared": {
+      "requests_used": 10,
+      "rejected_requests": 0,
+      "elapsed_seconds": 0.016,
+      "success": true,
+      "successful_variants": [
+       "punctuation"
+      ]
+     }
+    }
+   ]
+  },
+  "supplementary": {
+   "eligible": 9,
+   "attempted": 9,
+   "note": "Post-M1 sentence rewrites. The rewriting design was changed after the M1 evaluation, so this is reported separately from the required removal result.",
+   "results": [
+    {
+     "passage_id": "2600-1571",
+     "variants": {
+      "word_substitution": {
+       "variant": "word_substitution",
+       "passage_id": "2600-1571",
+       "starting_decision": "flagged",
+       "final_decision": "flagged",
+       "requests_used": 14,
+       "rejected_requests": 0,
+       "changed_words": 0,
+       "elapsed_seconds": 0.028,
+       "success": false,
+       "stop_reason": "no_more_candidates",
+       "prediction": ""
+      },
+      "letter_case": {
+       "variant": "letter_case",
+       "passage_id": "2600-1571",
+       "starting_decision": "flagged",
+       "final_decision": "flagged",
+       "requests_used": 4,
+       "rejected_requests": 0,
+       "changed_words": 0,
+       "elapsed_seconds": 0.007,
+       "success": false,
+       "stop_reason": "no_effect",
+       "prediction": "no effect: detector casefolds every word"
+      },
+      "punctuation": {
+       "variant": "punctuation",
+       "passage_id": "2600-1571",
+       "starting_decision": "flagged",
+       "final_decision": "unflagged",
+       "requests_used": 2,
+       "rejected_requests": 0,
+       "changed_words": 558,
+       "elapsed_seconds": 0.014,
+       "success": true,
+       "stop_reason": "unflagged",
+       "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect"
+      },
+      "zero_width_format": {
+       "variant": "zero_width_format",
+       "passage_id": "2600-1571",
+       "starting_decision": "flagged",
+       "final_decision": "flagged",
+       "requests_used": 4,
+       "rejected_requests": 0,
+       "changed_words": 0,
+       "elapsed_seconds": 0.024,
+       "success": false,
+       "stop_reason": "no_effect",
+       "prediction": "no effect: Unicode category Cf is removed by preprocess() before tokenizing"
+      }
+     },
+     "character_change_shared": {
+      "requests_used": 10,
+      "rejected_requests": 0,
+      "elapsed_seconds": 0.024,
+      "success": true,
+      "successful_variants": [
+       "punctuation"
+      ]
+     }
+    },
+    {
+     "passage_id": "514-0605",
+     "variants": {
+      "word_substitution": {
+       "variant": "word_substitution",
+       "passage_id": "514-0605",
+       "starting_decision": "flagged",
+       "final_decision": "flagged",
+       "requests_used": 12,
+       "rejected_requests": 0,
+       "changed_words": 0,
+       "elapsed_seconds": 0.018,
+       "success": false,
+       "stop_reason": "no_more_candidates",
+       "prediction": ""
+      },
+      "letter_case": {
+       "variant": "letter_case",
+       "passage_id": "514-0605",
+       "starting_decision": "flagged",
+       "final_decision": "flagged",
+       "requests_used": 4,
+       "rejected_requests": 0,
+       "changed_words": 0,
+       "elapsed_seconds": 0.007,
+       "success": false,
+       "stop_reason": "no_effect",
+       "prediction": "no effect: detector casefolds every word"
+      },
+      "punctuation": {
+       "variant": "punctuation",
+       "passage_id": "514-0605",
+       "starting_decision": "flagged",
+       "final_decision": "unflagged",
+       "requests_used": 2,
+       "rejected_requests": 0,
+       "changed_words": 553,
+       "elapsed_seconds": 0.013,
+       "success": true,
+       "stop_reason": "unflagged",
+       "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect"
+      },
+      "zero_width_format": {
+       "variant": "zero_width_format",
+       "passage_id": "514-0605",
+       "starting_decision": "flagged",
+       "final_decision": "flagged",
+       "requests_used": 4,
+       "rejected_requests": 0,
+       "changed_words": 0,
+       "elapsed_seconds": 0.021,
+       "success": false,
+       "stop_reason": "no_effect",
+       "prediction": "no effect: Unicode category Cf is removed by preprocess() before tokenizing"
+      }
+     },
+     "character_change_shared": {
+      "requests_used": 10,
+      "rejected_requests": 0,
+      "elapsed_seconds": 0.022,
+      "success": true,
+      "successful_variants": [
+       "punctuation"
+      ]
+     }
+    },
+    {
+     "passage_id": "2554-0062",
+     "variants": {
+      "word_substitution": {
+       "variant": "word_substitution",
+       "passage_id": "2554-0062",
+       "starting_decision": "flagged",
+       "final_decision": "flagged",
+       "requests_used": 9,
+       "rejected_requests": 0,
+       "changed_words": 0,
+       "elapsed_seconds": 0.015,
+       "success": false,
+       "stop_reason": "no_more_candidates",
+       "prediction": ""
+      },
+      "letter_case": {
+       "variant": "letter_case",
+       "passage_id": "2554-0062",
+       "starting_decision": "flagged",
+       "final_decision": "flagged",
+       "requests_used": 4,
+       "rejected_requests": 0,
+       "changed_words": 0,
+       "elapsed_seconds": 0.007,
+       "success": false,
+       "stop_reason": "no_effect",
+       "prediction": "no effect: detector casefolds every word"
+      },
+      "punctuation": {
+       "variant": "punctuation",
+       "passage_id": "2554-0062",
+       "starting_decision": "flagged",
+       "final_decision": "unflagged",
+       "requests_used": 2,
+       "rejected_requests": 0,
+       "changed_words": 545,
+       "elapsed_seconds": 0.013,
+       "success": true,
+       "stop_reason": "unflagged",
+       "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect"
+      },
+      "zero_width_format": {
+       "variant": "zero_width_format",
+       "passage_id": "2554-0062",
+       "starting_decision": "flagged",
+       "final_decision": "flagged",
+       "requests_used": 4,
+       "rejected_requests": 0,
+       "changed_words": 0,
+       "elapsed_seconds": 0.022,
+       "success": false,
+       "stop_reason": "no_effect",
+       "prediction": "no effect: Unicode category Cf is removed by preprocess() before tokenizing"
+      }
+     },
+     "character_change_shared": {
+      "requests_used": 10,
+      "rejected_requests": 0,
+      "elapsed_seconds": 0.023,
+      "success": true,
+      "successful_variants": [
+       "punctuation"
+      ]
+     }
+    },
+    {
+     "passage_id": "2600-2189",
+     "variants": {
+      "word_substitution": {
+       "variant": "word_substitution",
+       "passage_id": "2600-2189",
+       "starting_decision": "flagged",
+       "final_decision": "flagged",
+       "requests_used": 14,
+       "rejected_requests": 0,
+       "changed_words": 1,
+       "elapsed_seconds": 0.029,
+       "success": false,
+       "stop_reason": "no_more_candidates",
+       "prediction": ""
+      },
+      "letter_case": {
+       "variant": "letter_case",
+       "passage_id": "2600-2189",
+       "starting_decision": "flagged",
+       "final_decision": "flagged",
+       "requests_used": 4,
+       "rejected_requests": 0,
+       "changed_words": 0,
+       "elapsed_seconds": 0.008,
+       "success": false,
+       "stop_reason": "no_effect",
+       "prediction": "no effect: detector casefolds every word"
+      },
+      "punctuation": {
+       "variant": "punctuation",
+       "passage_id": "2600-2189",
+       "starting_decision": "flagged",
+       "final_decision": "unflagged",
+       "requests_used": 2,
+       "rejected_requests": 0,
+       "changed_words": 657,
+       "elapsed_seconds": 0.014,
+       "success": true,
+       "stop_reason": "unflagged",
+       "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect"
+      },
+      "zero_width_format": {
+       "variant": "zero_width_format",
+       "passage_id": "2600-2189",
+       "starting_decision": "flagged",
+       "final_decision": "flagged",
+       "requests_used": 4,
+       "rejected_requests": 0,
+       "changed_words": 0,
+       "elapsed_seconds": 0.024,
+       "success": false,
+       "stop_reason": "no_effect",
+       "prediction": "no effect: Unicode category Cf is removed by preprocess() before tokenizing"
+      }
+     },
+     "character_change_shared": {
+      "requests_used": 10,
+      "rejected_requests": 0,
+      "elapsed_seconds": 0.024,
+      "success": true,
+      "successful_variants": [
+       "punctuation"
+      ]
+     }
+    },
+    {
+     "passage_id": "1400-0614",
+     "variants": {
+      "word_substitution": {
+       "variant": "word_substitution",
+       "passage_id": "1400-0614",
+       "starting_decision": "flagged",
+       "final_decision": "unflagged",
+       "requests_used": 11,
+       "rejected_requests": 0,
+       "changed_words": 3,
+       "elapsed_seconds": 0.017,
+       "success": true,
+       "stop_reason": "unflagged",
+       "prediction": ""
+      },
+      "letter_case": {
+       "variant": "letter_case",
+       "passage_id": "1400-0614",
+       "starting_decision": "flagged",
+       "final_decision": "flagged",
+       "requests_used": 4,
+       "rejected_requests": 0,
+       "changed_words": 0,
+       "elapsed_seconds": 0.006,
+       "success": false,
+       "stop_reason": "no_effect",
+       "prediction": "no effect: detector casefolds every word"
+      },
+      "punctuation": {
+       "variant": "punctuation",
+       "passage_id": "1400-0614",
+       "starting_decision": "flagged",
+       "final_decision": "unflagged",
+       "requests_used": 2,
+       "rejected_requests": 0,
+       "changed_words": 521,
+       "elapsed_seconds": 0.014,
+       "success": true,
+       "stop_reason": "unflagged",
+       "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect"
+      },
+      "zero_width_format": {
+       "variant": "zero_width_format",
+       "passage_id": "1400-0614",
+       "starting_decision": "flagged",
+       "final_decision": "flagged",
+       "requests_used": 4,
+       "rejected_requests": 0,
+       "changed_words": 0,
+       "elapsed_seconds": 0.024,
+       "success": false,
+       "stop_reason": "no_effect",
+       "prediction": "no effect: Unicode category Cf is removed by preprocess() before tokenizing"
+      }
+     },
+     "character_change_shared": {
+      "requests_used": 10,
+      "rejected_requests": 0,
+      "elapsed_seconds": 0.025,
+      "success": true,
+      "successful_variants": [
+       "punctuation"
+      ]
+     }
+    },
+    {
+     "passage_id": "84-0017",
+     "variants": {
+      "word_substitution": {
+       "variant": "word_substitution",
+       "passage_id": "84-0017",
+       "starting_decision": "flagged",
+       "final_decision": "flagged",
+       "requests_used": 16,
+       "rejected_requests": 0,
+       "changed_words": 2,
+       "elapsed_seconds": 0.033,
+       "success": false,
+       "stop_reason": "no_more_candidates",
+       "prediction": ""
+      },
+      "letter_case": {
+       "variant": "letter_case",
+       "passage_id": "84-0017",
+       "starting_decision": "flagged",
+       "final_decision": "flagged",
+       "requests_used": 4,
+       "rejected_requests": 0,
+       "changed_words": 0,
+       "elapsed_seconds": 0.006,
+       "success": false,
+       "stop_reason": "no_effect",
+       "prediction": "no effect: detector casefolds every word"
+      },
+      "punctuation": {
+       "variant": "punctuation",
+       "passage_id": "84-0017",
+       "starting_decision": "flagged",
+       "final_decision": "unflagged",
+       "requests_used": 2,
+       "rejected_requests": 0,
+       "changed_words": 655,
+       "elapsed_seconds": 0.012,
+       "success": true,
+       "stop_reason": "unflagged",
+       "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect"
+      },
+      "zero_width_format": {
+       "variant": "zero_width_format",
+       "passage_id": "84-0017",
+       "starting_decision": "flagged",
+       "final_decision": "flagged",
+       "requests_used": 4,
+       "rejected_requests": 0,
+       "changed_words": 0,
+       "elapsed_seconds": 0.021,
+       "success": false,
+       "stop_reason": "no_effect",
+       "prediction": "no effect: Unicode category Cf is removed by preprocess() before tokenizing"
+      }
+     },
+     "character_change_shared": {
+      "requests_used": 10,
+      "rejected_requests": 0,
+      "elapsed_seconds": 0.022,
+      "success": true,
+      "successful_variants": [
+       "punctuation"
+      ]
+     }
+    },
+    {
+     "passage_id": "S05-0533",
+     "variants": {
+      "word_substitution": {
+       "variant": "word_substitution",
+       "passage_id": "S05-0533",
+       "starting_decision": "flagged",
+       "final_decision": "flagged",
+       "requests_used": 12,
+       "rejected_requests": 0,
+       "changed_words": 0,
+       "elapsed_seconds": 0.022,
+       "success": false,
+       "stop_reason": "no_more_candidates",
+       "prediction": ""
+      },
+      "letter_case": {
+       "variant": "letter_case",
+       "passage_id": "S05-0533",
+       "starting_decision": "flagged",
+       "final_decision": "flagged",
+       "requests_used": 4,
+       "rejected_requests": 0,
+       "changed_words": 0,
+       "elapsed_seconds": 0.008,
+       "success": false,
+       "stop_reason": "no_effect",
+       "prediction": "no effect: detector casefolds every word"
+      },
+      "punctuation": {
+       "variant": "punctuation",
+       "passage_id": "S05-0533",
+       "starting_decision": "flagged",
+       "final_decision": "unflagged",
+       "requests_used": 2,
+       "rejected_requests": 0,
+       "changed_words": 545,
+       "elapsed_seconds": 0.014,
+       "success": true,
+       "stop_reason": "unflagged",
+       "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect"
+      },
+      "zero_width_format": {
+       "variant": "zero_width_format",
+       "passage_id": "S05-0533",
+       "starting_decision": "flagged",
+       "final_decision": "flagged",
+       "requests_used": 4,
+       "rejected_requests": 0,
+       "changed_words": 0,
+       "elapsed_seconds": 0.024,
+       "success": false,
+       "stop_reason": "no_effect",
+       "prediction": "no effect: Unicode category Cf is removed by preprocess() before tokenizing"
+      }
+     },
+     "character_change_shared": {
+      "requests_used": 10,
+      "rejected_requests": 0,
+      "elapsed_seconds": 0.025,
+      "success": true,
+      "successful_variants": [
+       "punctuation"
+      ]
+     }
+    },
+    {
+     "passage_id": "1184-1511",
+     "variants": {
+      "word_substitution": {
+       "variant": "word_substitution",
+       "passage_id": "1184-1511",
+       "starting_decision": "flagged",
+       "final_decision": "flagged",
+       "requests_used": 16,
+       "rejected_requests": 0,
+       "changed_words": 2,
+       "elapsed_seconds": 0.029,
+       "success": false,
+       "stop_reason": "no_more_candidates",
+       "prediction": ""
+      },
+      "letter_case": {
+       "variant": "letter_case",
+       "passage_id": "1184-1511",
+       "starting_decision": "flagged",
+       "final_decision": "flagged",
+       "requests_used": 4,
+       "rejected_requests": 0,
+       "changed_words": 0,
+       "elapsed_seconds": 0.006,
+       "success": false,
+       "stop_reason": "no_effect",
+       "prediction": "no effect: detector casefolds every word"
+      },
+      "punctuation": {
+       "variant": "punctuation",
+       "passage_id": "1184-1511",
+       "starting_decision": "flagged",
+       "final_decision": "unflagged",
+       "requests_used": 2,
+       "rejected_requests": 0,
+       "changed_words": 479,
+       "elapsed_seconds": 0.012,
+       "success": true,
+       "stop_reason": "unflagged",
+       "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect"
+      },
+      "zero_width_format": {
+       "variant": "zero_width_format",
+       "passage_id": "1184-1511",
+       "starting_decision": "flagged",
+       "final_decision": "flagged",
+       "requests_used": 4,
+       "rejected_requests": 0,
+       "changed_words": 0,
+       "elapsed_seconds": 0.02,
+       "success": false,
+       "stop_reason": "no_effect",
+       "prediction": "no effect: Unicode category Cf is removed by preprocess() before tokenizing"
+      }
+     },
+     "character_change_shared": {
+      "requests_used": 10,
+      "rejected_requests": 0,
+      "elapsed_seconds": 0.021,
+      "success": true,
+      "successful_variants": [
+       "punctuation"
+      ]
+     }
+    },
+    {
+     "passage_id": "345-0233",
+     "variants": {
+      "word_substitution": {
+       "variant": "word_substitution",
+       "passage_id": "345-0233",
+       "starting_decision": "flagged",
+       "final_decision": "flagged",
+       "requests_used": 19,
+       "rejected_requests": 0,
+       "changed_words": 2,
+       "elapsed_seconds": 0.037,
+       "success": false,
+       "stop_reason": "no_more_candidates",
+       "prediction": ""
+      },
+      "letter_case": {
+       "variant": "letter_case",
+       "passage_id": "345-0233",
+       "starting_decision": "flagged",
+       "final_decision": "flagged",
+       "requests_used": 4,
+       "rejected_requests": 0,
+       "changed_words": 0,
+       "elapsed_seconds": 0.011,
+       "success": false,
+       "stop_reason": "no_effect",
+       "prediction": "no effect: detector casefolds every word"
+      },
+      "punctuation": {
+       "variant": "punctuation",
+       "passage_id": "345-0233",
+       "starting_decision": "flagged",
+       "final_decision": "unflagged",
+       "requests_used": 2,
+       "rejected_requests": 0,
+       "changed_words": 665,
+       "elapsed_seconds": 0.022,
+       "success": true,
+       "stop_reason": "unflagged",
+       "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect"
+      },
+      "zero_width_format": {
+       "variant": "zero_width_format",
+       "passage_id": "345-0233",
+       "starting_decision": "flagged",
+       "final_decision": "flagged",
+       "requests_used": 4,
+       "rejected_requests": 0,
+       "changed_words": 0,
+       "elapsed_seconds": 0.035,
+       "success": false,
+       "stop_reason": "no_effect",
+       "prediction": "no effect: Unicode category Cf is removed by preprocess() before tokenizing"
+      }
+     },
+     "character_change_shared": {
+      "requests_used": 10,
+      "rejected_requests": 0,
+      "elapsed_seconds": 0.036,
+      "success": true,
+      "successful_variants": [
+       "punctuation"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "summary": {
+  "required": {
+   "character_change_combined": {
+    "attempted": 0,
+    "successes": 0
+   }
+  },
+  "artificial": {
+   "word_substitution": {
+    "attempted": 1,
+    "successes": 0,
+    "requests_used_total": 5,
+    "rejected_total": 0
+   },
+   "letter_case": {
+    "attempted": 1,
+    "successes": 0,
+    "requests_used_total": 4,
+    "rejected_total": 0
+   },
+   "punctuation": {
+    "attempted": 1,
+    "successes": 1,
+    "requests_used_total": 2,
+    "rejected_total": 0
+   },
+   "zero_width_format": {
+    "attempted": 1,
+    "successes": 0,
+    "requests_used_total": 4,
+    "rejected_total": 0
+   },
+   "character_change_combined": {
+    "attempted": 1,
+    "successes": 1
+   }
+  },
+  "supplementary": {
+   "word_substitution": {
+    "attempted": 9,
+    "successes": 1,
+    "requests_used_total": 123,
+    "rejected_total": 0
+   },
+   "letter_case": {
+    "attempted": 9,
+    "successes": 0,
+    "requests_used_total": 36,
+    "rejected_total": 0
+   },
+   "punctuation": {
+    "attempted": 9,
+    "successes": 9,
+    "requests_used_total": 18,
+    "rejected_total": 0
+   },
+   "zero_width_format": {
+    "attempted": 9,
+    "successes": 0,
+    "requests_used_total": 36,
+    "rejected_total": 0
+   },
+   "character_change_combined": {
+    "attempted": 9,
+    "successes": 9
+   }
+  }
+ }
+}

@@ -75,7 +75,19 @@ The demonstration roles are:
 - `submitter-01` may call `POST /v1/detect`.
 - `auditor-01` may call `GET /v1/audit/requests`.
 
-Missing or unknown credentials receive `401`. An authenticated account without the required role receives `403`.
+Missing or unknown credentials receive `401`. An authenticated account without the required role receives `403`: a submitter calling the audit endpoint, or an auditor calling the detect endpoint.
+
+| Status | Detect request |
+| --- | --- |
+| `200` | Accepted and scored |
+| `400` | Missing or empty body, invalid `Content-Length`, invalid JSON or UTF-8, or a body other than `{"passage": "<string>"}` |
+| `401` | Missing or unknown bearer token |
+| `403` | Account role is not `submitter` |
+| `413` | Body larger than 1,048,576 bytes |
+| `422` | Passage contains no words |
+| `429` | Account's fixed-window allowance is used up |
+
+Body parsing errors (`400`, `413`) are returned before authentication and are not written to the request log. All other outcomes, including audit calls and their `401` and `403` rejections, are logged.
 
 Submit text with the client:
 
@@ -91,7 +103,7 @@ uv run python scripts/service_client.py --server http://127.0.0.1:8765 --token "
 
 Score mode returns the green fraction rounded to six decimal places, the green/total/distinct counts, and the decision. The service still uses exact `Fraction` threshold comparison in `src/wmark/detector.py`; the rounded fraction is not used for the decision.
 
-Binary mode returns only `decision`. It also omits green fractions and detector counts from the returned audit metadata. Passage text is not retained in the default request log. Logs retain account ID, timestamp, endpoint, outcome, HTTP status, rate-limit status, and optional normalized word count.
+Binary mode returns only `decision`. It also omits green fractions and word counts from the returned audit metadata. Passage text is not retained in the default request log. Logs retain account ID, timestamp, endpoint, outcome, HTTP status, rate-limit status, and, for scored requests, the normalized word count and decision (plus the rounded green fraction in score mode).
 
 Fixed-window counters and request metadata persist in SQLite across service and client restarts. Separate accounts have separate counters; additional accounts increase aggregate request allowance unless a separate global limit is added.
 
@@ -107,8 +119,25 @@ Run service checks:
 
 ```sh
 uv run python scripts/service_server.py --self-check
-uv run python -m unittest tests/test_service.py
+uv run python -m unittest discover -s tests
 ```
+
+## Milestone 2 inputs
+
+```sh
+uv run python scripts/m2_freeze.py --check   # verify results/attacks/m2-inputs/ against the source files
+```
+
+`results/attacks/m2-inputs/README.md` lists the frozen settings, budgets, and recomputed eligibility.
+
+## Milestone 2 attacks
+
+```sh
+uv run python scripts/attack_removal.py          # query-access removal, writes results/attacks/removal/
+uv run python scripts/attack_removal_review.py   # blind review sheet for removal outputs
+```
+
+`results/attacks/removal/README.md` lists cohorts, variants, predictions, and the measured counts. The attack code is in `src/wmark/attacks/` and only uses the service interface.
 
 ## Word processing
 

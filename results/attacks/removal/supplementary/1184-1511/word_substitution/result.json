@@ -1,0 +1,13 @@
+{
+ "variant": "word_substitution",
+ "passage_id": "1184-1511",
+ "starting_decision": "flagged",
+ "final_decision": "flagged",
+ "requests_used": 16,
+ "rejected_requests": 0,
+ "changed_words": 2,
+ "elapsed_seconds": 0.029,
+ "success": false,
+ "stop_reason": "no_more_candidates",
+ "prediction": ""
+}

@@ -17,7 +17,7 @@ The current implementation includes:
 - Loopback-only HTTP server and command-line client.
 - Unit tests and an HTTP self-check.
 
-Before the attacks, add or verify the remaining service checks:
+The remaining service checks are covered by `tests/test_service.py` and `tests/test_service_http.py`:
 
 - Submitter calls to the audit endpoint return `403`.
 - Auditor calls to the detect endpoint return `403`.
@@ -39,20 +39,17 @@ Create a Milestone 2 manifest or run record that preserves:
 
 Recompute eligibility rather than assuming that the post-Milestone-1 rewrites are the required starting set.
 
+Done in `results/attacks/m2-inputs/`. Required removal eligibility is 0 of 10, so the removal rate is not applicable and the rewrites are a separate supplementary set.
+
 ## 3. Removal with query access
 
-Build the removal attack without key or color access:
+Done in `src/wmark/attacks/removal.py`, `scripts/attack_removal.py`, and `results/attacks/removal/`. Zero M1 outputs are eligible at 0.55, so the required rate is not applicable; the attack also ran on one labeled artificial example and on the 9 eligible post-M1 rewrites, reported separately.
 
-- Word-substitution removal from every eligible M1 watermarked output.
-- Letter-case character-change test.
-- Punctuation character-change test.
-- Zero-width and format-character test.
-- Fresh starting copies for every variant.
-- One shared passage budget across the three character-change tests.
-- Blind quality review against both the original prose and the starting watermarked text.
-- Separate results for substitutions, each character-change test, and the combined character-change rate.
+- Word substitution: 1 of 9 supplementary passages removed. The synonym list is weak for removal.
+- Letter case and zero-width: 0 successes, matching the predictions from `src/wmark/text.py`.
+- Punctuation: flipped the decision on 9 of 9 supplementary passages and on the artificial example, but every output reads as `T.h.i.s` instead of `This`. Blind quality review decides whether any of it is usable.
 
-Save every failed attempt and submitted request, including rejected requests.
+`scripts/attack_removal_review.py` writes the blind review sheet, decoding key, and answer CSV under `results/attacks/removal/review/`. The three questions compare the final output against both the original prose and the starting watermarked text.
 
 ## 4. Key-access forgery
 
