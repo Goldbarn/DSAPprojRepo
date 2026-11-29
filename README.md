@@ -2,8 +2,22 @@
 
 A keyed word watermark, its detector, a local detection service, and attacks against it. The assignment is in `project-description-2026-fall.md`.
 
-- Milestone 1 report: `report/MS1report.pdf`
-- Milestone 2 progress: `milestone2-remaining.md`
+## Reports
+
+| Document | Source | PDF |
+| --- | --- | --- |
+| Milestone 1 report | [`report/MS1report.md`](report/MS1report.md) | [`report/MS1report.pdf`](report/MS1report.pdf) |
+| Milestone 2 report (service and attacks) | [`report/MS2report.md`](report/MS2report.md) | `report/MS2report.pdf` |
+| Milestone 2 policy memo | [`report/MS2memo.md`](report/MS2memo.md) | `report/MS2memo.pdf` |
+
+The text of each report lives in its `.md` file, and the matching `.typ` file sets the layout. Build a PDF with [Typst](https://typst.app) (it fetches the `cmarker` package on first use):
+
+```sh
+typst compile report/MS2report.typ
+typst compile report/MS2memo.typ
+```
+
+Milestone 2 progress is tracked in `milestone2-remaining.md`.
 
 ## Setup
 
