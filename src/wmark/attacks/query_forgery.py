@@ -67,15 +67,6 @@ class ForgeryResult:
     attempts: list[QueryAttempt] = field(default_factory=list)
 
 
-COMMON_PROBE_WORDS = (
-    "the", "of", "and", "to", "a", "in", "is", "it", "that", "for", "with",
-    "as", "on", "by", "from", "was", "he", "his", "her", "not", "have", "had",
-    "be", "but", "which", "you", "this", "at", "or", "an", "we", "they", "she",
-    "my", "me", "will", "would", "could", "should", "said", "one", "all", "some",
-    "more", "no", "our", "their", "them", "there", "when", "where", "into", "about",
-)
-
-
 def sha256_text(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
@@ -119,37 +110,31 @@ def submit(query_fn: QueryFn, text: str, phase: str, label: str, attempts: list[
     return response
 
 
-def learn_word(query_fn: QueryFn, word: str, attempts: list[QueryAttempt]) -> int | None:
-    response = submit(query_fn, repeated_word(word), "preparation", f"probe:{word}", attempts)
+def learn_word(query_fn: QueryFn, word: str, attempts: list[QueryAttempt], phase: str = "preparation") -> int | None:
+    response = submit(query_fn, repeated_word(word), phase, f"probe:{word}", attempts)
     if response.http_status != 200 or response.decision is None:
         return None
     return 1 if response.decision == "flagged" else 0
 
 
+def words_of(text: str) -> list[str]:
+    return [normalize(match.group()) for match in iter_word_matches(preprocess(text))]
+
+
 def preparation_words(originals: list[str], synonyms: dict[str, list[str]]) -> list[str]:
+    """Words worth probing: each passage word that has synonyms, followed by those synonyms."""
     words: list[str] = []
-    seen: set[str] = set()
-    for word in COMMON_PROBE_WORDS:
-        if word not in seen:
-            seen.add(word)
-            words.append(word)
-
     for text in originals:
-        for match in iter_word_matches(preprocess(text)):
-            word = normalize(match.group())
-            if word not in seen:
-                seen.add(word)
+        for word in words_of(text):
+            if word in synonyms:
                 words.append(word)
-            for candidate in synonyms.get(word, []):
-                for candidate_match in iter_word_matches(preprocess(candidate)):
-                    candidate_word = normalize(candidate_match.group())
-                    if candidate_word not in seen:
-                        seen.add(candidate_word)
-                        words.append(candidate_word)
-    return words[:100]
+                words.extend(w for candidate in synonyms[word] for w in words_of(candidate))
+    return list(dict.fromkeys(words))
 
 
-def prepare_colors(query_fn: QueryFn, originals: list[str], synonyms: dict[str, list[str]]) -> PreparationResult:
+def prepare_colors(
+    query_fn: QueryFn, originals: list[str], synonyms: dict[str, list[str]], max_requests: int = 100
+) -> PreparationResult:
     start = time.monotonic()
     attempts: list[QueryAttempt] = []
 
@@ -168,7 +153,7 @@ def prepare_colors(query_fn: QueryFn, originals: list[str], synonyms: dict[str, 
 
     learned: dict[str, int] = {}
     for word in preparation_words(originals, synonyms):
-        if len(attempts) >= 100:
+        if len(attempts) >= max_requests:
             break
         color = learn_word(query_fn, word, attempts)
         if color is not None:
@@ -215,102 +200,62 @@ def forge_passage(
     max_requests: int = 100,
     max_seconds: float = 900,
 ) -> ForgeryResult:
+    """Swap red words for synonyms whose words are all green, using learned colors.
+
+    Colors come from `learned_colors`; unknown colors are probed with this passage's budget and added to
+    `learned_colors` for later passages. The text is only submitted to check whether it is flagged yet,
+    so the attack works the same whether or not the service shows the score.
+    """
     attempts: list[QueryAttempt] = []
     start = time.monotonic()
 
+    def can_query() -> bool:
+        return budget_remains(attempts, max_requests, start, max_seconds)
+
+    def color(word: str) -> int | None:
+        if word not in learned_colors and can_query():
+            learned = learn_word(query_fn, word, attempts, "editing")
+            if learned is not None:
+                learned_colors[word] = learned
+        return learned_colors.get(word)
+
     baseline = submit(query_fn, original, "editing", "baseline", attempts)
-    starting_fraction = baseline.green_fraction
-    starting_decision = baseline.decision
     current = original
-    current_fraction = starting_fraction
-    current_decision = starting_decision
-
-    if baseline.http_status >= 400 or baseline.decision is None:
-        return ForgeryResult(
-            passage_id=passage_id,
-            starting_text=original,
-            final_text=current,
-            starting_fraction=starting_fraction,
-            starting_decision=starting_decision,
-            final_fraction=current_fraction,
-            final_decision=current_decision,
-            requests_used=len(attempts),
-            rejected_requests=sum(attempt.http_status >= 400 for attempt in attempts),
-            editing_elapsed_seconds=time.monotonic() - start,
-            changed_words=0,
-            stop_reason="baseline_rejected",
-            attempts=attempts,
-        )
-
-    tried: set[tuple[str, str]] = set()
+    current_fraction = baseline.green_fraction
+    current_decision = baseline.decision
     stop_reason = "no_more_candidates"
 
-    while budget_remains(attempts, max_requests, start, max_seconds):
-        if current_decision == "flagged":
-            stop_reason = "flagged"
-            break
-
-        pre = preprocess(current)
-        matches = list(iter_word_matches(pre))
-        made_progress = False
-
-        for index, match in enumerate(matches):
-            if not budget_remains(attempts, max_requests, start, max_seconds):
+    if baseline.http_status >= 400 or baseline.decision is None:
+        stop_reason = "baseline_rejected"
+    else:
+        index = 0
+        while current_decision != "flagged" and can_query():
+            matches = list(iter_word_matches(preprocess(current)))
+            if index >= len(matches):
                 break
+            match = matches[index]
             word = normalize(match.group())
-            if learned_colors.get(word) == 1:
+            index += 1
+            if word not in synonyms or color(word) != 0:
                 continue
-
-            for candidate in synonyms.get(word, []):
-                if not budget_remains(attempts, max_requests, start, max_seconds):
-                    break
-
-                candidate_words = [normalize(m.group()) for m in iter_word_matches(preprocess(candidate))]
-                if not candidate_words or any(learned_colors.get(candidate_word) != 1 for candidate_word in candidate_words):
+            for candidate in synonyms[word]:
+                if not all(color(w) == 1 for w in words_of(candidate)):
                     continue
-
-                key = (word, candidate)
-                if key in tried:
+                edited = replace_word_at(current, index - 1, match_case(match.group(), candidate))
+                if edited is None or not can_query():
                     continue
-                tried.add(key)
-
-                replacement = match_case(match.group(), candidate)
-                attempt_text = replace_word_at(current, index, replacement)
-                if attempt_text is None:
-                    continue
-
-                response = submit(query_fn, attempt_text, "editing", f"swap:{index}:{word}->{candidate}", attempts)
+                response = submit(query_fn, edited, "editing", f"swap:{index - 1}:{word}->{candidate}", attempts)
                 if response.http_status >= 400 or response.decision is None:
                     continue
-
-                if response.decision == "flagged":
-                    attempts[-1].accepted = True
-                    attempts[-1].reason = "decision_flipped" if current_decision == "unflagged" else "decision_flagged"
-                    current = attempt_text
-                    current_fraction = response.green_fraction
-                    current_decision = response.decision
-                    made_progress = True
-                    break
-
-                if current_fraction is not None and response.green_fraction is not None:
-                    if response.green_fraction > current_fraction:
-                        attempts[-1].accepted = True
-                        attempts[-1].reason = f"fraction {current_fraction:.6f} -> {response.green_fraction:.6f}"
-                        current = attempt_text
-                        current_fraction = response.green_fraction
-                        current_decision = response.decision
-                        made_progress = True
-                        break
-
-            if made_progress:
+                attempts[-1].accepted = True
+                attempts[-1].reason = "learned red -> green swap"
+                current, current_fraction, current_decision = edited, response.green_fraction, response.decision
+                index += len(words_of(candidate)) - 1
                 break
-
-        if not made_progress:
-            break
 
     if current_decision == "flagged":
         stop_reason = "flagged"
-    elif not budget_remains(attempts, max_requests, start, max_seconds):
+    elif stop_reason != "baseline_rejected" and not can_query():
         stop_reason = "time_budget" if time.monotonic() - start >= max_seconds else "request_budget"
 
     rejected = sum(attempt.http_status >= 400 or attempt.decision is None for attempt in attempts)
@@ -318,8 +263,8 @@ def forge_passage(
         passage_id=passage_id,
         starting_text=original,
         final_text=current,
-        starting_fraction=starting_fraction,
-        starting_decision=starting_decision,
+        starting_fraction=baseline.green_fraction,
+        starting_decision=baseline.decision,
         final_fraction=current_fraction,
         final_decision=current_decision,
         requests_used=len(attempts),
