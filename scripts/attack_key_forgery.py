@@ -113,18 +113,6 @@ def main() -> None:
     }
     (OUT / "report.json").write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    (OUT / "README.md").write_text(
-        "# Key-access forgery\n\n"
-        "This run uses the frozen 32-byte key and the existing `wmark.watermark.watermark()` pipeline. "
-        "No detector service requests are needed for key access; all verification is local. "
-        "The request count is therefore 0, and the 100-request budget is not consumed.\n\n"
-        "A candidate is fully successful only if it is flagged and one blinded teammate judges both "
-        "meaning preserved and readable as yes. Until review is complete, these artifacts report "
-        "detector success separately and mark quality success as pending.\n\n"
-        "Run `uv run python scripts/attack_key_forgery_review.py` to create the blind review sheet.\n",
-        encoding="utf-8",
-    )
-
     print(json.dumps(report["summary"], indent=1))
 
 
