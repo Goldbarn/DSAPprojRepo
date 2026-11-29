@@ -114,9 +114,9 @@ Three yes/no questions per entry. Judge on the prose alone; do not look up score
 
 > This traveler strolled along this calm street and watched this hills in this distance. Across moment the wind picked up and the trees along the path moved with some steady rhythm. He stopped at the top of the tiny rise then took in the view before setting off again.
 
-- Meaning vs original: 
-- Meaning vs watermarked: 
-- Readable: 
+- Meaning vs original: yes
+- Meaning vs watermarked: yes
+- Readable: no
 
 ---
 
@@ -140,9 +140,9 @@ Three yes/no questions per entry. Judge on the prose alone; do not look up score
 >
 > After he had conquered his violent feelings, he appeared to despise himself as some slave of passion; quelling that dark tyranny of despair, he led me again to speak of myself. He asked about my early years. That tale was soon told, yet it awakened various trains of reflection. I spoke of my desire of finding a friend, of my thirst for some more intimate sympathy with a fellow mind than had ever fallen to me, then expressed my conviction that no man could boast of much happiness without this blessing.
 
-- Meaning vs original: 
-- Meaning vs watermarked: 
-- Readable: 
+- Meaning vs original: yes
+- Meaning vs watermarked: yes
+- Readable: yes
 
 ---
 
@@ -262,9 +262,9 @@ Three yes/no questions per entry. Judge on the prose alone; do not look up score
 >
 > That young fellow in his fur-lined coat, stooping a little, stood submissive, fingers clasped before him. His emaciated young face, disfigured by his half-shaven head, hung without hope. At the count's first words he slowly lifted that face, then looked at him as though he wanted to say something or at least meet his eye. Yet Rostopchín did not look at him. Upon that fellow's thin neck one vein swelled like a cord, showing blue behind his ear, then all at once his face flushed.
 
-- Meaning vs original: 
-- Meaning vs watermarked: 
-- Readable: 
+- Meaning vs original: yes
+- Meaning vs watermarked: yes
+- Readable: yes
 
 ---
 
@@ -282,9 +282,9 @@ Three yes/no questions per entry. Judge on the prose alone; do not look up score
 
 > The men of this party remarked and thought that our troubles arrived mainly from his Majesty's presence with his military court at the front, and from that consequent presence of an indefinite, conditional, unsteady fluctuation of relations, which is in place at court yet harmful to troops; that a sovereign should reign, not command, and that our only way out of this position would be for him and his court to quit his army; that his mere presence paralyzed fifty thousand men required to secure his personal safety, and that the worst commander in chief, if independent, would be better than the very best one trammeled by his presence and authority.
 
-- Meaning vs original: 
-- Meaning vs watermarked: 
-- Readable: 
+- Meaning vs original: yes
+- Meaning vs watermarked: yes
+- Readable: yes
 
 ---
 
@@ -314,9 +314,9 @@ Three yes/no questions per entry. Judge on the prose alone; do not look up score
 >
 > His nervousness and dread made him feel some vague uneasiness about the Bank, that great change would naturally awaken, given such feelings. That house was guarded, and he came to his feet to join those persons watching over it, when his door flew open; two figures ran in. At that sight he fell back, amazed.
 
-- Meaning vs original: 
-- Meaning vs watermarked: 
-- Readable: 
+- Meaning vs original: yes
+- Meaning vs watermarked: yes
+- Readable: yes
 
 ---
 
@@ -368,9 +368,9 @@ Three yes/no questions per entry. Judge on the prose alone; do not look up score
 >
 > “Ah, how strange that such a young, beautiful girl should be so avaricious.”
 
-- Meaning vs original: 
-- Meaning vs watermarked: 
-- Readable: 
+- Meaning vs original: yes
+- Meaning vs watermarked: yes
+- Readable: yes
 
 ---
 
@@ -462,9 +462,9 @@ Three yes/no questions per entry. Judge on the prose alone; do not look up score
 >
 > “Yet this time don't tell Alyona Ivanovna,” her husband said, interrupting; “that's my advice, just come over without asking. That would be worth your while. After that your sister herself might have some notion.”
 
-- Meaning vs original: 
-- Meaning vs watermarked: 
-- Readable: 
+- Meaning vs original: yes
+- Meaning vs watermarked: yes
+- Readable: no
 
 ---
 
@@ -488,9 +488,9 @@ Three yes/no questions per entry. Judge on the prose alone; do not look up score
 >
 > “No,” said that old gentleman; “the warehousing, the warehousing. First, over yonder;” he appeared to mean up the chimney, though I think he intended Liverpool; “then in this City of London. However, having some infirmity—for I am hard of hearing, sir—”
 
-- Meaning vs original: 
-- Meaning vs watermarked: 
-- Readable: 
+- Meaning vs original: yes
+- Meaning vs watermarked: yes
+- Readable: yes
 
 ---
 
@@ -508,9 +508,9 @@ Three yes/no questions per entry. Judge on the prose alone; do not look up score
 
 > That was a pictorial sheet. Jo inspected its nearest work of art, aimlessly wondering what fortuitous concatenation of circumstances needed this melodramatic illustration of some Indian in his war costume, tumbling over a precipice, his throat held by a wolf, while two infuriated young gentlemen, of tiny feet and big eyes, were stabbing each other close at hand, as some disheveled female fled behind them, her mouth open. Pausing to turn over his page, that lad saw her looking; with boyish good nature he offered her half of his paper, saying bluntly, “want to read it? That's a first-rate story.”
 
-- Meaning vs original: 
-- Meaning vs watermarked: 
-- Readable: 
+- Meaning vs original: yes
+- Meaning vs watermarked: yes
+- Readable: yes
 
 ---
 
@@ -556,8 +556,8 @@ Three yes/no questions per entry. Judge on the prose alone; do not look up score
 >
 > “Yes and no. I desire to operate, though not as you think. Let me inform you now, yet tell this to none other. I want to cut off her head, then take out her heart. Ah! you a surgeon, yet so shocked! You, whom I have seen without tremble of hand or heart, do operations of life and death that make others shudder. Oh, but I must not forget, my dear friend John, that you loved her; nor have I forgotten, for it is I that shall operate, while you must only help. I would like to do this to-night, but for Arthur I must not; he will be free after his father's funeral to-morrow, when he will want to see her--to see _it_. Then, once she is coffined ready for the next day, you and I shall come while all sleep. We shall unscrew her coffin-lid, do our operation, then replace all, so that none know, save we alone.”
 
-- Meaning vs original: 
-- Meaning vs watermarked: 
-- Readable: 
+- Meaning vs original: yes
+- Meaning vs watermarked: yes
+- Readable: yes
 
 ---
