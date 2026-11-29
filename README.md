@@ -135,9 +135,13 @@ uv run python scripts/m2_freeze.py --check   # verify results/attacks/m2-inputs/
 ```sh
 uv run python scripts/attack_removal.py          # query-access removal, writes results/attacks/removal/
 uv run python scripts/attack_removal_review.py   # blind review sheet for removal outputs
+uv run python scripts/attack_key_forgery.py      # key-access forgery, writes results/attacks/key-forgery/
+uv run python scripts/attack_key_forgery_review.py # blind review sheet for keyed candidates
 ```
 
-`results/attacks/removal/README.md` lists cohorts, variants, predictions, and the measured counts. The attack code is in `src/wmark/attacks/` and only uses the service interface.
+`results/attacks/removal/README.md` lists removal cohorts, variants, predictions, and measured counts.
+
+Key-access forgery uses the frozen key, threshold `0.55`, target `0.56`, and the existing synonym pipeline. It runs the 10 eligible M1 evaluation originals and identifies the five preselected passages separately. It uses 0 detector service requests because key access can verify candidates locally. The result remains detector-success-only until blind human review marks both meaning preservation and readability as yes.
 
 ## Word processing
 

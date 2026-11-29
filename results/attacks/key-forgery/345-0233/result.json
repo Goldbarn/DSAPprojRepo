@@ -1,0 +1,94 @@
+{
+ "passage_id": "345-0233",
+ "source_id": "345",
+ "selected_for_query_forgery": true,
+ "eligible": true,
+ "false_positive": false,
+ "starting_score": {
+  "green": 93,
+  "total": 187,
+  "distinct": 103,
+  "green_fraction": 0.497326,
+  "flagged": false
+ },
+ "final_score": {
+  "green": 103,
+  "total": 183,
+  "distinct": 104,
+  "green_fraction": 0.562842,
+  "flagged": true
+ },
+ "reached_target": true,
+ "stop_reason": "target_reached",
+ "substitution_count": 12,
+ "substitutions": [
+  {
+   "position": 23,
+   "old": "but",
+   "new": "yet"
+  },
+  {
+   "position": 33,
+   "old": "but",
+   "new": "yet"
+  },
+  {
+   "position": 47,
+   "old": "take",
+   "new": "grab"
+  },
+  {
+   "position": 82,
+   "old": "but",
+   "new": "yet"
+  },
+  {
+   "position": 97,
+   "old": "have not",
+   "new": "haven't"
+  },
+  {
+   "position": 102,
+   "old": "it is",
+   "new": "this is"
+  },
+  {
+   "position": 111,
+   "old": "only",
+   "new": "just"
+  },
+  {
+   "position": 121,
+   "old": "but",
+   "new": "yet"
+  },
+  {
+   "position": 127,
+   "old": "he will",
+   "new": "he'll"
+  },
+  {
+   "position": 138,
+   "old": "he will",
+   "new": "he'll"
+  },
+  {
+   "position": 149,
+   "old": "she is",
+   "new": "she's"
+  },
+  {
+   "position": 183,
+   "old": "know",
+   "new": "understand"
+  }
+ ],
+ "changed_words": 16,
+ "editing_elapsed_seconds": 0.037,
+ "requests_used": 0,
+ "rejected_requests": 0,
+ "detector_success": true,
+ "quality_success": "pending",
+ "overall_success": "pending",
+ "success_reason": "detector_flagged_quality_review_pending"
+}
