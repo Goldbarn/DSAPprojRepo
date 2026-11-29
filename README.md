@@ -122,6 +122,14 @@ uv run python scripts/service_server.py --self-check
 uv run python -m unittest discover -s tests
 ```
 
+## Milestone 2 inputs
+
+```sh
+uv run python scripts/m2_freeze.py --check   # verify results/attacks/m2-inputs/ against the source files
+```
+
+`results/attacks/m2-inputs/README.md` lists the frozen settings, budgets, and recomputed eligibility.
+
 ## Word processing
 
 Implemented in `src/wmark/text.py` and used for both watermarking and detection.

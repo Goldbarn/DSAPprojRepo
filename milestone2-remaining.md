@@ -39,6 +39,8 @@ Create a Milestone 2 manifest or run record that preserves:
 
 Recompute eligibility rather than assuming that the post-Milestone-1 rewrites are the required starting set.
 
+Done in `results/attacks/m2-inputs/`. Required removal eligibility is 0 of 10, so the removal rate is not applicable and the rewrites are a separate supplementary set.
+
 ## 3. Removal with query access
 
 Build the removal attack without key or color access:
