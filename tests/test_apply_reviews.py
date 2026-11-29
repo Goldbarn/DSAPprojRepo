@@ -1,5 +1,6 @@
 """Tests for reading blind review answers from a review sheet."""
 
+import re
 import sys
 import tempfile
 import unittest
@@ -50,6 +51,16 @@ class ParseSheetTests(unittest.TestCase):
     def test_blank_answer_is_rejected(self) -> None:
         with self.assertRaises(SystemExit):
             self.parse("")
+
+    def test_unfilled_sheet_is_skipped_but_half_filled_is_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "review_sheet.md"
+            unfilled = re.sub(r"^(- (?:Meaning preserved|Readable):).*$", r"\1", SHEET.format(second=""), flags=re.M)
+            path.write_text(unfilled, encoding="utf-8")
+            self.assertEqual(parse_sheet(path, FIELDS), {})
+            path.write_text(SHEET.format(second="").replace("Meaning preserved: Yes", "Meaning preserved:"), encoding="utf-8")
+            with self.assertRaises(SystemExit):
+                parse_sheet(path, FIELDS)
 
     def test_non_yes_no_answer_is_rejected(self) -> None:
         with self.assertRaises(SystemExit):

@@ -6,16 +6,8 @@
  "requests_used": 2,
  "rejected_requests": 0,
  "changed_words": 521,
- "elapsed_seconds": 0.014,
+ "elapsed_seconds": 0.01,
  "success": true,
  "stop_reason": "unflagged",
- "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect",
- "review": {
-  "reviewer": "Will Nahra",
-  "meaning_vs_original": true,
-  "meaning_vs_watermarked": true,
-  "readable": false
- },
- "quality_success": false,
- "overall_success": false
+ "prediction": "mixed: punctuation inside words splits one token into two under the letter-run tokenizer; surrounding punctuation has no effect"
 }

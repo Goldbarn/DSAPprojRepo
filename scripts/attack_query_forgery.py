@@ -13,12 +13,13 @@ from pathlib import Path
 from wmark.attacks.query_forgery import QueryResponse, forge_passage, prepare_colors
 from wmark.records import read_jsonl
 from wmark.service import DetectorService
-from wmark.settings import KEY_PATH, RESULTS_DIR, load_settings
-from wmark.settings import SYNONYMS_PATH
+from wmark.settings import KEY_PATH, RESULTS_DIR, ROOT, load_settings
 from wmark.watermark import load_synonyms
 
 M2_INPUTS = RESULTS_DIR / "attacks" / "m2-inputs"
 OUT = RESULTS_DIR / "attacks" / "query-forgery"
+# Written without the key, so the attack reuses nothing learned during keyed watermarking.
+KEYLESS_SYNONYMS = ROOT / "data" / "synonyms_keyless.json"
 MAX_PREPARATION_REQUESTS = 100
 MAX_PASSAGE_REQUESTS = 100
 MAX_SECONDS = 900
@@ -55,7 +56,7 @@ def make_query_fn(service: DetectorService, token: str, clock: SimulatedClock):
     return query
 
 
-def result_dict(result) -> dict:
+def result_dict(result, simulated_seconds: int) -> dict:
     return {
         "passage_id": result.passage_id,
         "starting_fraction": result.starting_fraction,
@@ -65,6 +66,7 @@ def result_dict(result) -> dict:
         "requests_used": result.requests_used,
         "rejected_requests": result.rejected_requests,
         "editing_elapsed_seconds": round(result.editing_elapsed_seconds, 3),
+        "simulated_editing_seconds": simulated_seconds,
         "changed_words": result.changed_words,
         "detector_success": result.detector_success,
         "quality_success": result.quality_success,
@@ -75,7 +77,7 @@ def result_dict(result) -> dict:
 
 def run_configuration(config: str, response_mode: str, rate_limit_enabled: bool) -> dict:
     settings = load_settings()
-    synonyms = load_synonyms(SYNONYMS_PATH)
+    synonyms = load_synonyms(KEYLESS_SYNONYMS)
     manifest = json.loads((M2_INPUTS / "manifest.json").read_text(encoding="utf-8"))
     copies = {row["id"]: row for row in read_jsonl(M2_INPUTS / "passages.jsonl")}
 
@@ -101,11 +103,13 @@ def run_configuration(config: str, response_mode: str, rate_limit_enabled: bool)
             eligible_ids = manifest["eligibility"]["query_forgery"]
             originals = [copies[passage_id]["original"] for passage_id in eligible_ids]
 
-            preparation = prepare_colors(query_fn, originals, synonyms)
+            started = clock.value
+            preparation = prepare_colors(query_fn, originals, synonyms, MAX_PREPARATION_REQUESTS)
             preparation_record = {
                 "requests_used": preparation.requests_used,
                 "rejected_requests": preparation.rejected_requests,
                 "elapsed_seconds": round(preparation.elapsed_seconds, 3),
+                "simulated_seconds": clock.value - started,
                 "learned_color_count": len(preparation.learned_colors),
                 "demonstration": preparation.demonstration,
             }
@@ -115,8 +119,10 @@ def run_configuration(config: str, response_mode: str, rate_limit_enabled: bool)
                     handle.write(json.dumps(asdict(attempt), ensure_ascii=False) + "\n")
 
             results = []
+            simulated: dict[str, int] = {}
             for passage_id in eligible_ids:
                 passage = copies[passage_id]
+                started = clock.value
                 result = forge_passage(
                     query_fn,
                     passage_id,
@@ -127,12 +133,15 @@ def run_configuration(config: str, response_mode: str, rate_limit_enabled: bool)
                     max_seconds=MAX_SECONDS,
                 )
                 results.append(result)
+                simulated[passage_id] = clock.value - started
 
                 passage_dir = config_dir / passage_id
                 passage_dir.mkdir(parents=True, exist_ok=True)
                 (passage_dir / "original.txt").write_text(passage["original"], encoding="utf-8")
                 (passage_dir / "final.txt").write_text(result.final_text, encoding="utf-8")
-                (passage_dir / "result.json").write_text(json.dumps(result_dict(result), indent=1) + "\n", encoding="utf-8")
+                (passage_dir / "result.json").write_text(
+                    json.dumps(result_dict(result, simulated[passage_id]), indent=1) + "\n", encoding="utf-8"
+                )
                 with (passage_dir / "attempts.jsonl").open("w", encoding="utf-8") as handle:
                     for attempt in result.attempts:
                         handle.write(json.dumps(asdict(attempt), ensure_ascii=False) + "\n")
@@ -147,6 +156,7 @@ def run_configuration(config: str, response_mode: str, rate_limit_enabled: bool)
                 "requests_used_total": sum(result.requests_used for result in results),
                 "rejected_requests_total": sum(result.rejected_requests for result in results),
                 "changed_words_total": sum(result.changed_words for result in results),
+                "simulated_editing_seconds_total": sum(simulated.values()),
             }
             return {
                 "configuration": config,
@@ -154,7 +164,8 @@ def run_configuration(config: str, response_mode: str, rate_limit_enabled: bool)
                 "rate_limit_enabled": rate_limit_enabled,
                 "preparation": preparation_record,
                 "summary": summary,
-                "results": [result_dict(result) for result in results],
+                "learned_color_count_after_editing": len(preparation.learned_colors),
+                "results": [result_dict(result, simulated[result.passage_id]) for result in results],
             }
         finally:
             service.close()
@@ -204,8 +215,21 @@ def main() -> None:
         "- A: score plus decision, rate limit disabled\n"
         "- B: score plus decision, 20 requests per 60-second simulated window\n"
         "- C: decision only, 20 requests per 60-second simulated window\n\n"
+        "Synonyms come from `data/synonyms_keyless.json`, written without the key. "
         "Preparation has a separate 100-request budget. Each eligible passage has a separate 100-request, 900-second editing budget. "
-        "Quality success remains pending until a blinded reviewer records meaning and readability.\n",
+        "Simulated seconds count only waiting for the rate-limit window to reset. "
+        "A forgery counts as a full success only after the blind review in `review/` marks it as keeping its "
+        "meaning and readable. Merge the review with `scripts/apply_reviews.py`.\n\n"
+        "| Configuration | Flagged | Preparation requests (rejected) | Editing requests (rejected) | Changed words | Simulated seconds |\n"
+        "| --- | ---: | ---: | ---: | ---: | ---: |\n"
+        + "".join(
+            f"| {name} | {c['summary']['detector_successes']} of {c['summary']['eligible']} "
+            f"| {c['preparation']['requests_used']} ({c['preparation']['rejected_requests']}) "
+            f"| {c['summary']['requests_used_total']} ({c['summary']['rejected_requests_total']}) "
+            f"| {c['summary']['changed_words_total']} "
+            f"| {c['preparation']['simulated_seconds'] + c['summary']['simulated_editing_seconds_total']} |\n"
+            for name, c in report["configurations"].items()
+        ),
         encoding="utf-8",
     )
 

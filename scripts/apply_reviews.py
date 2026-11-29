@@ -3,7 +3,7 @@
 Reads the answers typed into each `review/review_sheet.md`, writes them to `review_answers.csv`,
 decodes the labels with `key.json`, and merges quality and overall success into every
 `result.json` and `report.json`. Rerun it after rerunning an attack driver, since the drivers
-reset quality fields to pending.
+reset quality fields to pending. A sheet with no answers yet is skipped.
 """
 
 import argparse
@@ -24,14 +24,20 @@ FIELDS = {
 
 def parse_sheet(path: Path, fields: tuple[str, ...]) -> dict[str, dict[str, bool]]:
     answers: dict[str, dict[str, bool]] = {}
+    blank = 0
     for block in re.split(r"^## ", path.read_text(encoding="utf-8"), flags=re.MULTILINE)[1:]:
         label = re.match(r"\d+ of \d+ \((\w+)\)", block)
         if not label:
             continue
         values = re.findall(r"^- (?:Meaning[^:]*|Readable):[ \t]*(\S*)", block, flags=re.MULTILINE)
+        if not any(values):
+            blank += 1
+            continue
         if len(values) != len(fields) or any(v.lower() not in ("yes", "no") for v in values):
             raise SystemExit(f"{path}: {label.group(1)} has missing or non yes/no answers: {values}")
         answers[label.group(1)] = {f: v.lower() == "yes" for f, v in zip(fields, values)}
+    if answers and blank:
+        raise SystemExit(f"{path}: {blank} entries are still blank")
     return answers
 
 
@@ -149,6 +155,9 @@ def main() -> None:
     for attack, fields in FIELDS.items():
         review = ATTACKS / attack / "review"
         answers = parse_sheet(review / "review_sheet.md", fields)
+        if not answers:
+            print(f"{attack}: review sheet not filled in yet, skipped")
+            continue
         key = json.loads((review / "key.json").read_text(encoding="utf-8"))
         if set(answers) != set(key):
             raise SystemExit(f"{attack}: sheet labels do not match key.json")

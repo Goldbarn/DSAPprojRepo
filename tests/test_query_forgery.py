@@ -46,6 +46,21 @@ class QueryForgeryTests(unittest.TestCase):
         self.assertTrue(result.detector_success)
         self.assertIn("good", result.final_text.lower())
 
+    def test_binary_edit_probes_unknown_colors_without_scores(self) -> None:
+        greens = {"good", "is"}
+
+        def query(text: str) -> QueryResponse:
+            words = text.lower().replace(".", "").split()
+            if len(words) == 1000:
+                return QueryResponse(200, "flagged" if words[0] in greens else "unflagged", None, "disabled")
+            return QueryResponse(200, "flagged" if "good" in words else "unflagged", None, "disabled")
+
+        learned: dict[str, int] = {}
+        result = forge_passage(query, "test-4", "This is the old story.", learned, {"old": ["bad", "good"]})
+        self.assertTrue(result.detector_success)
+        self.assertIn("good", result.final_text.lower())
+        self.assertEqual(learned, {"old": 0, "bad": 0, "good": 1})
+
     def test_result_remains_pending_for_quality_review(self) -> None:
         def query(text: str) -> QueryResponse:
             return QueryResponse(200, "unflagged", 0.4, "disabled")

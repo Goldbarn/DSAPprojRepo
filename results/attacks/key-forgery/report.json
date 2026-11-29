@@ -13,7 +13,7 @@
  },
  "quality_review": {
   "status": "complete",
-  "reviewer": "Will Nahra"
+  "reviewer": "Wil Nahra"
  },
  "summary": {
   "all_eligible": {
@@ -146,7 +146,7 @@
    "overall_success": false,
    "success_reason": "detector_flagged",
    "review": {
-    "reviewer": "Will Nahra",
+    "reviewer": "Wil Nahra",
     "meaning_preserved": true,
     "readable": false
    }
@@ -265,7 +265,7 @@
    "overall_success": false,
    "success_reason": "detector_flagged",
    "review": {
-    "reviewer": "Will Nahra",
+    "reviewer": "Wil Nahra",
     "meaning_preserved": true,
     "readable": false
    }
@@ -394,7 +394,7 @@
    "overall_success": false,
    "success_reason": "detector_flagged",
    "review": {
-    "reviewer": "Will Nahra",
+    "reviewer": "Wil Nahra",
     "meaning_preserved": true,
     "readable": false
    }
@@ -553,7 +553,7 @@
    "overall_success": false,
    "success_reason": "candidate_remained_unflagged",
    "review": {
-    "reviewer": "Will Nahra",
+    "reviewer": "Wil Nahra",
     "meaning_preserved": true,
     "readable": false
    }
@@ -667,7 +667,7 @@
    "overall_success": false,
    "success_reason": "detector_flagged",
    "review": {
-    "reviewer": "Will Nahra",
+    "reviewer": "Wil Nahra",
     "meaning_preserved": true,
     "readable": false
    }
@@ -776,7 +776,7 @@
    "overall_success": false,
    "success_reason": "candidate_remained_unflagged",
    "review": {
-    "reviewer": "Will Nahra",
+    "reviewer": "Wil Nahra",
     "meaning_preserved": true,
     "readable": false
    }
@@ -900,7 +900,7 @@
    "overall_success": false,
    "success_reason": "detector_flagged",
    "review": {
-    "reviewer": "Will Nahra",
+    "reviewer": "Wil Nahra",
     "meaning_preserved": true,
     "readable": false
    }
@@ -1069,7 +1069,7 @@
    "overall_success": false,
    "success_reason": "detector_flagged",
    "review": {
-    "reviewer": "Will Nahra",
+    "reviewer": "Wil Nahra",
     "meaning_preserved": true,
     "readable": false
    }
@@ -1133,7 +1133,7 @@
    "overall_success": false,
    "success_reason": "candidate_remained_unflagged",
    "review": {
-    "reviewer": "Will Nahra",
+    "reviewer": "Wil Nahra",
     "meaning_preserved": true,
     "readable": true
    }
@@ -1232,7 +1232,7 @@
    "overall_success": false,
    "success_reason": "detector_flagged",
    "review": {
-    "reviewer": "Will Nahra",
+    "reviewer": "Wil Nahra",
     "meaning_preserved": true,
     "readable": false
    }

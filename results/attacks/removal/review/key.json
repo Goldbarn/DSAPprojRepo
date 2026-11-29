@@ -1,77 +1,102 @@
 {
  "RM01": {
-  "cohort": "artificial",
-  "passage_id": "artificial-example-0",
+  "cohort": "supplementary",
+  "passage_id": "1184-1511",
   "variant": "punctuation"
  },
  "RM02": {
   "cohort": "supplementary",
-  "passage_id": "1400-0614",
+  "passage_id": "2600-1571",
   "variant": "punctuation"
  },
  "RM03": {
   "cohort": "supplementary",
-  "passage_id": "345-0233",
-  "variant": "word_substitution"
- },
- "RM04": {
-  "cohort": "supplementary",
-  "passage_id": "2600-2189",
-  "variant": "punctuation"
- },
- "RM05": {
-  "cohort": "supplementary",
   "passage_id": "2554-0062",
   "variant": "punctuation"
  },
+ "RM04": {
+  "cohort": "artificial",
+  "passage_id": "artificial-example-0",
+  "variant": "word_substitution"
+ },
+ "RM05": {
+  "cohort": "supplementary",
+  "passage_id": "84-0017",
+  "variant": "word_substitution"
+ },
  "RM06": {
   "cohort": "supplementary",
-  "passage_id": "514-0605",
+  "passage_id": "2600-2189",
   "variant": "punctuation"
  },
  "RM07": {
   "cohort": "supplementary",
-  "passage_id": "S05-0533",
+  "passage_id": "84-0017",
   "variant": "punctuation"
  },
  "RM08": {
   "cohort": "supplementary",
-  "passage_id": "1184-1511",
-  "variant": "word_substitution"
+  "passage_id": "1400-0614",
+  "variant": "punctuation"
  },
  "RM09": {
-  "cohort": "supplementary",
-  "passage_id": "1400-0614",
-  "variant": "word_substitution"
- },
- "RM10": {
-  "cohort": "supplementary",
-  "passage_id": "1184-1511",
-  "variant": "punctuation"
- },
- "RM11": {
-  "cohort": "supplementary",
-  "passage_id": "84-0017",
-  "variant": "word_substitution"
- },
- "RM12": {
-  "cohort": "supplementary",
-  "passage_id": "84-0017",
-  "variant": "punctuation"
- },
- "RM13": {
   "cohort": "supplementary",
   "passage_id": "2600-2189",
   "variant": "word_substitution"
  },
- "RM14": {
+ "RM10": {
+  "cohort": "supplementary",
+  "passage_id": "2600-1571",
+  "variant": "word_substitution"
+ },
+ "RM11": {
+  "cohort": "supplementary",
+  "passage_id": "S05-0533",
+  "variant": "word_substitution"
+ },
+ "RM12": {
   "cohort": "supplementary",
   "passage_id": "345-0233",
   "variant": "punctuation"
  },
- "RM15": {
+ "RM13": {
   "cohort": "supplementary",
-  "passage_id": "2600-1571",
+  "passage_id": "1184-1511",
+  "variant": "word_substitution"
+ },
+ "RM14": {
+  "cohort": "supplementary",
+  "passage_id": "S05-0533",
   "variant": "punctuation"
+ },
+ "RM15": {
+  "cohort": "artificial",
+  "passage_id": "artificial-example-0",
+  "variant": "punctuation"
+ },
+ "RM16": {
+  "cohort": "supplementary",
+  "passage_id": "2554-0062",
+  "variant": "word_substitution"
+ },
+ "RM17": {
+  "cohort": "supplementary",
+  "passage_id": "1400-0614",
+  "variant": "word_substitution"
+ },
+ "RM18": {
+  "cohort": "supplementary",
+  "passage_id": "514-0605",
+  "variant": "word_substitution"
+ },
+ "RM19": {
+  "cohort": "supplementary",
+  "passage_id": "514-0605",
+  "variant": "punctuation"
+ },
+ "RM20": {
+  "cohort": "supplementary",
+  "passage_id": "345-0233",
+  "variant": "word_substitution"
  }
 }

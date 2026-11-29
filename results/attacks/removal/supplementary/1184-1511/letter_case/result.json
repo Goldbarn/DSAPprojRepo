@@ -6,11 +6,8 @@
  "requests_used": 4,
  "rejected_requests": 0,
  "changed_words": 0,
- "elapsed_seconds": 0.006,
+ "elapsed_seconds": 0.004,
  "success": false,
  "stop_reason": "no_effect",
- "prediction": "no effect: detector casefolds every word",
- "quality_success": null,
- "overall_success": false,
- "review": "not reviewed: the attack kept no change"
+ "prediction": "no effect: detector casefolds every word"
 }

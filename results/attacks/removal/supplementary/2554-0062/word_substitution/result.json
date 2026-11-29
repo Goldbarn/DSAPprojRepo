@@ -2,15 +2,12 @@
  "variant": "word_substitution",
  "passage_id": "2554-0062",
  "starting_decision": "flagged",
- "final_decision": "flagged",
- "requests_used": 9,
+ "final_decision": "unflagged",
+ "requests_used": 11,
  "rejected_requests": 0,
- "changed_words": 0,
- "elapsed_seconds": 0.015,
- "success": false,
- "stop_reason": "no_more_candidates",
- "prediction": "",
- "quality_success": null,
- "overall_success": false,
- "review": "not reviewed: the attack kept no change"
+ "changed_words": 6,
+ "elapsed_seconds": 0.018,
+ "success": true,
+ "stop_reason": "unflagged",
+ "prediction": ""
 }

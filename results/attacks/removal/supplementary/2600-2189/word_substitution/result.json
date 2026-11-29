@@ -2,20 +2,12 @@
  "variant": "word_substitution",
  "passage_id": "2600-2189",
  "starting_decision": "flagged",
- "final_decision": "flagged",
- "requests_used": 14,
+ "final_decision": "unflagged",
+ "requests_used": 8,
  "rejected_requests": 0,
- "changed_words": 1,
- "elapsed_seconds": 0.029,
- "success": false,
- "stop_reason": "no_more_candidates",
- "prediction": "",
- "review": {
-  "reviewer": "Will Nahra",
-  "meaning_vs_original": true,
-  "meaning_vs_watermarked": true,
-  "readable": true
- },
- "quality_success": true,
- "overall_success": false
+ "changed_words": 3,
+ "elapsed_seconds": 0.018,
+ "success": true,
+ "stop_reason": "unflagged",
+ "prediction": ""
 }

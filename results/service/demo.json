@@ -1,0 +1,326 @@
+{
+ "run_at": "2026-11-29T19:58:40+00:00",
+ "response_mode": "binary",
+ "rate_limit": {
+  "allowance": 20,
+  "window_seconds": 60
+ },
+ "steps": [
+  {
+   "step": "unknown token calls detect",
+   "expected_status": 401,
+   "status": 401,
+   "response": {
+    "error": "invalid credential"
+   }
+  },
+  {
+   "step": "auditor calls detect",
+   "expected_status": 403,
+   "status": 403,
+   "response": {
+    "error": "submitter role required"
+   }
+  },
+  {
+   "step": "submitter calls audit",
+   "expected_status": 403,
+   "status": 403,
+   "response": {
+    "error": "auditor role required"
+   }
+  },
+  {
+   "step": "submitter detect request 1 of 20",
+   "expected_status": 200,
+   "status": 200,
+   "response": {
+    "decision": "unflagged"
+   }
+  },
+  {
+   "step": "submitter detect request 20 of 20",
+   "expected_status": 200,
+   "status": 200,
+   "response": {
+    "decision": "unflagged"
+   }
+  },
+  {
+   "step": "submitter detect request 21",
+   "expected_status": 429,
+   "status": 429,
+   "response": {
+    "error": "rate limit exceeded"
+   }
+  },
+  {
+   "step": "submitter detect after service restart",
+   "expected_status": 429,
+   "status": 429,
+   "response": {
+    "error": "rate limit exceeded"
+   }
+  },
+  {
+   "step": "auditor reads the request log",
+   "expected_status": 200,
+   "status": 200,
+   "response": {
+    "rows": 25
+   }
+  }
+ ],
+ "request_log": [
+  {
+   "request_id": 25,
+   "account_id": "submitter-01",
+   "timestamp": "2026-11-29T19:58:39+00:00",
+   "endpoint": "/v1/detect",
+   "outcome": "rejected_rate_limit",
+   "http_status": 429,
+   "rate_limit_status": "rejected",
+   "decision": null
+  },
+  {
+   "request_id": 24,
+   "account_id": "submitter-01",
+   "timestamp": "2026-11-29T19:58:39+00:00",
+   "endpoint": "/v1/detect",
+   "outcome": "rejected_rate_limit",
+   "http_status": 429,
+   "rate_limit_status": "rejected",
+   "decision": null
+  },
+  {
+   "request_id": 23,
+   "account_id": "submitter-01",
+   "timestamp": "2026-11-29T19:58:39+00:00",
+   "endpoint": "/v1/detect",
+   "outcome": "allowed",
+   "http_status": 200,
+   "rate_limit_status": "allowed",
+   "decision": "unflagged"
+  },
+  {
+   "request_id": 22,
+   "account_id": "submitter-01",
+   "timestamp": "2026-11-29T19:58:39+00:00",
+   "endpoint": "/v1/detect",
+   "outcome": "allowed",
+   "http_status": 200,
+   "rate_limit_status": "allowed",
+   "decision": "unflagged"
+  },
+  {
+   "request_id": 21,
+   "account_id": "submitter-01",
+   "timestamp": "2026-11-29T19:58:39+00:00",
+   "endpoint": "/v1/detect",
+   "outcome": "allowed",
+   "http_status": 200,
+   "rate_limit_status": "allowed",
+   "decision": "unflagged"
+  },
+  {
+   "request_id": 20,
+   "account_id": "submitter-01",
+   "timestamp": "2026-11-29T19:58:39+00:00",
+   "endpoint": "/v1/detect",
+   "outcome": "allowed",
+   "http_status": 200,
+   "rate_limit_status": "allowed",
+   "decision": "unflagged"
+  },
+  {
+   "request_id": 19,
+   "account_id": "submitter-01",
+   "timestamp": "2026-11-29T19:58:39+00:00",
+   "endpoint": "/v1/detect",
+   "outcome": "allowed",
+   "http_status": 200,
+   "rate_limit_status": "allowed",
+   "decision": "unflagged"
+  },
+  {
+   "request_id": 18,
+   "account_id": "submitter-01",
+   "timestamp": "2026-11-29T19:58:39+00:00",
+   "endpoint": "/v1/detect",
+   "outcome": "allowed",
+   "http_status": 200,
+   "rate_limit_status": "allowed",
+   "decision": "unflagged"
+  },
+  {
+   "request_id": 17,
+   "account_id": "submitter-01",
+   "timestamp": "2026-11-29T19:58:39+00:00",
+   "endpoint": "/v1/detect",
+   "outcome": "allowed",
+   "http_status": 200,
+   "rate_limit_status": "allowed",
+   "decision": "unflagged"
+  },
+  {
+   "request_id": 16,
+   "account_id": "submitter-01",
+   "timestamp": "2026-11-29T19:58:39+00:00",
+   "endpoint": "/v1/detect",
+   "outcome": "allowed",
+   "http_status": 200,
+   "rate_limit_status": "allowed",
+   "decision": "unflagged"
+  },
+  {
+   "request_id": 15,
+   "account_id": "submitter-01",
+   "timestamp": "2026-11-29T19:58:39+00:00",
+   "endpoint": "/v1/detect",
+   "outcome": "allowed",
+   "http_status": 200,
+   "rate_limit_status": "allowed",
+   "decision": "unflagged"
+  },
+  {
+   "request_id": 14,
+   "account_id": "submitter-01",
+   "timestamp": "2026-11-29T19:58:39+00:00",
+   "endpoint": "/v1/detect",
+   "outcome": "allowed",
+   "http_status": 200,
+   "rate_limit_status": "allowed",
+   "decision": "unflagged"
+  },
+  {
+   "request_id": 13,
+   "account_id": "submitter-01",
+   "timestamp": "2026-11-29T19:58:39+00:00",
+   "endpoint": "/v1/detect",
+   "outcome": "allowed",
+   "http_status": 200,
+   "rate_limit_status": "allowed",
+   "decision": "unflagged"
+  },
+  {
+   "request_id": 12,
+   "account_id": "submitter-01",
+   "timestamp": "2026-11-29T19:58:39+00:00",
+   "endpoint": "/v1/detect",
+   "outcome": "allowed",
+   "http_status": 200,
+   "rate_limit_status": "allowed",
+   "decision": "unflagged"
+  },
+  {
+   "request_id": 11,
+   "account_id": "submitter-01",
+   "timestamp": "2026-11-29T19:58:39+00:00",
+   "endpoint": "/v1/detect",
+   "outcome": "allowed",
+   "http_status": 200,
+   "rate_limit_status": "allowed",
+   "decision": "unflagged"
+  },
+  {
+   "request_id": 10,
+   "account_id": "submitter-01",
+   "timestamp": "2026-11-29T19:58:39+00:00",
+   "endpoint": "/v1/detect",
+   "outcome": "allowed",
+   "http_status": 200,
+   "rate_limit_status": "allowed",
+   "decision": "unflagged"
+  },
+  {
+   "request_id": 9,
+   "account_id": "submitter-01",
+   "timestamp": "2026-11-29T19:58:39+00:00",
+   "endpoint": "/v1/detect",
+   "outcome": "allowed",
+   "http_status": 200,
+   "rate_limit_status": "allowed",
+   "decision": "unflagged"
+  },
+  {
+   "request_id": 8,
+   "account_id": "submitter-01",
+   "timestamp": "2026-11-29T19:58:39+00:00",
+   "endpoint": "/v1/detect",
+   "outcome": "allowed",
+   "http_status": 200,
+   "rate_limit_status": "allowed",
+   "decision": "unflagged"
+  },
+  {
+   "request_id": 7,
+   "account_id": "submitter-01",
+   "timestamp": "2026-11-29T19:58:39+00:00",
+   "endpoint": "/v1/detect",
+   "outcome": "allowed",
+   "http_status": 200,
+   "rate_limit_status": "allowed",
+   "decision": "unflagged"
+  },
+  {
+   "request_id": 6,
+   "account_id": "submitter-01",
+   "timestamp": "2026-11-29T19:58:39+00:00",
+   "endpoint": "/v1/detect",
+   "outcome": "allowed",
+   "http_status": 200,
+   "rate_limit_status": "allowed",
+   "decision": "unflagged"
+  },
+  {
+   "request_id": 5,
+   "account_id": "submitter-01",
+   "timestamp": "2026-11-29T19:58:39+00:00",
+   "endpoint": "/v1/detect",
+   "outcome": "allowed",
+   "http_status": 200,
+   "rate_limit_status": "allowed",
+   "decision": "unflagged"
+  },
+  {
+   "request_id": 4,
+   "account_id": "submitter-01",
+   "timestamp": "2026-11-29T19:58:39+00:00",
+   "endpoint": "/v1/detect",
+   "outcome": "allowed",
+   "http_status": 200,
+   "rate_limit_status": "allowed",
+   "decision": "unflagged"
+  },
+  {
+   "request_id": 3,
+   "account_id": "submitter-01",
+   "timestamp": "2026-11-29T19:58:39+00:00",
+   "endpoint": "/v1/audit/requests",
+   "outcome": "rejected_authorization",
+   "http_status": 403,
+   "rate_limit_status": "not_applicable",
+   "decision": null
+  },
+  {
+   "request_id": 2,
+   "account_id": "auditor-01",
+   "timestamp": "2026-11-29T19:58:39+00:00",
+   "endpoint": "/v1/detect",
+   "outcome": "rejected_authorization",
+   "http_status": 403,
+   "rate_limit_status": "disabled",
+   "decision": null
+  },
+  {
+   "request_id": 1,
+   "account_id": "anonymous",
+   "timestamp": "2026-11-29T19:58:39+00:00",
+   "endpoint": "/v1/detect",
+   "outcome": "rejected_auth",
+   "http_status": 401,
+   "rate_limit_status": "disabled",
+   "decision": null
+  }
+ ]
+}
