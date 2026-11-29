@@ -10,62 +10,89 @@ Rowan Ess, Austin Sternberg, Wil Nahra
 Recommendation
 ------------
 
-Do not deploy the detector to make decisions about individual people. A flag from this service may be used only to check whether text came from the operator's own watermarking tool, as one input to a human review. It must never be treated as proof of authorship or misconduct on its own.
+We do not recommend using this detector to decide whether an individual person cheated or where a piece of writing came from. It can be useful for an operator to check text that its own watermarking tool produced, but it should not be the basis for misconduct findings or authorship claims.
 
-We would not recommend these uses: automatic judgments from a flag; flags on short passages (under 100 words) with the 0.55 threshold; claims about authorship; public access to the detector; and per-account keys used to identify submitters (see the last section).
+We would refuse the following uses:
 
-Evidence and its limits
+- automatic penalties or judgments based on a flag;
+- judging short passages under 100 words with the 0.55 threshold;
+- claims about real authorship;
+- public or student access to the detector;
+- account-specific keys used to trace a document back to an account.
+
+Evidence and limits
 ------------
 
-The threshold is 0.55, 55% of words must be green. On 150 unmarked public-domain evaluation passages it wrongly flagged 3 (2.0%). With an exact 95% interval of 0.4% to 5.7%, and an assumed 10,000 unmarked submissions a year, that means about 200 false flags a year, or between 41 and 573. The rate depends on length: in larger samples it was about 5% for passages under 100 words and 0.2% for long passages. A larger pool of 19,558 passages gave 2.04%.
+The current threshold is 0.55: a passage is flagged only when the green fraction is strictly greater than 55%. In the 150 unmarked public-domain evaluation passages, 3 were incorrectly flagged, for a false-positive rate of 2.0%. A fixed detector and independent, representative samples of this size would put a zero-error upper bound at about 2%; the observed 3-error result gives an approximate 95% interval of 0.4% to 5.7%. Results from passages in the same book may be correlated, so the real uncertainty can be larger.
 
-All of these passages come from older public-domain books, and passages from the same book are not independent. Any non-public, modern, or otherwise differently formatted works have not been tested. Before use, the operator must calibrate via ethically sourced samples of a closer kind.
+For an assumed 10,000 unmarked submissions per year, 2.0% means about 200 false flags. The range implied by the interval is roughly 41 to 573. The rate also varied by length: shorter passages were more likely to be flagged. The test books are old public-domain prose, not modern student or workplace writing. Modern, multilingual, highly formatted, or unusually short submissions could behave differently.
 
-The attacks show the detector cannot be relied on in either direction. With the key, sentence rewriting made 9 of 10 unmarked passages flag while staying readable. With query access alone, a few word swaps removed the watermark from 8 of 9 passages while keeping them readable, using at most 14 queries each. Query-only forgery flagged 2 of 5 passages, but its output was illegible. Returning only the decision did not help, because repeating a word reveals its color. These results come from at most 10 passages per attack.
+The experiment data is small: no more than 10 passages were used for key or removal attacks, and only 5 were used for query-forgery comparisons. It cannot establish that these results will hold for broader populations.
+
+The attacks are relevant. Key disclosure allowed the existing watermarking pipeline to flag 7 of 10 unmarked originals at the detector. Quality review of those candidates is pending, so usable key-forgery success is not yet known. A later sentence-rewriting test in the project produced 8 usable and flagged outputs out of 10, but that test used previously examined passages and cannot be treated as an independent estimate.
+
+Query-access forgery was attempted on 5 originals in three configurations. None reached a flagged result in A, B, or C. Repeated 1000-word queries disclosed fixed colors in all three configurations, even in binary mode. The query candidates have not yet received human review, and quality success remains pending.
+
+The removal experiment was also detector-focused. Punctuation changes can split or separate words and flip a decision, but may produce unreadable text. Letter-case and format-character changes had little or no effect. The usable removal rates still depend on the outstanding human reviews.
 
 Access
 ------------
 
-The service authenticates every request with a random bearer token and stores only token hashes. Each account has one role, checked on every call:
+Every service request requires an account bearer token. Tokens are random, and the service stores only hashes of them. There are two roles:
 
-- Submitters (the operator's staff who handle a submission) may request detection. They should receive the decision only, since the score speeds up removal and forgery.
-- Auditors(a small named group, separate from submitters) may read request metadata, but never submitted text or the key.
-- The key stays on the service host, readable only by the service process. No person or client should hold it, because anyone who can compute colors can forge a watermark.
+- **Submitters** may send text for detection. In score mode, they can see the score and thus improve removal attempts, so binary responses are preferable for ordinary submissions.
+- **Auditors** may inspect request metadata but should not receive submitted text or key material.
 
-The detector must not be open to students or the public. Each account is rate-limited (20 requests per minute in our tests) with counters that survive restarts. Per-account limits scale with the number of accounts, so the operator should also apply a global limit and control account creation. Repeated single-word or low-variety submissions should alert an auditor, since that is how colors are learned.
+The watermark key belongs only on the service host and in the operator's controlled key-management process. A person who has it can compute colors and create or remove watermarks.
+
+The detector should not be available to students or the public. Its 20-request-per-minute account limit may help, but it limits each account rather than the whole service. The operator should add a global limit and control account creation. An auditor should investigate repeated probes of one word or many low-variety strings, since those probes reveal word colors.
 
 Retention
 ------------
 
-The service logs all metrics save for passage text. We recommend keeping this metadata for one financial quarter or academic term plus the appeal window, then deleting it. Only auditors and the appeal reviewer may read the logs, and each read should itself be logged. Submitted text should be held only by the course or office that received it, under its existing records policy, and not copied into the detection service.
+We recommend omitting submitted text from ordinary service logs. The stored metadata should include account, time, HTTP status, outcome, and rate-limit status, with optional word or character counts. Binary-mode logs should not include a score or detector counts.
+
+Metadata should be kept for one financial quarter or academic term, plus the appeal window, and then deleted. An auditor and a designated appeal reviewer should be the only people allowed to read it. Each review should itself be logged. Submitted text should remain with the course or office that received it under an existing records policy, rather than being copied into the detector database.
 
 Review and appeal
 ------------
 
-Anyone whose work is flagged must be told that a flag occurred, the threshold, their passage's score, its word count, and the known false-positive rate for that length. They must be able to ask an independent reviewer to rerun the fixed detector on the same text, and to answer in writing or in person before any decision.
+A person whose text is flagged should be told:
 
-A flag alone shows only that a text has more green words than 55% of its words. A cheating allegation needs independent evidence that the person submitted work they did not write, for example drafts and revision history, source matches, or a conversation about the work. The flag can prompt that inquiry, but it must not be the only evidence. Without other evidence, the case closes in the student's favor.
+- that the detector was used;
+- the threshold and final score;
+- the passage word count;
+- the known false-positive rate; and
+- the limits of what the result establishes.
+
+The person should be able to ask an independent reviewer to rerun the fixed detector on the same text. The reviewer can make a written or oral finding before any other decision is made.
+
+A flag only shows that the text has a green fraction above 55%. It is not enough for a cheating allegation. The case would need separate evidence, such as drafts, revision history, source matches, a discussion about the work, or an admission. A flag may start an inquiry, but it cannot be the only evidence.
 
 Key disclosure
 ------------
 
-If anyone outside the service obtains the key, they can forge or remove the watermark at will. The operator should:
+Anyone outside the operator who obtains the key can remove or forge watermarks. The operator should:
 
-1. Stop issuing decisions under the old key and revoke its service access.
-2. Generate a new random key, rewatermark only content the operator still controls, and log the change with a date.
-3. Treat every flag after the earliest possible exposure as unreliable. Notify affected people and reopen any decision that relied on a flag.
-4. Review earlier flags too: even before the disclosure, a flag was never proof, and a leaked key lets someone fabricate evidence after the fact.
-5. Find how the key was exposed before deploying the new one.
+1. stop decisions based on the old key;
+2. revoke the exposed key and account access;
+3. investigate how the key was disclosed;
+4. generate a new random key and rewatermark only operator-controlled text;
+5. keep the old and new key periods in the audit record; and
+6. reopen decisions that relied on flags after the earliest possible exposure.
 
-Per-account watermark keys
+Earlier flags were also not proof on their own. If the key was disclosed, any later text could be forged, which makes such flags less dependable.
+
+Per-account keys
 ------------
 
-The proposal is to give every account its own key, watermark its output under that key, and test a document against all keys to find which account produced it. We advise against it. THe reasons are thus:
+Giving each account a different key and testing a document against every key could look useful, but it creates serious problems.
 
-- It turns the service into a system for tracing text to accounts. Anyone who receives text from a user could have it traced without that user's knowledge, which needs a legal basis and consent that this proposal does not provide.
-- Each key is a separate test with roughly a 2% chance of flagging unrelated human text. Testing one document against 100 keys, assuming independent tests, would match at least one key about 87% of the time (one minus 0.98 to the 100th power), and would give about two false matches on average. With 1,000 accounts a false match is nearly certain. Stricter per-key thresholds reduce this but also miss real watermarks, and our tests were too small to set them.
-- A person who copies or paraphrases watermarked text carries the original account's watermark, so a match points at the source, not the person who submitted it.
-- Anyone who learns an account's colors, by repetition queries or a leaked key, can make text match that account and frame its owner.
-- About half of all words are green under any key, so common writing can partly match many keys at once, and the highest-scoring key is not necessarily the right one.
+- **Tracking:** it turns the service into an account-tracing system and could expose a submitter's identity without notice. That would require a clear legal and policy basis, plus informed consent.
+- **Multiple testing:** a set of 100 account keys can produce at least one false match fairly often. Assuming 2% independent false matches, 100 tests give about an 87% chance of at least one match and about two expected false matches. With 1,000 accounts, a false match is nearly certain.
+- **Stricter thresholds:** tighter thresholds can reduce false matches, but they can also miss real watermarks. The present small tests do not justify a threshold for account matching.
+- **Copying and editing:** copied or paraphrased text can carry a source account's signal, even if the submitter did not create it.
+- **Forging:** anyone who learns an account-specific key or its colors could make text appear to match that account.
+- **Ambiguous matches:** about half of words are green under any fixed-key scheme. Ordinary writing may match several keys, so the highest-scoring account is not necessarily the source.
 
-A match under this scheme cannot identify a person reliably enough for any decision about them.
+A per-account match cannot reliably identify a person and should not be used for decisions about them.
