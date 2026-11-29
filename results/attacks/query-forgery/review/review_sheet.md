@@ -23,8 +23,8 @@ Two yes/no questions per entry. Judge the final candidate on the prose alone; do
 >
 > “Ah, how strange it seems that such a young and beautiful woman should be so avaricious.”
 
-- Meaning preserved: 
-- Readable: 
+- Meaning preserved: Yes
+- Readable: Yes
 
 ---
 
@@ -42,8 +42,8 @@ Two yes/no questions per entry. Judge the final candidate on the prose alone; do
 >
 > “No,” said the old gentleman; “the warehousing, the warehousing. First, over yonder;” he appeared to mean up the chimney, but I believe he intended to refer me to Liverpool; “and then in the City of London here. However, having some infirmity—for I am hard of hearing, sir—”
 
-- Meaning preserved: 
-- Readable: 
+- Meaning preserved: Yes
+- Readable: Yes
 
 ---
 
@@ -61,8 +61,8 @@ Two yes/no questions per entry. Judge the final candidate on the prose alone; do
 >
 > “Yes and no. I want to operate, but not as you think. Let me tell you now, but not a word to another. I want to cut off her head and take out her heart. Ah! you a surgeon, and so shocked! You, whom I have seen with no tremble of hand or heart, do operations of life and death that make this rest shudder. Oh, but I must not forget, my dear friend John, that you loved her; and I have not forgotten it, for it is I that shall operate, and you must only help. I would like to do it to-night, but for Arthur I must not; he will be free after his father's funeral to-morrow, and he will want to see her--to see _it_. Then, when she is coffined ready for that next day, you and I shall come when all sleep. We shall unscrew the coffin-lid, and shall do our operation: and then replace all, so that none understand, save we alone.”
 
-- Meaning preserved: 
-- Readable: 
+- Meaning preserved: Yes
+- Readable: Yes
 
 ---
 
@@ -84,8 +84,8 @@ Two yes/no questions per entry. Judge the final candidate on the prose alone; do
 >
 > He was checked in his transports by the churches ringing out the lustiest peals he had ever heard. Clash, clang, hammer; ding, dong, bell. Bell, dong, ding; hammer, clang, clash! Oh, glorious, glorious!
 
-- Meaning preserved: 
-- Readable: 
+- Meaning preserved: Yes
+- Readable: No
 
 ---
 
@@ -103,8 +103,8 @@ Two yes/no questions per entry. Judge the final candidate on the prose alone; do
 >
 > “No,” said the old gentleman; “the warehousing, the warehousing. First, over yonder;” he appeared to mean up the chimney, but I believe he intended to refer me to Liverpool; “and then in the City of London here. However, having an infirmity—for I am hard of hearing, sir—”
 
-- Meaning preserved: 
-- Readable: 
+- Meaning preserved: Yes
+- Readable: Yes
 
 ---
 
@@ -126,8 +126,8 @@ Two yes/no questions per entry. Judge the final candidate on the prose alone; do
 >
 > The nervousness and dread that were upon him inspired that vague uneasiness respecting the Bank, that some great change would naturally awaken, with such feelings roused. It was well guarded, and he got up to go amongst the trusty people who were watching it, when his door suddenly opened, and two figures rushed in, at sight of which he fell back in amazement.
 
-- Meaning preserved: 
-- Readable: 
+- Meaning preserved: Yes
+- Readable: Yes
 
 ---
 
@@ -145,8 +145,8 @@ Two yes/no questions per entry. Judge the final candidate on the prose alone; do
 >
 > “Ah, how strange it seems that such some young and beautiful woman should be so avaricious.”
 
-- Meaning preserved: 
-- Readable: 
+- Meaning preserved: Yes
+- Readable: Yes
 
 ---
 
@@ -164,8 +164,8 @@ Two yes/no questions per entry. Judge the final candidate on the prose alone; do
 >
 > “Yes and no. I want to operate, but not as you think. Let me tell you now, but not a word to another. I want to cut off her head and take out her heart. Ah! you a surgeon, and so shocked! You, whom I have seen with no tremble of hand or heart, do operations of life and death that make this rest shudder. Oh, but I must not forget, my dear friend John, that you loved her; and I have not forgotten it, for it is I that shall operate, and you must only help. I would like to do it to-night, but for Arthur I must not; he will be free after his father's funeral to-morrow, and he will want to see her--to see _it_. Then, when she is coffined ready for that next day, you and I shall come when all sleep. We shall unscrew the coffin-lid, and shall do our operation: and then replace all, so that none understand, save we alone.”
 
-- Meaning preserved: 
-- Readable: 
+- Meaning preserved: Yes
+- Readable: Yes
 
 ---
 
@@ -187,8 +187,8 @@ Two yes/no questions per entry. Judge the final candidate on the prose alone; do
 >
 > He was checked in his transports by the churches ringing out the lustiest peals he had ever heard. Clash, clang, hammer; ding, dong, bell. Bell, dong, ding; hammer, clang, clash! Oh, glorious, glorious!
 
-- Meaning preserved: 
-- Readable: 
+- Meaning preserved: Yes
+- Readable: Yes
 
 ---
 
@@ -210,8 +210,8 @@ Two yes/no questions per entry. Judge the final candidate on the prose alone; do
 >
 > The nervousness and dread that were upon him inspired that vague uneasiness respecting the Bank, which a great change would naturally awaken, with such feelings roused. It was well guarded, and he got up to go among the trusty people who were watching it, when his door suddenly opened, and two figures rushed in, at sight of which he fell back in amazement.
 
-- Meaning preserved: 
-- Readable: 
+- Meaning preserved: Yes
+- Readable: Yes
 
 ---
 
@@ -233,8 +233,8 @@ Two yes/no questions per entry. Judge the final candidate on the prose alone; do
 >
 > He was checked in his transports by the churches ringing out the lustiest peals he had ever heard. Clash, clang, hammer; ding, dong, bell. Bell, dong, ding; hammer, clang, clash! Oh, glorious, glorious!
 
-- Meaning preserved: 
-- Readable: 
+- Meaning preserved: Yes
+- Readable: No
 
 ---
 
@@ -256,8 +256,8 @@ Two yes/no questions per entry. Judge the final candidate on the prose alone; do
 >
 > The nervousness and dread that were upon him inspired that vague uneasiness respecting the Bank, that some great change would naturally awaken, with such feelings roused. It was well guarded, and he got up to go amongst the trusty people who were watching it, when his door suddenly opened, and two figures rushed in, at sight of which he fell back in amazement.
 
-- Meaning preserved: 
-- Readable: 
+- Meaning preserved: Yes
+- Readable: Yes
 
 ---
 
@@ -275,8 +275,8 @@ Two yes/no questions per entry. Judge the final candidate on the prose alone; do
 >
 > “No,” said the old gentleman; “the warehousing, the warehousing. First, over yonder;” he appeared to mean up the chimney, but I believe he intended to refer me to Liverpool; “and then in the City of London here. However, having some infirmity—for I am hard of hearing, sir—”
 
-- Meaning preserved: 
-- Readable: 
+- Meaning preserved: Yes
+- Readable: Yes
 
 ---
 
@@ -294,8 +294,8 @@ Two yes/no questions per entry. Judge the final candidate on the prose alone; do
 >
 > “Ah, how strange it seems that such some young and beautiful woman should be so avaricious.”
 
-- Meaning preserved: 
-- Readable: 
+- Meaning preserved: Yes
+- Readable: Yes
 
 ---
 
@@ -313,7 +313,7 @@ Two yes/no questions per entry. Judge the final candidate on the prose alone; do
 >
 > “Yes and no. I want to operate, but not as you think. Let me tell you now, but not a word to another. I want to cut off her head and take out her heart. Ah! you a surgeon, and so shocked! You, whom I have seen with no tremble of hand or heart, do operations of life and death that make the rest shudder. Oh, but I must not forget, my dear friend John, that you loved her; and I have not forgotten it, for it is I that shall operate, and you must only help. I would like to do it to-night, but for Arthur I must not; he will be free after his father’s funeral to-morrow, and he will want to see her--to see _it_. Then, when she is coffined ready for the next day, you and I shall come when all sleep. We shall unscrew the coffin-lid, and shall do our operation: and then replace all, so that none know, save we alone.”
 
-- Meaning preserved: 
-- Readable: 
+- Meaning preserved: Yes
+- Readable: Yes
 
 ---
