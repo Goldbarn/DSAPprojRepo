@@ -17,7 +17,7 @@ The current implementation includes:
 - Loopback-only HTTP server and command-line client.
 - Unit tests and an HTTP self-check.
 
-Before the attacks, add or verify the remaining service checks:
+The remaining service checks are covered by `tests/test_service.py` and `tests/test_service_http.py`:
 
 - Submitter calls to the audit endpoint return `403`.
 - Auditor calls to the detect endpoint return `403`.
