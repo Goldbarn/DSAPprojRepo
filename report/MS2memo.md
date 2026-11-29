@@ -21,7 +21,7 @@ The frozen threshold is 0.55: a passage is flagged when more than 55% of its wor
 
 All of these passages come from older public-domain books, and passages from the same book are not independent. Student essays, modern prose, non-native writing, and formulaic text such as lab reports may score differently, and we did not test any of them. Before deployment, the operator must measure the false-positive rate on consented, unwatermarked samples of the intended submissions.
 
-The attacks show the detector cannot be relied on in either direction. With the key, sentence rewriting made 9 of 10 unmarked passages flag while staying readable. Watermarked passages sat within 0.04 of the threshold, and a 3-word change removed one in 11 queries. Our weaker attacks failed only because their output was unreadable or their vocabulary was small, which a determined attacker can fix. Any detector query reveals a word's color by repetition, even when only the decision is returned. These results come from at most 10 passages per attack.
+The attacks show the detector cannot be relied on in either direction. With the key, sentence rewriting made 9 of 10 unmarked passages flag while staying readable. With query access alone, a few word swaps unflagged all 9 watermarked passages and flagged all 5 unmarked ones we tried, even when the service returned only the decision, because repeating a word reveals its color. Whether those edits stay readable is still under review. These results come from at most 10 passages per attack.
 
 Access
 ------------
