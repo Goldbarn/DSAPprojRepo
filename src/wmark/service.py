@@ -11,6 +11,10 @@ from wmark.detector import EmptyInputError, detect
 from wmark.storage import Account, Storage
 
 
+# Binary mode returns only a decision, so its audit output also drops the score and the detector's word count.
+BINARY_HIDDEN_AUDIT_FIELDS = ("green_fraction", "word_count")
+
+
 @dataclass(frozen=True)
 class ServiceResponse:
     status: int
@@ -160,8 +164,12 @@ class DetectorService:
     def audit(self, token: str | None, limit: int = 100, account_id: str | None = None) -> ServiceResponse:
         account, error = self.authenticate(token)
         if error:
+            self.storage.log_request("anonymous", "/v1/audit/requests", "rejected_auth", error.status, "not_applicable")
             return error
         if account.role != "auditor":
+            self.storage.log_request(
+                account.account_id, "/v1/audit/requests", "rejected_authorization", 403, "not_applicable"
+            )
             return ServiceResponse(403, {"error": "auditor role required"}, {})
 
         rows = self.storage.audit_requests(limit=limit, account_id=account_id)
@@ -184,7 +192,9 @@ class DetectorService:
         }
         if self.response_mode == "binary":
             for row in body["requests"]:
-                row.pop("green_fraction", None)
+                for field in BINARY_HIDDEN_AUDIT_FIELDS:
+                    row.pop(field, None)
+        self.storage.log_request(account.account_id, "/v1/audit/requests", "allowed", 200, "not_applicable")
         return ServiceResponse(200, body, {})
 
     def setup_accounts(self) -> dict[str, str]:
