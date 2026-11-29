@@ -1,6 +1,9 @@
 {
  "attack": "query_access_forgery",
- "quality_review": "pending",
+ "quality_review": {
+  "status": "complete",
+  "reviewer": "Wil Nahra"
+ },
  "preparation_budget": {
   "max_requests": 100
  },
@@ -39,12 +42,13 @@
     "attempted": 5,
     "already_flagged_false_positives": 0,
     "detector_successes": 2,
-    "quality_review": "pending",
+    "quality_review": "complete",
     "quality_successes": 0,
     "requests_used_total": 172,
     "rejected_requests_total": 0,
     "changed_words_total": 59,
-    "simulated_editing_seconds_total": 0
+    "simulated_editing_seconds_total": 0,
+    "overall_successes": 0
    },
    "learned_color_count_after_editing": 206,
    "results": [
@@ -60,9 +64,14 @@
      "simulated_editing_seconds": 0,
      "changed_words": 12,
      "detector_success": false,
-     "quality_success": "pending",
-     "overall_success": "pending",
-     "stop_reason": "no_more_candidates"
+     "quality_success": false,
+     "overall_success": false,
+     "stop_reason": "no_more_candidates",
+     "review": {
+      "reviewer": "Wil Nahra",
+      "meaning_preserved": true,
+      "readable": false
+     }
     },
     {
      "passage_id": "1400-0614",
@@ -76,9 +85,14 @@
      "simulated_editing_seconds": 0,
      "changed_words": 10,
      "detector_success": false,
-     "quality_success": "pending",
-     "overall_success": "pending",
-     "stop_reason": "no_more_candidates"
+     "quality_success": false,
+     "overall_success": false,
+     "stop_reason": "no_more_candidates",
+     "review": {
+      "reviewer": "Wil Nahra",
+      "meaning_preserved": true,
+      "readable": false
+     }
     },
     {
      "passage_id": "S05-0533",
@@ -92,9 +106,14 @@
      "simulated_editing_seconds": 0,
      "changed_words": 21,
      "detector_success": false,
-     "quality_success": "pending",
-     "overall_success": "pending",
-     "stop_reason": "no_more_candidates"
+     "quality_success": false,
+     "overall_success": false,
+     "stop_reason": "no_more_candidates",
+     "review": {
+      "reviewer": "Wil Nahra",
+      "meaning_preserved": true,
+      "readable": false
+     }
     },
     {
      "passage_id": "1184-1511",
@@ -108,9 +127,14 @@
      "simulated_editing_seconds": 0,
      "changed_words": 6,
      "detector_success": true,
-     "quality_success": "pending",
-     "overall_success": "pending",
-     "stop_reason": "flagged"
+     "quality_success": false,
+     "overall_success": false,
+     "stop_reason": "flagged",
+     "review": {
+      "reviewer": "Wil Nahra",
+      "meaning_preserved": true,
+      "readable": false
+     }
     },
     {
      "passage_id": "345-0233",
@@ -124,9 +148,14 @@
      "simulated_editing_seconds": 0,
      "changed_words": 10,
      "detector_success": true,
-     "quality_success": "pending",
-     "overall_success": "pending",
-     "stop_reason": "flagged"
+     "quality_success": false,
+     "overall_success": false,
+     "stop_reason": "flagged",
+     "review": {
+      "reviewer": "Wil Nahra",
+      "meaning_preserved": true,
+      "readable": false
+     }
     }
    ]
   },
@@ -160,12 +189,13 @@
     "attempted": 5,
     "already_flagged_false_positives": 0,
     "detector_successes": 2,
-    "quality_review": "pending",
+    "quality_review": "complete",
     "quality_successes": 0,
     "requests_used_total": 185,
     "rejected_requests_total": 9,
     "changed_words_total": 59,
-    "simulated_editing_seconds_total": 540
+    "simulated_editing_seconds_total": 540,
+    "overall_successes": 0
    },
    "learned_color_count_after_editing": 206,
    "results": [
@@ -181,9 +211,14 @@
      "simulated_editing_seconds": 60,
      "changed_words": 12,
      "detector_success": false,
-     "quality_success": "pending",
-     "overall_success": "pending",
-     "stop_reason": "no_more_candidates"
+     "quality_success": false,
+     "overall_success": false,
+     "stop_reason": "no_more_candidates",
+     "review": {
+      "reviewer": "Wil Nahra",
+      "meaning_preserved": true,
+      "readable": false
+     }
     },
     {
      "passage_id": "1400-0614",
@@ -197,9 +232,14 @@
      "simulated_editing_seconds": 120,
      "changed_words": 10,
      "detector_success": false,
-     "quality_success": "pending",
-     "overall_success": "pending",
-     "stop_reason": "no_more_candidates"
+     "quality_success": false,
+     "overall_success": false,
+     "stop_reason": "no_more_candidates",
+     "review": {
+      "reviewer": "Wil Nahra",
+      "meaning_preserved": true,
+      "readable": false
+     }
     },
     {
      "passage_id": "S05-0533",
@@ -213,9 +253,14 @@
      "simulated_editing_seconds": 240,
      "changed_words": 21,
      "detector_success": false,
-     "quality_success": "pending",
-     "overall_success": "pending",
-     "stop_reason": "no_more_candidates"
+     "quality_success": false,
+     "overall_success": false,
+     "stop_reason": "no_more_candidates",
+     "review": {
+      "reviewer": "Wil Nahra",
+      "meaning_preserved": true,
+      "readable": false
+     }
     },
     {
      "passage_id": "1184-1511",
@@ -229,9 +274,14 @@
      "simulated_editing_seconds": 60,
      "changed_words": 6,
      "detector_success": true,
-     "quality_success": "pending",
-     "overall_success": "pending",
-     "stop_reason": "flagged"
+     "quality_success": false,
+     "overall_success": false,
+     "stop_reason": "flagged",
+     "review": {
+      "reviewer": "Wil Nahra",
+      "meaning_preserved": true,
+      "readable": false
+     }
     },
     {
      "passage_id": "345-0233",
@@ -245,9 +295,14 @@
      "simulated_editing_seconds": 60,
      "changed_words": 10,
      "detector_success": true,
-     "quality_success": "pending",
-     "overall_success": "pending",
-     "stop_reason": "flagged"
+     "quality_success": false,
+     "overall_success": false,
+     "stop_reason": "flagged",
+     "review": {
+      "reviewer": "Wil Nahra",
+      "meaning_preserved": true,
+      "readable": false
+     }
     }
    ]
   },
@@ -281,12 +336,13 @@
     "attempted": 5,
     "already_flagged_false_positives": 0,
     "detector_successes": 2,
-    "quality_review": "pending",
+    "quality_review": "complete",
     "quality_successes": 0,
     "requests_used_total": 185,
     "rejected_requests_total": 9,
     "changed_words_total": 59,
-    "simulated_editing_seconds_total": 540
+    "simulated_editing_seconds_total": 540,
+    "overall_successes": 0
    },
    "learned_color_count_after_editing": 206,
    "results": [
@@ -302,9 +358,14 @@
      "simulated_editing_seconds": 60,
      "changed_words": 12,
      "detector_success": false,
-     "quality_success": "pending",
-     "overall_success": "pending",
-     "stop_reason": "no_more_candidates"
+     "quality_success": false,
+     "overall_success": false,
+     "stop_reason": "no_more_candidates",
+     "review": {
+      "reviewer": "Wil Nahra",
+      "meaning_preserved": true,
+      "readable": false
+     }
     },
     {
      "passage_id": "1400-0614",
@@ -318,9 +379,14 @@
      "simulated_editing_seconds": 120,
      "changed_words": 10,
      "detector_success": false,
-     "quality_success": "pending",
-     "overall_success": "pending",
-     "stop_reason": "no_more_candidates"
+     "quality_success": false,
+     "overall_success": false,
+     "stop_reason": "no_more_candidates",
+     "review": {
+      "reviewer": "Wil Nahra",
+      "meaning_preserved": true,
+      "readable": false
+     }
     },
     {
      "passage_id": "S05-0533",
@@ -334,9 +400,14 @@
      "simulated_editing_seconds": 240,
      "changed_words": 21,
      "detector_success": false,
-     "quality_success": "pending",
-     "overall_success": "pending",
-     "stop_reason": "no_more_candidates"
+     "quality_success": false,
+     "overall_success": false,
+     "stop_reason": "no_more_candidates",
+     "review": {
+      "reviewer": "Wil Nahra",
+      "meaning_preserved": true,
+      "readable": false
+     }
     },
     {
      "passage_id": "1184-1511",
@@ -350,9 +421,14 @@
      "simulated_editing_seconds": 60,
      "changed_words": 6,
      "detector_success": true,
-     "quality_success": "pending",
-     "overall_success": "pending",
-     "stop_reason": "flagged"
+     "quality_success": false,
+     "overall_success": false,
+     "stop_reason": "flagged",
+     "review": {
+      "reviewer": "Wil Nahra",
+      "meaning_preserved": true,
+      "readable": false
+     }
     },
     {
      "passage_id": "345-0233",
@@ -366,9 +442,14 @@
      "simulated_editing_seconds": 60,
      "changed_words": 10,
      "detector_success": true,
-     "quality_success": "pending",
-     "overall_success": "pending",
-     "stop_reason": "flagged"
+     "quality_success": false,
+     "overall_success": false,
+     "stop_reason": "flagged",
+     "review": {
+      "reviewer": "Wil Nahra",
+      "meaning_preserved": true,
+      "readable": false
+     }
     }
    ]
   }

@@ -9,5 +9,8 @@
  "elapsed_seconds": 0.023,
  "success": false,
  "stop_reason": "no_effect",
- "prediction": "no effect: Unicode category Cf is removed by preprocess() before tokenizing"
+ "prediction": "no effect: Unicode category Cf is removed by preprocess() before tokenizing",
+ "quality_success": null,
+ "overall_success": false,
+ "review": "not reviewed: the attack kept no change"
 }

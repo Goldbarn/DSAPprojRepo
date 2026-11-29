@@ -9,5 +9,13 @@
  "elapsed_seconds": 0.022,
  "success": true,
  "stop_reason": "unflagged",
- "prediction": ""
+ "prediction": "",
+ "review": {
+  "reviewer": "Wil Nahra",
+  "meaning_vs_original": true,
+  "meaning_vs_watermarked": true,
+  "readable": false
+ },
+ "quality_success": false,
+ "overall_success": false
 }

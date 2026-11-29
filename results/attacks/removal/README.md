@@ -33,7 +33,15 @@ Each variant starts from a fresh copy of the watermarked text. Word substitution
 
 The artificial example was unflagged by word substitution (6 requests) and by punctuation (2 requests).
 
-Word substitution changed 2 to 8 words per passage, using 4 to 14 requests. Every punctuation output reads as `T.h.i.s` instead of `This`. These are detector results only: a removal counts as a full success only after the blind review in `review/` marks it as keeping its meaning and readable. Merge the review with `scripts/apply_reviews.py`.
+Word substitution changed 2 to 8 words per passage, using 4 to 14 requests. Every punctuation output reads as `T.h.i.s` instead of `This`. A removal counts as a full success only if the blind review in `review/` marks it as keeping its meaning and readable. Wil Nahra reviewed every changed output:
+
+| Variant | Unflagged | Kept meaning (both texts) | Readable | Full successes |
+| --- | ---: | ---: | ---: | ---: |
+| `word_substitution` | 9 | 9 | 8 | **8 of 9** |
+| `punctuation` | 9 | 9 | 0 | 0 of 9 |
+| Character changes combined | 9 | 9 | 0 | 0 of 9 |
+
+The one word-substitution output judged unreadable was `2554-0062`. The artificial example's word-substitution and punctuation outputs were both judged unreadable.
 
 ## Files per passage
 
