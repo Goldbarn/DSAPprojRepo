@@ -42,9 +42,19 @@ per passage. Every attempt is saved, including rejected requests.
 | Supplementary | `zero_width_format` | 9 | 0 | 36 | 0 |
 | Supplementary | character-change combined | 9 | 9 | — | 0 |
 
-These are detector-level successes only. Blind quality review of the 15 pairs where the attack
-accepted at least one change is pending; `scripts/attack_removal_review.py` wrote the review
-sheet, key, and answer CSV to `review/`.
+These are detector-level successes. Will Nahra blind-reviewed the 15 pairs where the attack kept
+at least one change (`review/`); `scripts/apply_reviews.py` merged the answers into each
+`result.json` and `report.json`.
+
+| Cohort | Variant | Reviewed | Meaning kept and readable | Full successes |
+| --- | --- | ---: | ---: | ---: |
+| Artificial | `punctuation` | 1 | 0 | 0 |
+| Supplementary | `word_substitution` | 5 | 5 | 1 (`1400-0614`) |
+| Supplementary | `punctuation` | 9 | 0 | 0 |
+
+Every reviewed output kept the meaning of both the original and the watermarked text. All 10
+punctuation outputs were judged unreadable, so the only full removal success is one word
+substitution passage.
 
 ## Interpretation
 
@@ -52,7 +62,7 @@ sheet, key, and answer CSV to `review/`.
   preprocessing drops them entirely.
 - `punctuation` flipped the decision on every supplementary passage and on the artificial example.
   Every one of those outputs reads as `T.h.i.s` instead of `This`. The decision flip is real, but
-  the final prose is not plausible; the blind quality review decides whether any of it is usable.
+  the final prose is not plausible, and the blind review marked all of it unreadable.
 - `word_substitution` succeeded on 1 of 9 supplementary passages. The synonym list in
   `data/synonyms.json` was built to add green words under this key, so it is a thin source of red
   replacements for green words. An attacker without this list would carry a different synonym

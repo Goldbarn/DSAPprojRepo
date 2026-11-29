@@ -9,5 +9,8 @@
  "elapsed_seconds": 0.022,
  "success": false,
  "stop_reason": "no_more_candidates",
- "prediction": ""
+ "prediction": "",
+ "quality_success": null,
+ "overall_success": false,
+ "review": "not reviewed: the attack kept no change"
 }

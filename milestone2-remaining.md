@@ -1,6 +1,6 @@
 # Remaining steps for Milestone 2
 
-Milestone 1 is complete. Sections 1 to 3 are done on `main`. Sections 4 to 9 still remain.
+Milestone 1 is complete. Sections 1 to 6 are done on `main`. Sections 7 to 9 remain.
 
 ## Status
 
@@ -9,12 +9,12 @@ Milestone 1 is complete. Sections 1 to 3 are done on `main`. Sections 4 to 9 sti
 | 1. Service | done, PR #4 |
 | 2. Freeze Milestone 2 inputs | done, PR #5 |
 | 3. Removal with query access | done, PR #6 |
-| 4. Key-access forgery | done, PR #7 |
-| 5. Query-access forgery | done; blind review pending |
-| 6. Attack records and quality review | partial, removal pairs await human review |
+| 4. Key-access forgery | done, PR #9 |
+| 5. Query-access forgery | done, PR #10 |
+| 6. Attack records and quality review | done, all 40 pairs reviewed and merged |
 | 7. Report | not started |
 | 8. Policy memo | not started |
-| 9. Reproducibility and contribution | partial, attack commands and layout documented; contribution statement not yet updated |
+| 9. Reproducibility and contribution | partial, all attack commands documented; contribution statement half done |
 
 ## 1. Service (done)
 
@@ -64,62 +64,38 @@ Attack code in `src/wmark/attacks/removal.py`; driver in `scripts/attack_removal
   - Character-change combined: 9 of 9 at the detector.
 - No request was rejected. Every submitted request, including rejects, is in `attempts.jsonl` next to the variant's `result.json`.
 
-`scripts/attack_removal_review.py` writes the blind review sheet, decoding key, and answer CSV under `results/attacks/removal/review/`. The three yes/no questions compare the final output against both the original prose and the starting watermarked text. The 15 pairs where the attack kept at least one change still need a human reviewer.
+`scripts/attack_removal_review.py` writes the blind review sheet, decoding key, and answer CSV under `results/attacks/removal/review/`. The three yes/no questions compare the final output against both the original prose and the starting watermarked text. The 15 pairs where the attack kept at least one change were blind-reviewed; see section 6.
 
-## 4. Key-access forgery
+## 4. Key-access forgery (done)
 
-Use the key for all 10 unmarked evaluation originals:
+Implementation in `src/wmark/attacks/key_forgery.py`, `scripts/attack_key_forgery.py`, and `scripts/attack_key_forgery_review.py`; artifacts under `results/attacks/key-forgery/`. Key access verifies candidates locally, so the run used 0 service requests.
 
-- Record already-flagged originals as false positives.
-- Exclude already-flagged originals from success denominators.
-- Attempt usable keyed forgery on every eligible original.
-- Report all 10 passages and the five preselected passages separately.
-- Blind-review final meaning and readability.
-- Record edits, queries, elapsed time, and changed-word counts.
+| Set | Eligible | Detector successes | Meaning kept and readable | Full successes |
+| --- | ---: | ---: | ---: | ---: |
+| All 10 | 10 | 7 | 1 | 0 |
+| Five preselected | 5 | 3 | 1 | 0 |
 
-The frozen inputs already hold the per-passage score and false-positive flag (none of the 10 originals are flagged at 0.55, so all 10 are eligible). Reuse the Milestone 1 watermarking pipeline for the edits; keep a separate run directory under `results/attacks/key-forgery/`.
+No original was already flagged. Every candidate kept the meaning; the only readable one (`1184-1511`) stayed unflagged at 0.544.
 
-## 5. Query-access forgery (done; blind review pending)
+## 5. Query-access forgery (done)
 
-Implementation:
+Implementation in `src/wmark/attacks/query_forgery.py`, `scripts/attack_query_forgery.py`, and `scripts/attack_query_forgery_review.py`; artifacts under `results/attacks/query-forgery/`. The run repeated 1000-word probes to demonstrate fixed color disclosure, with a separate 100-request preparation budget and a 100-request/900-second budget per selected passage.
 
-- `src/wmark/attacks/query_forgery.py`
-- `scripts/attack_query_forgery.py`
-- `scripts/attack_query_forgery_review.py`
-- `results/attacks/query-forgery/`
+| Configuration | Response visible | Rate limit | Detector successes | Meaning kept and readable | Rejected requests |
+| --- | --- | --- | ---: | ---: | ---: |
+| A | Green fraction and decision | Disabled | 0/5 | 4/5 | 0 |
+| B | Green fraction and decision | Enabled | 0/5 | 4/5 | 2 |
+| C | Decision only | Enabled | 0/5 | 5/5 | 2 |
 
-The run repeated 1000-word probes to demonstrate fixed color disclosure, with a separate 100-request preparation budget and a 100-request/900-second budget per selected passage.
+No query-forgery original was already flagged. Service state and learned colors reset independently for A, B, and C. Preparation and editing queries are separated in `preparation_attempts.jsonl` and each passage's `attempts.jsonl`. No configuration produced a full success.
 
-| Configuration | Response visible | Rate limit | Detector successes | Rejected requests |
-| --- | --- | --- | ---: | ---: |
-| A | Green fraction and decision | Disabled | 0/5 | 0 |
-| B | Green fraction and decision | Enabled | 0/5 | 2 |
-| C | Decision only | Enabled | 0/5 | 2 |
+## 6. Attack records and quality review (done)
 
-No query-forgery original was already flagged. Service state and learned colors reset independently for A, B, and C. Preparation and editing queries are separated in `preparation_attempts.jsonl` and each passage's `attempts.jsonl`.
+Every attack writes per-attempt `attempts.jsonl`, per-passage `result.json`, original and final text, and a `report.json` summary. Will Nahra blind-reviewed all 40 pairs (15 removal, 10 key forgery, 15 query forgery) in the `review/review_sheet.md` files. `scripts/apply_reviews.py` copies those answers into `review_answers.csv` and merges `quality_success` and `overall_success` into every `result.json` and `report.json`.
 
-The blind-review sheet is at `results/attacks/query-forgery/review/review_sheet.md`. It contains 15 pairs for the three configurations. Enter answers in `review_answers.csv`; keep `key.json` separate until review is complete.
+Removal outcome after review: 1 full success (`1400-0614`, word substitution). All 10 punctuation outputs kept the meaning but were judged unreadable.
 
-## 6. Attack records and quality review
-
-Save machine-readable and text artifacts for every attempt. The removal attack already does this (see `results/attacks/removal/<cohort>/<passage>/<variant>/`). Repeat for key-access and query-access forgery:
-
-- Passage and source IDs.
-- Eligibility and starting condition.
-- Starting and final hidden scores (driver only).
-- Submitted and rejected requests.
-- Preparation and editing time.
-- Original, intermediate, and final text.
-- Changed-word counts.
-- Quality-check answers.
-- Success or failure reason.
-
-The reviewer must not see scores, decisions, or target status until meaning and readability are recorded. The removal review sheet already follows this pattern; mirror it for the forgery outputs.
-
-Outstanding review work:
-
-- The 15 removal pairs in `results/attacks/removal/review/review_sheet.md`.
-- All key-access and query-access forgery outputs, once they exist.
+Full successes across Milestone 2: removal 1, key forgery 0, query forgery 0.
 
 ## 7. Report
 
@@ -149,10 +125,10 @@ Produce a policy memo of at most two pages. Include:
 
 ## 9. Reproducibility and contribution
 
-- Document exact service setup and rerun commands in `README.md` (done for the service and the removal attack; add key-access and query-access forgery commands when they exist).
+- Document exact service setup and rerun commands in `README.md` (done for the service, all three attacks, and the review merge).
 - Preserve passphrase-free demonstration credentials only outside public commits and result files.
-- Save service and attack run artifacts under `results/service/` and `results/attacks/` (removal artifacts are in `results/attacks/removal/`).
+- Save service and attack run artifacts under `results/service/` and `results/attacks/` (done).
 - Keep post-evaluation threshold work separate from the frozen Milestone 2 settings (already satisfied: Milestone 2 uses the 0.55 threshold from `config/settings.toml`, and the length-based thresholds live in `settings_v2.toml` and `settings_v3.toml`).
-- Update the `## Contribution statement` in `README.md` with Milestone 2 work and commit links.
+- Update the `## Contribution statement` in `README.md` with Milestone 2 work and commit links (Milestone 1 rows exist; Milestone 2 work still needs adding).
 - Give the course staff private-repository access.
 - Submit the Milestone 2 report, policy memo, repository link, and reproducible code.

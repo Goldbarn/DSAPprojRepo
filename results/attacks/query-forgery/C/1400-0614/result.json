@@ -9,7 +9,12 @@
  "editing_elapsed_seconds": 0.006,
  "changed_words": 0,
  "detector_success": false,
- "quality_success": "pending",
- "overall_success": "pending",
- "stop_reason": "no_more_candidates"
+ "quality_success": true,
+ "overall_success": false,
+ "stop_reason": "no_more_candidates",
+ "review": {
+  "reviewer": "Will Nahra",
+  "meaning_preserved": true,
+  "readable": true
+ }
 }

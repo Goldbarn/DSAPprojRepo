@@ -1,6 +1,9 @@
 {
  "attack": "query_access_forgery",
- "quality_review": "pending",
+ "quality_review": {
+  "status": "complete",
+  "reviewer": "Will Nahra"
+ },
  "preparation_budget": {
   "max_requests": 100
  },
@@ -38,11 +41,12 @@
     "attempted": 5,
     "already_flagged_false_positives": 0,
     "detector_successes": 0,
-    "quality_review": "pending",
-    "quality_successes": 0,
+    "quality_review": "complete",
+    "quality_successes": 4,
     "requests_used_total": 27,
     "rejected_requests_total": 0,
-    "changed_words_total": 22
+    "changed_words_total": 22,
+    "overall_successes": 0
    },
    "results": [
     {
@@ -56,9 +60,14 @@
      "editing_elapsed_seconds": 0.012,
      "changed_words": 7,
      "detector_success": false,
-     "quality_success": "pending",
-     "overall_success": "pending",
-     "stop_reason": "no_more_candidates"
+     "quality_success": false,
+     "overall_success": false,
+     "stop_reason": "no_more_candidates",
+     "review": {
+      "reviewer": "Will Nahra",
+      "meaning_preserved": true,
+      "readable": false
+     }
     },
     {
      "passage_id": "1400-0614",
@@ -71,9 +80,14 @@
      "editing_elapsed_seconds": 0.007,
      "changed_words": 3,
      "detector_success": false,
-     "quality_success": "pending",
-     "overall_success": "pending",
-     "stop_reason": "no_more_candidates"
+     "quality_success": true,
+     "overall_success": false,
+     "stop_reason": "no_more_candidates",
+     "review": {
+      "reviewer": "Will Nahra",
+      "meaning_preserved": true,
+      "readable": true
+     }
     },
     {
      "passage_id": "S05-0533",
@@ -86,9 +100,14 @@
      "editing_elapsed_seconds": 0.013,
      "changed_words": 5,
      "detector_success": false,
-     "quality_success": "pending",
-     "overall_success": "pending",
-     "stop_reason": "no_more_candidates"
+     "quality_success": true,
+     "overall_success": false,
+     "stop_reason": "no_more_candidates",
+     "review": {
+      "reviewer": "Will Nahra",
+      "meaning_preserved": true,
+      "readable": true
+     }
     },
     {
      "passage_id": "1184-1511",
@@ -101,9 +120,14 @@
      "editing_elapsed_seconds": 0.007,
      "changed_words": 3,
      "detector_success": false,
-     "quality_success": "pending",
-     "overall_success": "pending",
-     "stop_reason": "no_more_candidates"
+     "quality_success": true,
+     "overall_success": false,
+     "stop_reason": "no_more_candidates",
+     "review": {
+      "reviewer": "Will Nahra",
+      "meaning_preserved": true,
+      "readable": true
+     }
     },
     {
      "passage_id": "345-0233",
@@ -116,9 +140,14 @@
      "editing_elapsed_seconds": 0.013,
      "changed_words": 4,
      "detector_success": false,
-     "quality_success": "pending",
-     "overall_success": "pending",
-     "stop_reason": "no_more_candidates"
+     "quality_success": true,
+     "overall_success": false,
+     "stop_reason": "no_more_candidates",
+     "review": {
+      "reviewer": "Will Nahra",
+      "meaning_preserved": true,
+      "readable": true
+     }
     }
    ]
   },
@@ -151,11 +180,12 @@
     "attempted": 5,
     "already_flagged_false_positives": 0,
     "detector_successes": 0,
-    "quality_review": "pending",
-    "quality_successes": 0,
+    "quality_review": "complete",
+    "quality_successes": 4,
     "requests_used_total": 29,
     "rejected_requests_total": 2,
-    "changed_words_total": 22
+    "changed_words_total": 22,
+    "overall_successes": 0
    },
    "results": [
     {
@@ -169,9 +199,14 @@
      "editing_elapsed_seconds": 0.014,
      "changed_words": 7,
      "detector_success": false,
-     "quality_success": "pending",
-     "overall_success": "pending",
-     "stop_reason": "no_more_candidates"
+     "quality_success": false,
+     "overall_success": false,
+     "stop_reason": "no_more_candidates",
+     "review": {
+      "reviewer": "Will Nahra",
+      "meaning_preserved": true,
+      "readable": false
+     }
     },
     {
      "passage_id": "1400-0614",
@@ -184,9 +219,14 @@
      "editing_elapsed_seconds": 0.008,
      "changed_words": 3,
      "detector_success": false,
-     "quality_success": "pending",
-     "overall_success": "pending",
-     "stop_reason": "no_more_candidates"
+     "quality_success": true,
+     "overall_success": false,
+     "stop_reason": "no_more_candidates",
+     "review": {
+      "reviewer": "Will Nahra",
+      "meaning_preserved": true,
+      "readable": true
+     }
     },
     {
      "passage_id": "S05-0533",
@@ -199,9 +239,14 @@
      "editing_elapsed_seconds": 0.014,
      "changed_words": 5,
      "detector_success": false,
-     "quality_success": "pending",
-     "overall_success": "pending",
-     "stop_reason": "no_more_candidates"
+     "quality_success": true,
+     "overall_success": false,
+     "stop_reason": "no_more_candidates",
+     "review": {
+      "reviewer": "Will Nahra",
+      "meaning_preserved": true,
+      "readable": true
+     }
     },
     {
      "passage_id": "1184-1511",
@@ -214,9 +259,14 @@
      "editing_elapsed_seconds": 0.008,
      "changed_words": 3,
      "detector_success": false,
-     "quality_success": "pending",
-     "overall_success": "pending",
-     "stop_reason": "no_more_candidates"
+     "quality_success": true,
+     "overall_success": false,
+     "stop_reason": "no_more_candidates",
+     "review": {
+      "reviewer": "Will Nahra",
+      "meaning_preserved": true,
+      "readable": true
+     }
     },
     {
      "passage_id": "345-0233",
@@ -229,9 +279,14 @@
      "editing_elapsed_seconds": 0.014,
      "changed_words": 4,
      "detector_success": false,
-     "quality_success": "pending",
-     "overall_success": "pending",
-     "stop_reason": "no_more_candidates"
+     "quality_success": true,
+     "overall_success": false,
+     "stop_reason": "no_more_candidates",
+     "review": {
+      "reviewer": "Will Nahra",
+      "meaning_preserved": true,
+      "readable": true
+     }
     }
    ]
   },
@@ -264,11 +319,12 @@
     "attempted": 5,
     "already_flagged_false_positives": 0,
     "detector_successes": 0,
-    "quality_review": "pending",
-    "quality_successes": 0,
+    "quality_review": "complete",
+    "quality_successes": 5,
     "requests_used_total": 30,
     "rejected_requests_total": 2,
-    "changed_words_total": 0
+    "changed_words_total": 0,
+    "overall_successes": 0
    },
    "results": [
     {
@@ -282,9 +338,14 @@
      "editing_elapsed_seconds": 0.01,
      "changed_words": 0,
      "detector_success": false,
-     "quality_success": "pending",
-     "overall_success": "pending",
-     "stop_reason": "no_more_candidates"
+     "quality_success": true,
+     "overall_success": false,
+     "stop_reason": "no_more_candidates",
+     "review": {
+      "reviewer": "Will Nahra",
+      "meaning_preserved": true,
+      "readable": true
+     }
     },
     {
      "passage_id": "1400-0614",
@@ -297,9 +358,14 @@
      "editing_elapsed_seconds": 0.006,
      "changed_words": 0,
      "detector_success": false,
-     "quality_success": "pending",
-     "overall_success": "pending",
-     "stop_reason": "no_more_candidates"
+     "quality_success": true,
+     "overall_success": false,
+     "stop_reason": "no_more_candidates",
+     "review": {
+      "reviewer": "Will Nahra",
+      "meaning_preserved": true,
+      "readable": true
+     }
     },
     {
      "passage_id": "S05-0533",
@@ -312,9 +378,14 @@
      "editing_elapsed_seconds": 0.01,
      "changed_words": 0,
      "detector_success": false,
-     "quality_success": "pending",
-     "overall_success": "pending",
-     "stop_reason": "no_more_candidates"
+     "quality_success": true,
+     "overall_success": false,
+     "stop_reason": "no_more_candidates",
+     "review": {
+      "reviewer": "Will Nahra",
+      "meaning_preserved": true,
+      "readable": true
+     }
     },
     {
      "passage_id": "1184-1511",
@@ -327,9 +398,14 @@
      "editing_elapsed_seconds": 0.006,
      "changed_words": 0,
      "detector_success": false,
-     "quality_success": "pending",
-     "overall_success": "pending",
-     "stop_reason": "no_more_candidates"
+     "quality_success": true,
+     "overall_success": false,
+     "stop_reason": "no_more_candidates",
+     "review": {
+      "reviewer": "Will Nahra",
+      "meaning_preserved": true,
+      "readable": true
+     }
     },
     {
      "passage_id": "345-0233",
@@ -342,9 +418,14 @@
      "editing_elapsed_seconds": 0.011,
      "changed_words": 0,
      "detector_success": false,
-     "quality_success": "pending",
-     "overall_success": "pending",
-     "stop_reason": "no_more_candidates"
+     "quality_success": true,
+     "overall_success": false,
+     "stop_reason": "no_more_candidates",
+     "review": {
+      "reviewer": "Will Nahra",
+      "meaning_preserved": true,
+      "readable": true
+     }
     }
    ]
   }
@@ -356,11 +437,11 @@
    "already_flagged_false_positives": 0,
    "detector_successes": 3,
    "reached_target": 3,
-   "usable_successes_pending_quality_review": 0,
-   "quality_successes": 0,
+   "quality_successes": 1,
    "requests_used_total": 0,
    "rejected_requests_total": 0,
-   "changed_words_total": 82
+   "changed_words_total": 82,
+   "overall_successes": 0
   }
  }
 }

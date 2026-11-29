@@ -137,11 +137,16 @@ uv run python scripts/attack_removal.py          # query-access removal, writes 
 uv run python scripts/attack_removal_review.py   # blind review sheet for removal outputs
 uv run python scripts/attack_key_forgery.py      # key-access forgery, writes results/attacks/key-forgery/
 uv run python scripts/attack_key_forgery_review.py # blind review sheet for keyed candidates
+uv run python scripts/attack_query_forgery.py    # query-access forgery, configurations A/B/C, writes results/attacks/query-forgery/
+uv run python scripts/attack_query_forgery_review.py # blind review sheet for query-forgery candidates
+uv run python scripts/apply_reviews.py --reviewer "Will Nahra" # merge filled review sheets into the result records
 ```
 
-`results/attacks/removal/README.md` lists removal cohorts, variants, predictions, and measured counts.
+The attack drivers reset quality fields to pending, so rerun `apply_reviews.py` after any driver. Rerunning a `*_review.py` script reshuffles labels and blanks the sheet.
 
-Key-access forgery uses the frozen key, threshold `0.55`, target `0.56`, and the existing synonym pipeline. It runs the 10 eligible M1 evaluation originals and identifies the five preselected passages separately. It uses 0 detector service requests because key access can verify candidates locally. The result remains detector-success-only until blind human review marks both meaning preservation and readability as yes.
+`results/attacks/removal/README.md` lists removal cohorts, variants, predictions, and measured counts. `results/attacks/query-forgery/README.md` describes configurations A, B, and C.
+
+Key-access forgery uses the frozen key, threshold `0.55`, target `0.56`, and the existing synonym pipeline. It runs the 10 eligible M1 evaluation originals and identifies the five preselected passages separately. It uses 0 detector service requests because key access can verify candidates locally. A candidate counts as a full success only when it is flagged and the blind review marks both meaning preservation and readability as yes.
 
 ## Word processing
 

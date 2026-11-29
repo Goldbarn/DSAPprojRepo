@@ -103,7 +103,12 @@
  "requests_used": 0,
  "rejected_requests": 0,
  "detector_success": true,
- "quality_success": "pending",
- "overall_success": "pending",
- "success_reason": "detector_flagged_quality_review_pending"
+ "quality_success": false,
+ "overall_success": false,
+ "success_reason": "detector_flagged",
+ "review": {
+  "reviewer": "Will Nahra",
+  "meaning_preserved": true,
+  "readable": false
+ }
 }

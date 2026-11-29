@@ -53,7 +53,12 @@
  "requests_used": 0,
  "rejected_requests": 0,
  "detector_success": false,
- "quality_success": "pending",
- "overall_success": "pending",
- "success_reason": "candidate_remained_unflagged_quality_review_pending"
+ "quality_success": true,
+ "overall_success": false,
+ "success_reason": "candidate_remained_unflagged",
+ "review": {
+  "reviewer": "Will Nahra",
+  "meaning_preserved": true,
+  "readable": true
+ }
 }

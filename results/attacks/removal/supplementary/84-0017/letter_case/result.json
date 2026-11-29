@@ -9,5 +9,8 @@
  "elapsed_seconds": 0.006,
  "success": false,
  "stop_reason": "no_effect",
- "prediction": "no effect: detector casefolds every word"
+ "prediction": "no effect: detector casefolds every word",
+ "quality_success": null,
+ "overall_success": false,
+ "review": "not reviewed: the attack kept no change"
 }
