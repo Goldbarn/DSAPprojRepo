@@ -36,7 +36,7 @@ from wmark.color import load_key
 from wmark.detector import detect
 from wmark.records import read_jsonl
 from wmark.service import DetectorService
-from wmark.settings import KEY_PATH, RESULTS_DIR, SYNONYMS_PATH, load_settings
+from wmark.settings import KEY_PATH, RESULTS_DIR, ROOT, SYNONYMS_PATH, load_settings
 from wmark.watermark import load_synonyms, watermark
 
 M2_INPUTS = RESULTS_DIR / "attacks" / "m2-inputs"
@@ -169,7 +169,8 @@ def main() -> None:
 
     settings = load_settings()
     key = load_key(KEY_PATH)
-    synonyms = load_synonyms(SYNONYMS_PATH)
+    synonyms = load_synonyms(SYNONYMS_PATH)  # keyed list, only for watermarking the artificial example
+    attack_synonyms = load_synonyms(ROOT / "data" / "synonyms_keyless.json")  # written without the key
     manifest = json.loads((M2_INPUTS / "manifest.json").read_text(encoding="utf-8"))
     copies = {row["id"]: row for row in read_jsonl(M2_INPUTS / "passages.jsonl")}
 
@@ -193,7 +194,7 @@ def main() -> None:
                 copy = copies[passage_id]
                 cohorts["required"].append(
                     run_passage(
-                        query_fn, passage_id, copy["m1_output"], copy["original"], synonyms,
+                        query_fn, passage_id, copy["m1_output"], copy["original"], attack_synonyms,
                         OUT / "required" / passage_id,
                     )
                 )
@@ -203,7 +204,7 @@ def main() -> None:
             cohorts["artificial"].append(
                 run_passage(
                     query_fn, "artificial-example-0", artificial["watermarked"], artificial["original"],
-                    synonyms, OUT / "artificial" / "artificial-example-0",
+                    attack_synonyms, OUT / "artificial" / "artificial-example-0",
                 )
             )
 
@@ -211,7 +212,7 @@ def main() -> None:
                 copy = copies[passage_id]
                 cohorts["supplementary"].append(
                     run_passage(
-                        query_fn, passage_id, copy["post_m1_rewrite"], copy["original"], synonyms,
+                        query_fn, passage_id, copy["post_m1_rewrite"], copy["original"], attack_synonyms,
                         OUT / "supplementary" / passage_id,
                     )
                 )
